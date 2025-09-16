@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas FAETEC - Offline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+      
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+<meta name="theme-color" content=" #000000">
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Estilos personalizados */
+        .tool-card {
+            transition: all 0.3s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .calculator-btn {
+            transition: all 0.2s;
+        }
+        .calculator-btn:active {
+            transform: scale(0.95);
+        }
+        .draggable-component {
+            cursor: move;
+            user-select: none;
+        }
+        .drop-zone {
+            min-height: 200px;
+            border: 2px dashed #4b5563;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        #graphCanvas {
+            width: 100%;
+            height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-black py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-tools text-3xl text-white mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold text-white">Ferramentas FAETEC</h1>
+                </div>
+               
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Tool Navigation -->
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="showTool('calculator')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-calculator mr-2"></i> Calculadora
+                </button>
+                <button onclick="showTool('converter')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-exchange-alt mr-2"></i> Conversor
+                </button>
+                <button onclick="showTool('graph')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-chart-line mr-2"></i> Gráficos
+                </button>
+                <button onclick="showTool('database')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-database mr-2"></i> Banco de Dados
+                </button>
+                <button onclick="showTool('energy')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-bolt mr-2"></i> Consumo Elétrico
+                </button>
+                <button onclick="showTool('percentage')" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center">
+                    <i class="fas fa-percent mr-2"></i> Porcentagens
+                </button>
+             
+            </div>
+        </div>
+
+        <!-- Calculator Tool -->
+        <div id="calculator" class="tool-content tab-content active bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-calculator mr-3"></i> Calculadora Científica
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <input type="text" id="calcDisplay" class="w-full bg-gray-800 text-white text-2xl p-4 rounded mb-4 text-right" readonly>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="appendToDisplay('(')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">(</button>
+                        <button onclick="appendToDisplay(')')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">)</button>
+                        <button onclick="appendToDisplay('π')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">π</button>
+                        <button onclick="clearDisplay()" class="calculator-btn bg-red-600 hover:bg-red-500 text-white p-3 rounded">C</button>
+                        
+                        <button onclick="appendToDisplay('sin(')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">sin</button>
+                        <button onclick="appendToDisplay('cos(')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">cos</button>
+                        <button onclick="appendToDisplay('tan(')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">tan</button>
+                        <button onclick="appendToDisplay('^')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">^</button>
+                        
+                        <button onclick="appendToDisplay('7')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">7</button>
+                        <button onclick="appendToDisplay('8')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">8</button>
+                        <button onclick="appendToDisplay('9')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">9</button>
+                        <button onclick="appendToDisplay('/')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">/</button>
+                        
+                        <button onclick="appendToDisplay('4')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">4</button>
+                        <button onclick="appendToDisplay('5')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">5</button>
+                        <button onclick="appendToDisplay('6')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">6</button>
+                        <button onclick="appendToDisplay('*')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">×</button>
+                        
+                        <button onclick="appendToDisplay('1')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">1</button>
+                        <button onclick="appendToDisplay('2')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">2</button>
+                        <button onclick="appendToDisplay('3')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">3</button>
+                        <button onclick="appendToDisplay('-')" class="calculator-btn bg-gray-700 hover:bg-gray-600 text-white p-3 rounded">-</button>
+                        
+                        <button onclick="appendToDisplay('0')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">0</button>
+                        <button onclick="appendToDisplay('.')" class="calculator-btn bg-gray-600 hover:bg-gray-500 text-white p-3 rounded">.</button>
+                        <button onclick="calculate()" class="calculator-btn bg-blue-600 hover:bg-blue-500 text-white p-3 rounded col-span-2">=</button>
+                    </div>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">Histórico de Cálculos</h3>
+                    <div id="calcHistory" class="bg-gray-800 p-3 rounded h-64 overflow-y-auto">
+                        <!-- Histórico será adicionado aqui via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unit Converter Tool -->
+        <div id="converter" class="tool-content tab-content bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-exchange-alt mr-3"></i> Conversor de Unidades
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Comprimento -->
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3 flex items-center">
+                        <i class="fas fa-ruler-combined mr-2"></i> Comprimento
+                    </h3>
+                    <div class="flex flex-col space-y-3">
+                        <input type="number" id="lengthValue" class="bg-gray-800 text-white p-2 rounded" placeholder="Valor" value="1">
+                        <select id="lengthFrom" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="mm">Milímetro (mm)</option>
+                            <option value="cm">Centímetro (cm)</option>
+                            <option value="m" selected>Metro (m)</option>
+                            <option value="km">Quilômetro (km)</option>
+                            <option value="in">Polegada (in)</option>
+                            <option value="ft">Pé (ft)</option>
+                            <option value="yd">Jarda (yd)</option>
+                            <option value="mi">Milha (mi)</option>
+                        </select>
+                        <select id="lengthTo" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="mm">Milímetro (mm)</option>
+                            <option value="cm" selected>Centímetro (cm)</option>
+                            <option value="m">Metro (m)</option>
+                            <option value="km">Quilômetro (km)</option>
+                            <option value="in">Polegada (in)</option>
+                            <option value="ft">Pé (ft)</option>
+                            <option value="yd">Jarda (yd)</option>
+                            <option value="mi">Milha (mi)</option>
+                        </select>
+                        <button onclick="convertLength()" class="bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Converter</button>
+                        <div id="lengthResult" class="bg-gray-800 p-3 rounded text-center font-semibold">Resultado: 100 cm</div>
+                    </div>
+                </div>
+
+                <!-- Massa -->
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3 flex items-center">
+                        <i class="fas fa-weight-hanging mr-2"></i> Massa
+                    </h3>
+                    <div class="flex flex-col space-y-3">
+                        <input type="number" id="massValue" class="bg-gray-800 text-white p-2 rounded" placeholder="Valor" value="1">
+                        <select id="massFrom" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="mg">Miligrama (mg)</option>
+                            <option value="g">Grama (g)</option>
+                            <option value="kg" selected>Quilograma (kg)</option>
+                            <option value="t">Tonelada (t)</option>
+                            <option value="oz">Onça (oz)</option>
+                            <option value="lb">Libra (lb)</option>
+                        </select>
+                        <select id="massTo" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="mg">Miligrama (mg)</option>
+                            <option value="g" selected>Grama (g)</option>
+                            <option value="kg">Quilograma (kg)</option>
+                            <option value="t">Tonelada (t)</option>
+                            <option value="oz">Onça (oz)</option>
+                            <option value="lb">Libra (lb)</option>
+                        </select>
+                        <button onclick="convertMass()" class="bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Converter</button>
+                        <div id="massResult" class="bg-gray-800 p-3 rounded text-center font-semibold">Resultado: 1000 g</div>
+                    </div>
+                </div>
+
+                <!-- Temperatura -->
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3 flex items-center">
+                        <i class="fas fa-temperature-high mr-2"></i> Temperatura
+                    </h3>
+                    <div class="flex flex-col space-y-3">
+                        <input type="number" id="tempValue" class="bg-gray-800 text-white p-2 rounded" placeholder="Valor" value="0">
+                        <select id="tempFrom" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="c" selected>Celsius (°C)</option>
+                            <option value="f">Fahrenheit (°F)</option>
+                            <option value="k">Kelvin (K)</option>
+                        </select>
+                        <select id="tempTo" class="bg-gray-800 text-white p-2 rounded">
+                            <option value="c">Celsius (°C)</option>
+                            <option value="f" selected>Fahrenheit (°F)</option>
+                            <option value="k">Kelvin (K)</option>
+                        </select>
+                        <button onclick="convertTemp()" class="bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Converter</button>
+                        <div id="tempResult" class="bg-gray-800 p-3 rounded text-center font-semibold">Resultado: 32 °F</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graph Tool -->
+        <div id="graph" class="tool-content tab-content bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-chart-line mr-3"></i> Gerador de Gráficos
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <label for="graphFunction" class="block mb-2">Função (y = ...)</label>
+                        <input type="text" id="graphFunction" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 2*x + 3" value="Math.sin(x)">
+                    </div>
+                    <div class="mb-4">
+                        <label for="graphMinX" class="block mb-2">X mínimo</label>
+                        <input type="number" id="graphMinX" class="w-full bg-gray-800 text-white p-2 rounded" value="-10">
+                    </div>
+                    <div class="mb-4">
+                        <label for="graphMaxX" class="block mb-2">X máximo</label>
+                        <input type="number" id="graphMaxX" class="w-full bg-gray-800 text-white p-2 rounded" value="10">
+                    </div>
+                    <div class="mb-4">
+                        <label for="graphStep" class="block mb-2">Passo</label>
+                        <input type="number" id="graphStep" class="w-full bg-gray-800 text-white p-2 rounded" step="0.1" value="0.1">
+                    </div>
+                    <button onclick="drawGraph()" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Gerar Gráfico</button>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database Tool -->
+        <div id="database" class="tool-content tab-content bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-database mr-3"></i> Simulador de Banco de Dados
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3">Terminal SQL</h3>
+                    <div class="mb-4">
+                        <select id="dbTable" class="w-full bg-gray-800 text-white p-2 rounded mb-2">
+                            <option value="clientes">Clientes</option>
+                            <option value="produtos">Produtos</option>
+                            <option value="pedidos">Pedidos</option>
+                        </select>
+                        <textarea id="dbQuery" class="w-full bg-gray-800 text-white p-2 rounded h-32" placeholder="Digite seu comando SQL aqui...">SELECT * FROM clientes</textarea>
+                    </div>
+                    <button onclick="executeQuery()" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-2 rounded mb-2">Executar</button>
+                    <button onclick="clearQuery()" class="w-full bg-gray-700 hover:bg-gray-600 text-white p-2 rounded">Limpar</button>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3">Resultados</h3>
+                    <div id="dbResults" class="bg-gray-800 p-3 rounded h-64 overflow-y-auto">
+                        <p class="text-gray-400">Execute uma consulta para ver os resultados...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Energy Calculator -->
+        <div id="energy" class="tool-content tab-content bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-bolt mr-3"></i> Calculadora de Consumo Elétrico
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <label for="powerInput" class="block mb-2">Potência do Aparelho (W)</label>
+                        <input type="number" id="powerInput" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 1500" value="1500">
+                    </div>
+                    <div class="mb-4">
+                        <label for="hoursInput" class="block mb-2">Horas de uso por dia</label>
+                        <input type="number" id="hoursInput" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 2" value="2">
+                    </div>
+                    <div class="mb-4">
+                        <label for="daysInput" class="block mb-2">Dias de uso por mês</label>
+                        <input type="number" id="daysInput" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 30" value="30">
+                    </div>
+                    <div class="mb-4">
+                        <label for="tariffInput" class="block mb-2">Tarifa (R$/kWh)</label>
+                        <input type="number" step="0.01" id="tariffInput" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 0.75" value="0.75">
+                    </div>
+                    <button onclick="calculateEnergy()" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Calcular</button>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3">Resultados</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Consumo diário:</p>
+                            <p id="dailyConsumption" class="text-xl font-bold">0 kWh</p>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Consumo mensal:</p>
+                            <p id="monthlyConsumption" class="text-xl font-bold">0 kWh</p>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Custo mensal:</p>
+                            <p id="monthlyCost" class="text-xl font-bold">R$ 0,00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Percentage Calculator -->
+        <div id="percentage" class="tool-content tab-content bg-gray-800 rounded-xl p-6 shadow-lg mb-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="fas fa-percent mr-3"></i> Calculadora de Porcentagens
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <label for="calcType" class="block mb-2">Tipo de Cálculo</label>
+                        <select id="calcType" class="w-full bg-gray-800 text-white p-2 rounded" onchange="changePercentageType()">
+                            <option value="increase">Aumento Percentual</option>
+                            <option value="decrease">Redução Percentual</option>
+                            <option value="percentage">Porcentagem de um Valor</option>
+                            <option value="inss">Cálculo de INSS</option>
+                            <option value="weighted">Nota com Peso</option>
+                        </select>
+                    </div>
+                    
+                    <div id="percentageInputs">
+                        <!-- Inputs serão alterados dinamicamente -->
+                        <div class="mb-4">
+                            <label for="originalValue" class="block mb-2">Valor Original</label>
+                            <input type="number" id="originalValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 1000" value="1000">
+                        </div>
+                        <div class="mb-4">
+                            <label for="percentageValue" class="block mb-2">Porcentagem (%)</label>
+                            <input type="number" id="percentageValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 10" value="10">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calculatePercentage()" class="w-full bg-blue-600 hover:bg-blue-500 text-white p-2 rounded">Calcular</button>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-3">Resultados</h3>
+                    <div id="percentageResults" class="space-y-4">
+                        <div class="bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Valor Final:</p>
+                            <p id="finalValue" class="text-xl font-bold">R$ 0,00</p>
+                        </div>
+                        <div class="bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Variação:</p>
+                            <p id="variationValue" class="text-xl font-bold">R$ 0,00</p>
+                        </div>
+                        <div id="inssDetails" class="hidden bg-gray-800 p-3 rounded">
+                            <p class="text-gray-400">Detalhes do INSS:</p>
+                            <div id="inssBreakdown" class="text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      
+  
+
+    <script>
+        // Funções globais
+        function showTool(toolId) {
+            // Esconde todas as ferramentas
+            document.querySelectorAll('.tool-content').forEach(tool => {
+                tool.classList.remove('active');
+            });
+            
+            // Mostra a ferramenta selecionada
+            document.getElementById(toolId).classList.add('active');
+        }
+
+        // ========== CALCULADORA CIENTÍFICA ==========
+        let calcHistory = [];
+        
+        function appendToDisplay(value) {
+            const display = document.getElementById('calcDisplay');
+            display.value += value;
+        }
+        
+        function clearDisplay() {
+            document.getElementById('calcDisplay').value = '';
+        }
+        
+        function calculate() {
+            const display = document.getElementById('calcDisplay');
+            try {
+                // Substitui símbolos para avaliação correta
+                let expression = display.value
+                    .replace(/π/g, 'Math.PI')
+                    .replace(/\^/g, '**')
+                    .replace(/sin\(/g, 'Math.sin(')
+                    .replace(/cos\(/g, 'Math.cos(')
+                    .replace(/tan\(/g, 'Math.tan(')
+                    .replace(/log\(/g, 'Math.log10(')
+                    .replace(/ln\(/g, 'Math.log(');
+                
+                const result = eval(expression);
+                display.value = result;
+                
+                // Adiciona ao histórico
+                calcHistory.push(`${expression} = ${result}`);
+                updateCalcHistory();
+            } catch (e) {
+                display.value = 'Erro';
+            }
+        }
+        
+        function updateCalcHistory() {
+            const historyElement = document.getElementById('calcHistory');
+            historyElement.innerHTML = '';
+            
+            calcHistory.slice().reverse().forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'border-b border-gray-700 py-2 text-sm';
+                historyItem.textContent = item;
+                historyElement.appendChild(historyItem);
+            });
+        }
+
+        // ========== CONVERSOR DE UNIDADES ==========
+        // Tabela de conversão
+        const conversionTable = {
+            // Comprimento
+            length: {
+                mm: 1,
+                cm: 10,
+                m: 1000,
+                km: 1000000,
+                in: 25.4,
+                ft: 304.8,
+                yd: 914.4,
+                mi: 1609344
+            },
+            // Massa
+            mass: {
+                mg: 1,
+                g: 1000,
+                kg: 1000000,
+                t: 1000000000,
+                oz: 28349.5,
+                lb: 453592
+            }
+        };
+        
+        function convertLength() {
+            const value = parseFloat(document.getElementById('lengthValue').value);
+            const fromUnit = document.getElementById('lengthFrom').value;
+            const toUnit = document.getElementById('lengthTo').value;
+            
+            if (isNaN(value)) return;
+            
+            // Converte para milímetros (unidade base)
+            const inMillimeters = value * conversionTable.length[fromUnit];
+            // Converte para unidade desejada
+            const result = inMillimeters / conversionTable.length[toUnit];
+            
+            document.getElementById('lengthResult').textContent = 
+                `Resultado: ${result.toFixed(4)} ${toUnit}`;
+        }
+        
+        function convertMass() {
+            const value = parseFloat(document.getElementById('massValue').value);
+            const fromUnit = document.getElementById('massFrom').value;
+            const toUnit = document.getElementById('massTo').value;
+            
+            if (isNaN(value)) return;
+            
+            // Converte para miligramas (unidade base)
+            const inMilligrams = value * conversionTable.mass[fromUnit];
+            // Converte para unidade desejada
+            const result = inMilligrams / conversionTable.mass[toUnit];
+            
+            document.getElementById('massResult').textContent = 
+                `Resultado: ${result.toFixed(4)} ${toUnit}`;
+        }
+        
+        function convertTemp() {
+            const value = parseFloat(document.getElementById('tempValue').value);
+            const fromUnit = document.getElementById('tempFrom').value;
+            const toUnit = document.getElementById('tempTo').value;
+            
+            if (isNaN(value)) return;
+            
+            let result;
+            
+            // Converte para Celsius primeiro
+            let inCelsius;
+            switch (fromUnit) {
+                case 'c': inCelsius = value; break;
+                case 'f': inCelsius = (value - 32) * 5/9; break;
+                case 'k': inCelsius = value - 273.15; break;
+            }
+            
+            // Converte de Celsius para unidade desejada
+            switch (toUnit) {
+                case 'c': result = inCelsius; break;
+                case 'f': result = (inCelsius * 9/5) + 32; break;
+                case 'k': result = inCelsius + 273.15; break;
+            }
+            
+            document.getElementById('tempResult').textContent = 
+                `Resultado: ${result.toFixed(2)} ${toUnit === 'c' ? '°C' : toUnit === 'f' ? '°F' : 'K'}`;
+        }
+
+        // ========== GERADOR DE GRÁFICOS ==========
+        let chart = null;
+        
+        function drawGraph() {
+            const functionText = document.getElementById('graphFunction').value;
+            const minX = parseFloat(document.getElementById('graphMinX').value);
+            const maxX = parseFloat(document.getElementById('graphMaxX').value);
+            const step = parseFloat(document.getElementById('graphStep').value);
+            
+            if (isNaN(minX) || isNaN(maxX) || isNaN(step)) return;
+            
+            const labels = [];
+            const data = [];
+            
+            for (let x = minX; x <= maxX; x += step) {
+                labels.push(x.toFixed(2));
+                try {
+                    // Usa eval para calcular y a partir da função fornecida
+                    const y = eval(functionText.replace(/x/g, `(${x})`));
+                    data.push(y);
+                } catch (e) {
+                    console.error(e);
+                    data.push(null);
+                }
+            }
+            
+            const ctx = document.getElementById('graphCanvas').getContext('2d');
+            
+            // Destrói o gráfico anterior se existir
+            if (chart) {
+                chart.destroy();
+            }
+            
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: `y = ${functionText}`,
+                        data: data,
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'x'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'y'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ========== SIMULADOR DE BANCO DE DADOS ==========
+        // Dados de exemplo
+        const dbData = {
+            clientes: [
+                { id: 1, nome: "João Silva", email: "joao@email.com", telefone: "(21) 9999-9999" },
+                { id: 2, nome: "Maria Souza", email: "maria@email.com", telefone: "(21) 8888-8888" },
+                { id: 3, nome: "Carlos Oliveira", email: "carlos@email.com", telefone: "(21) 7777-7777" }
+            ],
+            produtos: [
+                { id: 1, nome: "Notebook", preco: 3500.00, estoque: 10 },
+                { id: 2, nome: "Smartphone", preco: 1500.00, estoque: 20 },
+                { id: 3, nome: "Tablet", preco: 1200.00, estoque: 5 }
+            ],
+            pedidos: [
+                { id: 1, cliente_id: 1, produto_id: 1, quantidade: 1, data: "2023-01-15" },
+                { id: 2, cliente_id: 2, produto_id: 2, quantidade: 2, data: "2023-01-20" },
+                { id: 3, cliente_id: 3, produto_id: 3, quantidade: 1, data: "2023-02-05" }
+            ]
+        };
+        
+        function executeQuery() {
+            const query = document.getElementById('dbQuery').value.trim().toLowerCase();
+            const table = document.getElementById('dbTable').value;
+            const resultsDiv = document.getElementById('dbResults');
+            
+            if (!query) {
+                resultsDiv.innerHTML = '<p class="text-red-400">Digite uma consulta SQL</p>';
+                return;
+            }
+            
+            // Simula operações SQL básicas
+            if (query.startsWith('select')) {
+                // SELECT simples
+                if (query.includes('* from')) {
+                    displayResults(dbData[table], resultsDiv);
+                } else if (query.includes('where')) {
+                    // Filtro básico (simplificado)
+                    const column = query.match(/where\s+(\w+)/i)[1];
+                    const value = query.match(/=\s*['"]?([^'"\s]+)['"]?/i)[1];
+                    
+                    const filtered = dbData[table].filter(item => 
+                        String(item[column]).toLowerCase().includes(value.toLowerCase())
+                    );
+                    
+                    displayResults(filtered, resultsDiv);
+                } else {
+                    resultsDiv.innerHTML = '<p class="text-red-400">Consulta não suportada</p>';
+                }
+            } else if (query.startsWith('insert')) {
+                // INSERT básico (simplificado)
+                const newId = dbData[table].length + 1;
+                dbData[table].push({ id: newId, ...parseInsertValues(query) });
+                resultsDiv.innerHTML = `<p class="text-green-400">Registro inserido com ID ${newId}</p>`;
+            } else if (query.startsWith('delete')) {
+                // DELETE básico (simplificado)
+                const id = parseInt(query.match(/id\s*=\s*(\d+)/i)[1]);
+                const initialLength = dbData[table].length;
+                
+                dbData[table] = dbData[table].filter(item => item.id !== id);
+                
+                if (dbData[table].length < initialLength) {
+                    resultsDiv.innerHTML = '<p class="text-green-400">Registro deletado com sucesso</p>';
+                } else {
+                    resultsDiv.innerHTML = '<p class="text-red-400">Nenhum registro encontrado para deletar</p>';
+                }
+            } else {
+                resultsDiv.innerHTML = '<p class="text-red-400">Comando SQL não suportado</p>';
+            }
+        }
+        
+        function parseInsertValues(query) {
+            // Extrai valores entre parênteses (simplificado)
+            const valuesMatch = query.match(/\(([^)]+)\)/);
+            if (!valuesMatch) return {};
+            
+            const values = valuesMatch[1].split(',').map(v => v.trim().replace(/['"]/g, ''));
+            
+            // Simula mapeamento para colunas (simplificado)
+            return {
+                nome: values[0],
+                email: values[1],
+                telefone: values[2]
+            };
+        }
+        
+        function displayResults(data, container) {
+            if (!data || data.length === 0) {
+                container.innerHTML = '<p class="text-yellow-400">Nenhum resultado encontrado</p>';
+                return;
+            }
+            
+            const table = document.createElement('table');
+            table.className = 'w-full border-collapse';
+            
+            // Cabeçalho
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            headerRow.className = 'bg-gray-700';
+            
+            Object.keys(data[0]).forEach(key => {
+                const th = document.createElement('th');
+                th.className = 'p-2 text-left border-b border-gray-600';
+                th.textContent = key;
+                headerRow.appendChild(th);
+            });
+            
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            
+            // Corpo
+            const tbody = document.createElement('tbody');
+            
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-700 hover:bg-gray-700';
+                
+                Object.values(item).forEach(value => {
+                    const td = document.createElement('td');
+                    td.className = 'p-2';
+                    td.textContent = value;
+                    row.appendChild(td);
+                });
+                
+                tbody.appendChild(row);
+            });
+            
+            table.appendChild(tbody);
+            container.innerHTML = '';
+            container.appendChild(table);
+        }
+        
+        function clearQuery() {
+            document.getElementById('dbQuery').value = '';
+            document.getElementById('dbResults').innerHTML = '<p class="text-gray-400">Execute uma consulta para ver os resultados...</p>';
+        }
+
+        // ========== CALCULADORA DE CONSUMO ELÉTRICO ==========
+        function calculateEnergy() {
+            const power = parseFloat(document.getElementById('powerInput').value);
+            const hours = parseFloat(document.getElementById('hoursInput').value);
+            const days = parseFloat(document.getElementById('daysInput').value);
+            const tariff = parseFloat(document.getElementById('tariffInput').value);
+            
+            if (isNaN(power) || isNaN(hours) || isNaN(days) || isNaN(tariff)) {
+                alert('Preencha todos os campos com valores válidos');
+                return;
+            }
+            
+            // Cálculos
+            const dailyConsumption = (power * hours) / 1000; // kWh por dia
+            const monthlyConsumption = dailyConsumption * days; // kWh por mês
+            const monthlyCost = monthlyConsumption * tariff; // R$ por mês
+            
+            // Exibe resultados
+            document.getElementById('dailyConsumption').textContent = `${dailyConsumption.toFixed(2)} kWh`;
+            document.getElementById('monthlyConsumption').textContent = `${monthlyConsumption.toFixed(2)} kWh`;
+            document.getElementById('monthlyCost').textContent = `R$ ${monthlyCost.toFixed(2)}`;
+        }
+
+        // ========== CALCULADORA DE PORCENTAGENS ==========
+        function changePercentageType() {
+            const calcType = document.getElementById('calcType').value;
+            const inputsDiv = document.getElementById('percentageInputs');
+            
+            // Limpa os inputs
+            inputsDiv.innerHTML = '';
+            
+            switch (calcType) {
+                case 'increase':
+                case 'decrease':
+                    inputsDiv.innerHTML = `
+                        <div class="mb-4">
+                            <label for="originalValue" class="block mb-2">Valor Original</label>
+                            <input type="number" id="originalValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 1000" value="1000">
+                        </div>
+                        <div class="mb-4">
+                            <label for="percentageValue" class="block mb-2">Porcentagem (%)</label>
+                            <input type="number" id="percentageValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 10" value="10">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'percentage':
+                    inputsDiv.innerHTML = `
+                        <div class="mb-4">
+                            <label for="partialValue" class="block mb-2">Valor Parcial</label>
+                            <input type="number" id="partialValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 50" value="50">
+                        </div>
+                        <div class="mb-4">
+                            <label for="totalValue" class="block mb-2">Valor Total</label>
+                            <input type="number" id="totalValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 200" value="200">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'inss':
+                    inputsDiv.innerHTML = `
+                        <div class="mb-4">
+                            <label for="salaryValue" class="block mb-2">Salário Bruto (R$)</label>
+                            <input type="number" id="salaryValue" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 3000" value="3000">
+                        </div>
+                    `;
+                    break;
+                    
+                case 'weighted':
+                    inputsDiv.innerHTML = `
+                        <div class="mb-4">
+                            <label for="grade1" class="block mb-2">Nota 1</label>
+                            <input type="number" step="0.1" id="grade1" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 7.5" value="7.5">
+                        </div>
+                        <div class="mb-4">
+                            <label for="weight1" class="block mb-2">Peso 1</label>
+                            <input type="number" id="weight1" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 2" value="2">
+                        </div>
+                        <div class="mb-4">
+                            <label for="grade2" class="block mb-2">Nota 2</label>
+                            <input type="number" step="0.1" id="grade2" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 8.0" value="8.0">
+                        </div>
+                        <div class="mb-4">
+                            <label for="weight2" class="block mb-2">Peso 2</label>
+                            <input type="number" id="weight2" class="w-full bg-gray-800 text-white p-2 rounded" placeholder="Ex: 3" value="3">
+                        </div>
+                    `;
+                    break;
+            }
+        }
+        
+        function calculatePercentage() {
+            const calcType = document.getElementById('calcType').value;
+            let finalValue, variationValue, inssDetails = '';
+            
+            switch (calcType) {
+                case 'increase':
+                    const originalValue = parseFloat(document.getElementById('originalValue').value);
+                    const percentage = parseFloat(document.getElementById('percentageValue').value);
+                    
+                    if (isNaN(originalValue) || isNaN(percentage)) {
+                        alert('Preencha todos os campos com valores válidos');
+                        return;
+                    }
+                    
+                    variationValue = originalValue * (percentage / 100);
+                    finalValue = originalValue + variationValue;
+                    break;
+                    
+                case 'decrease':
+                    const originalValueDec = parseFloat(document.getElementById('originalValue').value);
+                    const percentageDec = parseFloat(document.getElementById('percentageValue').value);
+                    
+                    if (isNaN(originalValueDec) || isNaN(percentageDec)) {
+                        alert('Preencha todos os campos com valores válidos');
+                        return;
+                    }
+                    
+                    variationValue = originalValueDec * (percentageDec / 100);
+                    finalValue = originalValueDec - variationValue;
+                    break;
+                    
+                case 'percentage':
+                    const partialValue = parseFloat(document.getElementById('partialValue').value);
+                    const totalValue = parseFloat(document.getElementById('totalValue').value);
+                    
+                    if (isNaN(partialValue) || isNaN(totalValue) || totalValue === 0) {
+                        alert('Preencha todos os campos com valores válidos');
+                        return;
+                    }
+                    
+                    finalValue = (partialValue / totalValue) * 100;
+                    variationValue = partialValue;
+                    break;
+                    
+                case 'inss':
+                    const salary = parseFloat(document.getElementById('salaryValue').value);
+                    
+                    if (isNaN(salary) || salary < 0) {
+                        alert('Digite um salário válido');
+                        return;
+                    }
+                    
+                    // Tabela INSS 2023 (simplificada)
+                    let inssValue = 0;
+                    
+                    if (salary <= 1320.00) {
+                        inssValue = salary * 0.075;
+                        inssDetails = '7,5% sobre o salário';
+                    } else if (salary <= 2571.29) {
+                        inssValue = (1320.00 * 0.075) + ((salary - 1320.00) * 0.09);
+                        inssDetails = '7,5% sobre R$ 1.320,00 + 9% sobre o restante';
+                    } else if (salary <= 3856.94) {
+                        inssValue = (1320.00 * 0.075) + ((2571.29 - 1320.00) * 0.09) + ((salary - 2571.29) * 0.12);
+                        inssDetails = '7,5% sobre R$ 1.320,00 + 9% sobre R$ 1.251,29 + 12% sobre o restante';
+                    } else if (salary <= 7507.49) {
+                        inssValue = (1320.00 * 0.075) + ((2571.29 - 1320.00) * 0.09) + ((3856.94 - 2571.29) * 0.12) + ((salary - 3856.94) * 0.14);
+                        inssDetails = '7,5% sobre R$ 1.320,00 + 9% sobre R$ 1.251,29 + 12% sobre R$ 1.285,65 + 14% sobre o restante';
+                    } else {
+                        inssValue = (1320.00 * 0.075) + ((2571.29 - 1320.00) * 0.09) + ((3856.94 - 2571.29) * 0.12) + ((7507.49 - 3856.94) * 0.14);
+                        inssDetails = 'Teto do INSS: R$ 876,97';
+                    }
+                    
+                    finalValue = salary - inssValue;
+                    variationValue = inssValue;
+                    
+                    // Mostra detalhes do INSS
+                    document.getElementById('inssDetails').classList.remove('hidden');
+                    document.getElementById('inssBreakdown').innerHTML = `
+                        <p>Salário bruto: R$ ${salary.toFixed(2)}</p>
+                        <p>Desconto INSS: R$ ${Math.min(inssValue, 876.97).toFixed(2)}</p>
+                        <p>Salário líquido: R$ ${(salary - Math.min(inssValue, 876.97)).toFixed(2)}</p>
+                        <p class="mt-2 text-xs">${inssDetails}</p>
+                    `;
+                    break;
+                    
+                case 'weighted':
+                    const grade1 = parseFloat(document.getElementById('grade1').value);
+                    const weight1 = parseFloat(document.getElementById('weight1').value);
+                    const grade2 = parseFloat(document.getElementById('grade2').value);
+                    const weight2 = parseFloat(document.getElementById('weight2').value);
+                    
+                    if (isNaN(grade1) || isNaN(weight1) || isNaN(grade2) || isNaN(weight2)) {
+                        alert('Preencha todas as notas e pesos');
+                        return;
+                    }
+                    
+                    const totalWeight = weight1 + weight2;
+                    finalValue = ((grade1 * weight1) + (grade2 * weight2)) / totalWeight;
+                    variationValue = totalWeight;
+                    
+                    // Mostra detalhes do cálculo
+                    document.getElementById('inssDetails').classList.remove('hidden');
+                    document.getElementById('inssBreakdown').innerHTML = `
+                        <p>Nota 1: ${grade1.toFixed(1)} (Peso: ${weight1})</p>
+                        <p>Nota 2: ${grade2.toFixed(1)} (Peso: ${weight2})</p>
+                        <p class="mt-2">Média ponderada: ${finalValue.toFixed(2)}</p>
+                    `;
+                    break;
+            }
+            
+            // Formata os valores monetários
+            const formatCurrency = (value) => {
+                return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            };
+            
+            // Atualiza os resultados
+            document.getElementById('finalValue').textContent = 
+                calcType === 'percentage' ? `${finalValue.toFixed(2)}%` : formatCurrency(finalValue);
+                
+            document.getElementById('variationValue').textContent = 
+                calcType === 'percentage' ? variationValue : formatCurrency(variationValue);
+        }
+
+        // ========== SIMULADOR DE MONTAGEM DE PC ==========
+        // Configura o drag and drop
+        document.addEventListener('DOMContentLoaded', function() {
+            const components = document.querySelectorAll('.draggable-component');
+            const dropZone = document.getElementById('pcCase');
+            
+            // Adiciona eventos de drag para cada componente
+            components.forEach(component => {
+                component.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.id);
+                    setTimeout(() => this.classList.add('opacity-0'), 0);
+                });
+                
+                component.addEventListener('dragend', function() {
+                    this.classList.remove('opacity-0');
+                });
+            });
+            
+            // Configura a zona de drop
+            dropZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('border-blue-500');
+            });
+            
+            dropZone.addEventListener('dragleave', function() {
+                this.classList.remove('border-blue-500');
+            });
+            
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('border-blue-500');
+                
+                const componentId = e.dataTransfer.getData('text/plain');
+                const component = document.getElementById(componentId);
+                const componentType = component.getAttribute('data-component');
+                
+                // Verifica se o componente já foi adicionado
+                if (document.querySelector(`.pc-component[data-type="${componentType}"]`)) {
+                    alert('Este componente já foi adicionado ao gabinete!');
+                    return;
+                }
+                
+                // Cria uma cópia do componente no gabinete
+                const componentCopy = component.cloneNode(true);
+                componentCopy.className = 'pc-component bg-gray-700 p-3 rounded absolute cursor-move';
+                componentCopy.style.top = `${e.offsetY - 20}px`;
+                componentCopy.style.left = `${e.offsetX - 20}px`;
+                componentCopy.setAttribute('data-type', componentType);
+                componentCopy.draggable = false;
+                
+                // Permite mover o componente dentro do gabinete
+                let isDragging = false;
+                let offsetX, offsetY;
+                
+                componentCopy.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    offsetX = e.offsetX;
+                    offsetY = e.offsetY;
+                    this.style.zIndex = '10';
+                });
+                
+                document.addEventListener('mousemove', function(e) {
+                    if (!isDragging) return;
+                    
+                    const rect = dropZone.getBoundingClientRect();
+                    const x = e.clientX - rect.left - offsetX;
+                    const y = e.clientY - rect.top - offsetY;
+                    
+                    // Limita o movimento dentro do gabinete
+                    const maxX = rect.width - componentCopy.offsetWidth;
+                    const maxY = rect.height - componentCopy.offsetHeight;
+                    
+                    componentCopy.style.left = `${Math.max(0, Math.min(x, maxX))}px`;
+                    componentCopy.style.top = `${Math.max(0, Math.min(y, maxY))}px`;
+                });
+                
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                    componentCopy.style.zIndex = '1';
+                });
+                
+                // Adiciona botão de remover
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'absolute top-0 right-0 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs transform translate-x-1/2 -translate-y-1/2';
+                removeBtn.innerHTML = '×';
+                removeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    componentCopy.remove();
+                    updatePCComponentsList();
+                });
+                
+                componentCopy.appendChild(removeBtn);
+                dropZone.appendChild(componentCopy);
+                
+                // Remove a mensagem padrão se existir
+                const defaultMessage = dropZone.querySelector('.absolute.inset-0');
+                if (defaultMessage) defaultMessage.remove();
+                
+                updatePCComponentsList();
+            });
+            
+            // Atualiza a lista de componentes montados
+            function updatePCComponentsList() {
+                const componentsInCase = dropZone.querySelectorAll('.pc-component');
+                const componentsList = document.getElementById('pcComponentsList');
+                const pcStatus = document.getElementById('pcStatus');
+                
+                componentsList.innerHTML = '';
+                
+                if (componentsInCase.length === 0) {
+                    pcStatus.innerHTML = '<p>Montagem incompleta</p>';
+                    return;
+                }
+                
+                componentsInCase.forEach(comp => {
+                    const type = comp.getAttribute('data-type');
+                    const nameMap = {
+                        'cpu': 'Processador',
+                        'ram': 'Memória RAM',
+                        'gpu': 'Placa de Vídeo',
+                        'mobo': 'Placa-mãe',
+                        'hdd': 'Armazenamento',
+                        'psu': 'Fonte de Alimentação'
+                    };
+                    
+                    const item = document.createElement('div');
+                    item.className = 'flex justify-between items-center py-1 border-b border-gray-700';
+                    item.innerHTML = `
+                        <span>${nameMap[type]}</span>
+                        <span class="text-green-400">✓</span>
+                    `;
+                    
+                    componentsList.appendChild(item);
+                });
+                
+                pcStatus.innerHTML = componentsInCase.length < 6 ? 
+                    '<p class="text-yellow-400">Montagem incompleta</p>' : 
+                    '<p class="text-green-400">Montagem completa!</p>';
+            }
+        });
+        
+        function validatePC() {
+            const componentsInCase = document.getElementById('pcCase').querySelectorAll('.pc-component');
+            const validationMessages = [];
+            
+            // Verifica componentes essenciais
+            const essentialComponents = ['cpu', 'mobo', 'ram', 'psu'];
+            const missingComponents = essentialComponents.filter(type => 
+                !Array.from(componentsInCase).some(comp => comp.getAttribute('data-type') === type)
+            );
+            
+            if (missingComponents.length > 0) {
+                const names = {
+                    'cpu': 'Processador',
+                    'mobo': 'Placa-mãe',
+                    'ram': 'Memória RAM',
+                    'psu': 'Fonte de Alimentação'
+                };
+                
+                validationMessages.push(
+                    `Faltam componentes essenciais: ${missingComponents.map(c => names[c]).join(', ')}`
+                );
+            }
+            
+            // Verifica compatibilidade básica (simulada)
+            const hasGPU = Array.from(componentsInCase).some(comp => comp.getAttribute('data-type') === 'gpu');
+            const hasHDD = Array.from(componentsInCase).some(comp => comp.getAttribute('data-type') === 'hdd');
+            
+            if (!hasHDD) {
+                validationMessages.push("Sistema sem armazenamento - adicione um HDD/SSD");
+            }
+            
+            // Verifica posicionamento (simplificado)
+            const mobo = document.querySelector('.pc-component[data-type="mobo"]');
+            const cpu = document.querySelector('.pc-component[data-type="cpu"]');
+            const ram = document.querySelector('.pc-component[data-type="ram"]');
+            
+            if (mobo && cpu) {
+                const moboRect = mobo.getBoundingClientRect();
+                const cpuRect = cpu.getBoundingClientRect();
+                
+                // Verifica se o CPU está sobre a placa-mãe
+                if (!isOverlapping(moboRect, cpuRect)) {
+                    validationMessages.push("O processador deve ser colocado sobre a placa-mãe");
+                }
+            }
+            
+            if (mobo && ram) {
+                const moboRect = mobo.getBoundingClientRect();
+                const ramRect = ram.getBoundingClientRect();
+                
+                // Verifica se a RAM está sobre a placa-mãe
+                if (!isOverlapping(moboRect, ramRect)) {
+                    validationMessages.push("A memória RAM deve ser colocada sobre a placa-mãe");
+                }
+            }
+            
+            // Exibe resultados da validação
+            const pcStatus = document.getElementById('pcStatus');
+            
+            if (validationMessages.length === 0) {
+                pcStatus.innerHTML = `
+                    <p class="text-green-400">Montagem validada com sucesso!</p>
+                    <p class="text-sm mt-2">Todos os componentes estão corretamente instalados.</p>
+                `;
+            } else {
+                pcStatus.innerHTML = `
+                    <p class="text-red-400">Problemas encontrados:</p>
+                    <ul class="list-disc list-inside text-sm mt-2">
+                        ${validationMessages.map(msg => `<li>${msg}</li>`).join('')}
+                    </ul>
+                `;
+            }
+        }
+        
+        function isOverlapping(rect1, rect2) {
+            return !(
+                rect1.right < rect2.left || 
+                rect1.left > rect2.right || 
+                rect1.bottom < rect2.top || 
+                rect1.top > rect2.bottom
+            );
+        }
+
+        // Inicializa algumas ferramentas ao carregar
+        window.onload = function() {
+            // Desenha um gráfico inicial
+            drawGraph();
+            
+            // Calcula um exemplo de consumo elétrico
+            calculateEnergy();
+            
+            // Calcula um exemplo de porcentagem
+            calculatePercentage();
+        };
+    </script>
+</body>
+</html>

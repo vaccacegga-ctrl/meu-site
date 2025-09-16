@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eter News</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+  </head>
+    
+    
+    
+    
+    
+    
+    
+    <style>
+    
+       
+
+
+
+
+
+
+       * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        body {
+            background: url('lofi.jpg');
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0); /* Fundo transparente */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%; /* Reduzir o padding */
+            backdrop-filter: blur(25px);
+    width: 100%; /* Adicione esta linha */
+    height: 70px; /* Altura reduzida */
+    z-index: 1000; /* Adicione esta linha */
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduzir o espaço entre logo e texto */
+        }
+
+        .logo h1 {
+            font-size: 30px; /* Tamanho da fonte reduzido */
+        }
+
+        .navigation {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto; /* Move a navegação para a direita */
+        }
+
+        .navigation li {
+            list-style-type: none;
+        }
+
+        .navigation li a {
+            text-decoration: none;
+            font-size: 12px; /* Tamanho da fonte reduzido */
+            font-weight: 600;
+            padding: 5px 10px; /* Reduzir o padding */
+            border-radius: 50px; /* Bordas arredondadas */
+            transition: 150ms;
+        }
+
+        .navigation li a:hover {
+            background: #4a4a4a;
+        }
+
+        input {
+            display: none;
+        }
+
+        .menu {
+            display: none;
+        }
+
+
+
+
+
+
+
+
+
+
+        
+        @media screen and (max-width: 952px) {
+    .navigation {
+        position: absolute;
+        top: 70px;
+        flex-direction: column;
+        align-items: center; /* Centraliza os itens */
+        gap: 20px; /* Espaçamento entre os itens */
+        background: rgba(0, 0, 0, 0.65);
+        width: 100%;
+        right: 0;
+        padding: 0; /* Remova o padding */
+        margin: 0; /* Remova a margin */
+        display: none; /* Esconda o menu */
+        text-align: center; /* Centraliza o texto da lista */
+    }
+
+    input:checked ~ .navigation {
+        display: block; /* Exiba o menu */
+        padding: 20px 0; /* Adicione padding */
+    }
+
+    .navigation li {
+        font-size: 18px; /* Aumenta o tamanho da fonte */
+        margin: 20px 0; /* Aumenta o espaçamento vertical entre os itens */
+    }
+
+    .navigation li a {
+        padding: 10px 20px; /* Aumenta o padding para mais espaço */
+        display: block; /* Faz o link ocupar toda a largura do item da lista */
+    }
+}
+
+
+
+
+
+
+
+.menu {
+    display: none; /* Esconde o botão hamburguer por padrão */
+}
+
+@media screen and (max-width: 952px) {
+    .menu {
+        display: block; /* Exibe o botão hamburguer apenas em telas menores */
+        width: 50px; /* Largura do botão hamburguer */
+    }
+}
+    .menu label {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .x-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .line-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .x-icon {
+        display: block;
+    }
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #111;
+            color: #FFFFFF;
+        }
+
+        /* Header */
+        header {
+    background-color: transparent; /* Torna o cabeçalho transparente */
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    position: absolute; /* Adicione esta linha */
+    width: 100%; /* Adicione esta linha */
+    z-index: 1000; /* Adicione esta linha */
+}
+        .hamburger {
+            color: #FFFFFF;
+            font-size: 1.5rem; /* Tamanho do ícone do menu */
+            text-decoration: none; /* Remove sublinhado */
+            margin-right: auto; /* Empurra a logo para o centro */
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: center; /* Centraliza a logo */
+            flex: 1; /* Permite que a logo ocupe o espaço restante */
+        }
+
+        .menu {
+            margin-left: auto; /* Alinha o menu à direita */
+        }
+
+        .menu a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Menu Suspenso */
+        .dropdown {
+            display: none; /* Esconde o menu por padrão */
+            position: fixed; /* Fixa o menu na tela */
+            top: 0; /* Alinha ao topo */
+            left: 0; /* Alinha à esquerda */
+            width: 100%; /* Largura total */
+            height: 100%; /* Altura total */
+            background-color: rgba(34, 34, 34, 0.95); /* Fundo escuro com transparência */
+            z-index: 1000; /* Garante que o menu fique acima de outros elementos */
+            flex-direction: column; /* Coloca os itens em coluna */
+            align-items: center; /* Centraliza os itens */
+            justify-content: center; /* Centraliza verticalmente */
+        }
+
+        .dropdown a {
+            display: block; /* Faz cada item ocupar toda a largura */
+            padding: 1rem; /* Espaçamento interno */
+            color: #FFFFFF; /* Cor do texto */
+            text-decoration: none; /* Remove sublinhado */
+            font-size: 1.5rem; /* Tamanho do texto */
+            width: 100%; /* Largura total */
+            text-align: center; /* Centraliza o texto */
+        }
+
+        .dropdown a:hover {
+            background-color: #919191; /* Cor ao passar o mouse */
+        }
+
+        .close-menu {
+            position: absolute; /* Posiciona o botão de fechar */
+            top: 1rem; /* Distância do topo */
+            right: 1rem; /* Distância da direita */
+            font-size: 1.5rem; /* Tamanho do ícone */
+            color: #FFFFFF; /* Cor do ícone */
+            cursor: pointer; /* Muda o cursor para indicar que é clicável */
+        }
+
+        /* Hero Section */
+        .hero {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://quintinews.wordpress.com/wp-content/uploads/2012/05/imagem-085.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* Ticker */
+        .ticker {
+            background-color:#212121;
+            padding: 1rem;
+            overflow: hidden;
+            
+        }
+
+        .ticker p {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+      
+
+        .containerint {
+           
+            width: 100%;
+            max-width: 1040px;
+            margin: auto;
+            background-color: rgb(0, 0, 0);
+            margin-top: 20px; /* Add margin to separate from the slideshow */
+
+        }
+
+        .rightside {
+            width: 275px;
+            min-height: 200px;
+            background-color: rgb(154, 154, 154);
+            float: right;
+            margin-left: 12px;
+
+        }
+
+        
+
+        .leftside {
+            width: 753px;
+            float: left;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        .widget {
+            background-color: rgb(0, 0, 0);
+            border: 1px solid rgb(77, 77, 77);
+            margin-bottom: 15px;
+            
+        }
+
+        .widget_titulo {
+            height: 30px;
+            background-color: #494949;
+            border-bottom: 1px solid rgb(255, 255, 255);
+            line-height: 30px;
+            padding-left: 4px;
+        }
+
+        .widget_conteudo {
+            text-align: center;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .noticia_item {
+            font-size: 14px;
+            margin: 0px 10px;
+            padding: 10px 0px;
+            text-align: left;
+            border-bottom: 1px solid grey;
+        }
+
+        .noticia_item a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+        }
+
+        .slideshow {
+            height: 335px;
+            background-color: #CCC;
+            overflow: hidden; /* Tudo que não estiver dentro da div slideshow não será mostrado */
+            margin-bottom: 20px;
+            
+        }
+
+        .slideshow_area {
+            width: 3012px; /* 5 vezes a largura do slide */
+            height: 335px;
+            transition: all 1s linear;
+        }
+
+        .slide {
+            height: 335px;
+            float: left;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .slide_info {
+            height: 70px;
+            background-image: url('../images/slideshow_bg.png');
+            background-size: 70px;
+            background: linear-gradient(rgba(255,255,255,0), rgba(0,0,0,1));
+            margin-top: 265px;
+        }
+
+        .slide_info_titulo {
+            font-size: 20px;
+            color: white;
+            padding-top: 15px;
+            padding-left: 20px;
+        }
+
+        .slide_info_subtitulo {
+            font-size: 13px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .slide_bolinhas {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            padding: 5px;
+        }
+
+        .bolinha {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 5px;
+            cursor: pointer; /* Aparecer o cursor ao passar o mouse */
+            border-radius: 10px;
+            background-color: rgb(100, 100, 100);
+        }
+
+        .noticiaarea1 {
+            width: 430px;
+            float: left;
+        }
+
+        .noticiaarea2 {
+            width: 321px;
+            float: left;
+        }
+
+        .noticiaitem {
+            text-align: left;
+            height: 88px;
+            margin-top: 7px;
+            margin-bottom: 15px;
+        }
+
+        .noticiaimg {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgb(255, 255, 255);
+            padding: 3px;
+            float: left;
+        }
+
+        .noticiatitulo {
+            margin-left: 6px;
+            font-size: 16px;
+            float: left;
+            width: 226px;
+        }
+
+        .noticiainfo {
+            width: 220px;
+            font-size: 12px;
+            margin-left: 6px;
+            margin-top: 5px;
+            color: #999;
+            float: left;
+        }
+
+        .noticiabig {
+            margin-left: 10px;
+        }
+
+        .noticiabig .noticiaimg {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiaimg img {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiatitulo {
+            width: 384px;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .noticiabig .noticiainfo {
+            width: 392px;
+            margin-bottom: 5px;
+        }
+
+        .menumobile {
+            display: none;
+        }
+
+
+
+
+
+
+        
+        @media only screen and (min-width: 906px) and (max-width: 1057px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 890px;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .leftside {
+                width: 603px;
+            }
+
+            .noticiaarea1 {
+                width: 280px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 250px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 250px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 250px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (min-width: 783px) and (max-width: 906px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 768px;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+            }
+
+            .noticiaarea1 {
+                width: 445px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 415px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 415px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 415px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (max-width: 783px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 320px;
+            }
+
+            .topoleft {
+                display: none;
+            }
+
+            .toporight {
+                width: 100%;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .menu ul {
+                display: none;
+                position: absolute;
+                background-color: red;
+                z-index: 10;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            .menu li {
+                float: none;
+                height: auto;
+            }
+
+            .menu li img {
+                display: none;
+            }
+
+            .submenu {
+                width: 220px;
+                position: static;
+                display: block;
+            }
+
+            .submenu div {
+                width: 210px;
+            }
+
+            .menuint li {
+                width: 200px;
+            }
+
+            .menumobile {
+                display: block;
+            }
+
+            .ultimasnoticias {
+                display: none;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+                margin-top: 10px;
+            }
+
+            .noticiaarea1 {
+                height: auto;
+                width: 320px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 290px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 290px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 290px;
+                font-size: 25px;
+            }
+
+            .noticiabig .noticiainfo {
+                width: 290px;
+            }
+
+            .noticiaarea2 {
+                width: 300px;
+                margin: auto;
+                float: none;
+                clear: both;
+                padding-top: 20px;
+            }
+
+            .noticiaitem {
+                clear: both;
+            }
+
+            .noticiatitulo {
+                width: 206px;
+            }
+
+            .noticiainfo {
+                width: 206px;
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
+            
+        }
+    </style>
+
+
+
+
+
+
+
+
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://i.ibb.co/39Bkx3KJ/20250322-195214.png" alt="Logo" style="height: 50px;"> <!-- Ajustar a altura do logo -->
+                <h1>ETER NEWS</h1>
+            </div>
+            <input type="checkbox" id="checkbox">
+            <div class="menu">
+                <label for="checkbox"></label>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="line-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25
+    
+                    h16.5" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="x-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <ul class="navigation">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Esportes</a></li>
+                <li><a href="#" id="countdown-link">Contagem</a></li>
+                <li><a href="#" id="cardapio-link">Cardápio</a></li>
+                <li><a href="#">Sobre Nós</a></li>
+                <li><a href="#">Links</a></li>
+              
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title">Xadrez</h1>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body onload="inicia_jogo();">
+<div id="fundo"></div>
+<div id="escolhecor-inicio" class="escolhe" >
+	<div onclick="escolhecor_incio('branco');">&#9812;</div>
+   	<div onclick="escolhecor_incio('preto');">&#9818;</div>
+</div>
+<div id="escolhebranco" class="escolhe">
+	<div onclick="escolhe('rainha','branco');">&#9813;</div>
+    <div onclick="escolhe('torre','branco');">&#9814;</div>
+    <div onclick="escolhe('cavalo','branco');">&#9816;</div>
+    <div onclick="escolhe('bispo','branco');">&#9815;</div>
+</div>
+<div id="escolhepreto" class="escolhe">
+	<div onclick="escolhe('rainha','preto');">&#9819;</div>
+    <div onclick="escolhe('torre','preto');">&#9820;</div>
+    <div onclick="escolhe('cavalo','preto');">&#9822;</div>
+    <div onclick="escolhe('bispo','preto');">&#9821;</div>
+</div>
+
+<div id="tabuleiro">
+<div id="t11" onclick="seleciona(1,1);"></div>	<div id="t12" onclick="seleciona(1,2);"></div>
+<div id="t13" onclick="seleciona(1,3);"></div>	<div id="t14" onclick="seleciona(1,4);"></div>
+<div id="t15" onclick="seleciona(1,5);"></div>	<div id="t16" onclick="seleciona(1,6);"></div>
+<div id="t17" onclick="seleciona(1,7);"></div>	<div id="t18" onclick="seleciona(1,8);"></div>
+
+<div id="t21" onclick="seleciona(2,1);"></div>	<div id="t22" onclick="seleciona(2,2);"></div>
+<div id="t23" onclick="seleciona(2,3);"></div>	<div id="t24" onclick="seleciona(2,4);"></div>
+<div id="t25" onclick="seleciona(2,5);"></div>	<div id="t26" onclick="seleciona(2,6);"></div>
+<div id="t27" onclick="seleciona(2,7);"></div>	<div id="t28" onclick="seleciona(2,8);"></div>
+
+<div id="t31" onclick="seleciona(3,1);"></div>	<div id="t32" onclick="seleciona(3,2);"></div>
+<div id="t33" onclick="seleciona(3,3);"></div>	<div id="t34" onclick="seleciona(3,4);"></div>
+<div id="t35" onclick="seleciona(3,5);"></div>	<div id="t36" onclick="seleciona(3,6);"></div>
+<div id="t37" onclick="seleciona(3,7);"></div>	<div id="t38" onclick="seleciona(3,8);"></div>
+
+<div id="t41" onclick="seleciona(4,1);"></div>	<div id="t42" onclick="seleciona(4,2);"></div>
+<div id="t43" onclick="seleciona(4,3);"></div>	<div id="t44" onclick="seleciona(4,4);"></div>
+<div id="t45" onclick="seleciona(4,5);"></div>	<div id="t46" onclick="seleciona(4,6);"></div>
+<div id="t47" onclick="seleciona(4,7);"></div>	<div id="t48" onclick="seleciona(4,8);"></div>
+
+<div id="t51" onclick="seleciona(5,1);"></div>	<div id="t52" onclick="seleciona(5,2);"></div>
+<div id="t53" onclick="seleciona(5,3);"></div>	<div id="t54" onclick="seleciona(5,4);"></div>
+<div id="t55" onclick="seleciona(5,5);"></div>	<div id="t56" onclick="seleciona(5,6);"></div>
+<div id="t57" onclick="seleciona(5,7);"></div>	<div id="t58" onclick="seleciona(5,8);"></div>
+
+<div id="t61" onclick="seleciona(6,1);"></div>	<div id="t62" onclick="seleciona(6,2);"></div>
+<div id="t63" onclick="seleciona(6,3);"></div>	<div id="t64" onclick="seleciona(6,4);"></div>
+<div id="t65" onclick="seleciona(6,5);"></div>	<div id="t66" onclick="seleciona(6,6);"></div>
+<div id="t67" onclick="seleciona(6,7);"></div>	<div id="t68" onclick="seleciona(6,8);"></div>
+
+<div id="t71" onclick="seleciona(7,1);"></div>	<div id="t72" onclick="seleciona(7,2);"></div>
+<div id="t73" onclick="seleciona(7,3);"></div>	<div id="t74" onclick="seleciona(7,4);"></div>
+<div id="t75" onclick="seleciona(7,5);"></div>	<div id="t76" onclick="seleciona(7,6);"></div>
+<div id="t77" onclick="seleciona(7,7);"></div>	<div id="t78" onclick="seleciona(7,8);"></div>
+
+<div id="t81" onclick="seleciona(8,1);"></div>	<div id="t82" onclick="seleciona(8,2);"></div>
+<div id="t83" onclick="seleciona(8,3);"></div>	<div id="t84" onclick="seleciona(8,4);"></div>
+<div id="t85" onclick="seleciona(8,5);"></div>	<div id="t86" onclick="seleciona(8,6);"></div>
+<div id="t87" onclick="seleciona(8,7);"></div>	<div id="t88" onclick="seleciona(8,8);"></div>
+
+</div>
+</body>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+
+
+
+
+
+function inicia_jogo(){
+vez = "branco"; //vez de quem jogar
+
+//muda a classe das pecas pretas(encima) para mostrar imgens das pecas
+	document.getElementById("t11").innerHTML = "&#9820;";
+	document.getElementById("t12").innerHTML = "&#9822;";
+	document.getElementById("t13").innerHTML = "&#9821;";
+	document.getElementById("t14").innerHTML = "&#9819;";
+	document.getElementById("t15").innerHTML = "&#9818;";
+	document.getElementById("t16").innerHTML = "&#9821;";
+	document.getElementById("t17").innerHTML = "&#9822;";
+	document.getElementById("t18").innerHTML = "&#9820;";
+	
+	document.getElementById("t21").innerHTML = "&#9823;";
+	document.getElementById("t22").innerHTML = "&#9823;";
+	document.getElementById("t23").innerHTML = "&#9823;";
+	document.getElementById("t24").innerHTML = "&#9823;";
+	document.getElementById("t25").innerHTML = "&#9823;";
+	document.getElementById("t26").innerHTML = "&#9823;";
+	document.getElementById("t27").innerHTML = "&#9823;";
+	document.getElementById("t28").innerHTML = "&#9823;";
+	
+//muda a classe das pecas brancas(embaixo) para mostrar imgens das pecas
+	document.getElementById("t81").innerHTML = "&#9814;";
+	document.getElementById("t82").innerHTML = "&#9816;";
+	document.getElementById("t83").innerHTML = "&#9815;";
+	document.getElementById("t84").innerHTML = "&#9813;";
+	document.getElementById("t85").innerHTML = "&#9812;";
+	document.getElementById("t86").innerHTML = "&#9815;";
+	document.getElementById("t87").innerHTML = "&#9816;";
+	document.getElementById("t88").innerHTML = "&#9814;";
+	
+	document.getElementById("t71").innerHTML = "&#9817;";
+	document.getElementById("t72").innerHTML = "&#9817;";
+	document.getElementById("t73").innerHTML = "&#9817;";
+	document.getElementById("t74").innerHTML = "&#9817;";
+	document.getElementById("t75").innerHTML = "&#9817;";
+	document.getElementById("t76").innerHTML = "&#9817;";
+	document.getElementById("t77").innerHTML = "&#9817;";
+	document.getElementById("t78").innerHTML = "&#9817;";	
+	
+
+
+	//cria array que var receber as posicoes do tabuleiro
+	cria_array();
+	function cria_array(){
+		var x,y;
+		
+		peca = new Array();
+		
+		for(x=1;x<=8;x++){
+			
+			peca[x] = new Array();
+			
+			for(y=1;y<=8;y++){
+			
+				peca[x][y] = new Array();
+				peca[x][y]['peca'] = false; 		//defino como falso para as que não começam com peça ficarem nulas
+				peca[x][y]['cor'] = false;			//defino como falso para as que não começam com peça ficarem nulas
+			 
+			}
+		}
+		
+
+		il = new Array();
+		il['preto'] = new Array();
+		il['branco'] = new Array();
+	
+	}
+
+
+	
+	
+		
+//posiciona as pecas pretas no array
+	peca[1][1]['peca']="torre";		peca[1][1]['cor']="preto";	peca[1][1]['mov']=0; il['preto']['torre'] = "&#9820;";
+	peca[1][2]['peca']="cavalo";	peca[1][2]['cor']="preto";	peca[1][2]['mov']=0; il['preto']['cavalo'] = "&#9822;";
+	peca[1][3]['peca']="bispo"; 	peca[1][3]['cor']="preto";	peca[1][3]['mov']=0; il['preto']['bispo'] = "&#9821;";
+	peca[1][4]['peca']="rainha";	peca[1][4]['cor']="preto";	peca[1][4]['mov']=0; il['preto']['rainha'] = "&#9819;";
+	peca[1][5]['peca']="rei";		peca[1][5]['cor']="preto";	peca[1][5]['mov']=0; il['preto']['rei'] = "&#9818;";
+	peca[1][6]['peca']="bispo";		peca[1][6]['cor']="preto";	peca[1][6]['mov']=0; 
+	peca[1][7]['peca']="cavalo";	peca[1][7]['cor']="preto";	peca[1][7]['mov']=0; 
+	peca[1][8]['peca']="torre";		peca[1][8]['cor']="preto";	peca[1][8]['mov']=0; 
+
+	peca[2][1]['peca']="peao";		peca[2][1]['cor']="preto";	peca[2][1]['mov']=0; il['preto']['peao'] = "&#9823;";
+	peca[2][2]['peca']="peao";		peca[2][2]['cor']="preto";	peca[2][2]['mov']=0;
+	peca[2][3]['peca']="peao"; 		peca[2][3]['cor']="preto";	peca[2][3]['mov']=0;
+	peca[2][4]['peca']="peao";		peca[2][4]['cor']="preto";	peca[2][4]['mov']=0;
+	peca[2][5]['peca']="peao";		peca[2][5]['cor']="preto";	peca[2][5]['mov']=0;
+	peca[2][6]['peca']="peao";		peca[2][6]['cor']="preto";	peca[2][6]['mov']=0;
+	peca[2][7]['peca']="peao";		peca[2][7]['cor']="preto";	peca[2][7]['mov']=0;
+	peca[2][8]['peca']="peao";		peca[2][8]['cor']="preto";	peca[2][8]['mov']=0;	
+
+//posiciona as pecas brancas no array	
+	peca[8][1]['peca']="torre";		peca[8][1]['cor']="branco";	peca[8][1]['mov']=0; il['branco']['torre'] = "&#9814;";
+	peca[8][2]['peca']="cavalo";	peca[8][2]['cor']="branco";	peca[8][2]['mov']=0; il['branco']['cavalo'] = "&#9816;";
+	peca[8][3]['peca']="bispo"; 	peca[8][3]['cor']="branco";	peca[8][3]['mov']=0; il['branco']['bispo'] = "&#9815;";
+	peca[8][4]['peca']="rainha";	peca[8][4]['cor']="branco";	peca[8][4]['mov']=0; il['branco']['rainha'] = "&#9813;";
+	peca[8][5]['peca']="rei";		peca[8][5]['cor']="branco";	peca[8][5]['mov']=0; il['branco']['rei'] = "&#9812;";
+	peca[8][6]['peca']="bispo";		peca[8][6]['cor']="branco";	peca[8][6]['mov']=0;
+	peca[8][7]['peca']="cavalo";	peca[8][7]['cor']="branco";	peca[8][7]['mov']=0;
+	peca[8][8]['peca']="torre";		peca[8][8]['cor']="branco";	peca[8][8]['mov']=0;
+
+	peca[7][1]['peca']="peao";		peca[7][1]['cor']="branco";	peca[7][1]['mov']=0; il['branco']['peao'] = "&#9817;";
+	peca[7][2]['peca']="peao";		peca[7][2]['cor']="branco";	peca[7][2]['mov']=0;
+	peca[7][3]['peca']="peao"; 		peca[7][3]['cor']="branco";	peca[7][3]['mov']=0;
+	peca[7][4]['peca']="peao";		peca[7][4]['cor']="branco";	peca[7][4]['mov']=0;
+	peca[7][5]['peca']="peao";		peca[7][5]['cor']="branco";	peca[7][5]['mov']=0;
+	peca[7][6]['peca']="peao";		peca[7][6]['cor']="branco";	peca[7][6]['mov']=0;
+	peca[7][7]['peca']="peao";		peca[7][7]['cor']="branco";	peca[7][7]['mov']=0;
+	peca[7][8]['peca']="peao";		peca[7][8]['cor']="branco";	peca[7][8]['mov']=0;	
+
+
+
+///aray para movimentar as pecas
+	movimenta = new Array();
+	
+	movimenta['selecionada'] = new Array();
+	movimenta['selecionada']['x'] =0;
+	movimenta['selecionada']['y'] =0;
+	movimenta['selecionada']['peca']="0";
+	movimenta['selecionada']['cor']="0";
+	
+	movimenta['destino'] = new Array();
+	movimenta['destino']['x'] =0;
+	movimenta['destino']['y'] =0; 
+	movimenta['destino']['peca'] ="0";
+	movimenta['destino']['cor']="0";
+
+///aray para os possiveis movimentos
+	possiveis = new Array();
+
+
+}
+
+function possiveis_movimentos(){
+		var x,y;
+		var c =0; //contador pro array possiveis
+		var i; //contador pros for
+		x = movimenta['selecionada']['x'];
+		y = movimenta['selecionada']['y'];
+
+		document.getElementById('t'+x+y).style.backgroundColor = "#3C9"; //muda cor de fundo
+		possiveis[c] = "t"+x+y; c++;
+
+///////////////////////////////////////////////////////////////////////////////////PEAO////////////////////////////////
+	if(peca[x][y]['peca']=='peao'){
+		if(peca[x][y]['cor']=="branco"){
+
+				if(!peca[x-1][y]['peca']){
+					possivel(x-1,y);
+				}if(y-1>0 && peca[x-1][y-1]['peca']){
+					possivel(x-1,y-1);						
+				}
+				if(y+1<9 && peca[x-1][y+1]['peca']){
+					possivel(x-1,y+1);					
+				}					
+
+				if(x==7){				
+					if(!peca[x-2][y]['peca'] && !peca[x-1][y]['peca']){
+						possivel(x-2,y);
+					}
+				}
+
+		}
+		
+		
+		if(peca[x][y]['cor']=="preto"){
+				
+				if(!peca[x+1][y]['peca']){
+					possivel(x+1,y);
+				}if(y-1>0 && peca[x+1][y-1]['peca']){
+					possivel(x+1,y-1);						
+				}
+				if(y+1<9 && peca[x+1][y+1]['peca']){
+					possivel(x+1,y+1);					
+				}					
+
+				if(x==2){
+				
+					if(!peca[x+2][y]['peca'] && !peca[x+1][y]['peca']){
+						possivel(x+2,y);
+					}
+		
+				}
+
+		}
+	}
+///////////////////////////////////////////////////////////////////////////////////////FIM PEAO//////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////////////CAVALO ////////////////////////////////
+
+	if(peca[x][y]['peca']=='cavalo'){
+		
+		possivel(x-1,y-2);
+		possivel(x+1,y+2);
+		possivel(x+1,y-2);
+		possivel(x-1,y+2);
+		possivel(x-2,y-1);
+		possivel(x+2,y+1);
+		possivel(x+2,y-1);
+		possivel(x-2,y+1);
+		
+	}
+//////////////////////////////////////////////////////////////////////////////////////FIM CAVALO ////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////////////REI ///////////////////////////////////
+	if(peca[x][y]['peca']=='rei'){
+		possivel(x-1,y);
+		possivel(x,y-1);
+		possivel(x-1,y-1);
+		possivel(x+1,y);
+		possivel(x,y+1);
+		possivel(x+1,y+1);
+		possivel(x-1,y+1);
+		possivel(x+1,y-1);
+	}
+//////////////////////////////////////////////////////////////////////////////////////FIM REI ////////////////////////////
+
+
+//////////////////////////////////////////////////////////////////////////////////////TORRE ///////////////////////////////////
+	if(peca[x][y]['peca']=='torre'){
+		
+		for(i=1;possivel(x-i,y);i++);
+		for(i=1;possivel(x+i,y);i++);
+		for(i=1;possivel(x,y-i);i++);
+		for(i=1;possivel(x,y+i);i++);
+	}
+//////////////////////////////////////////////////////////////////////////////////////FIM TORRE ////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////////////BISPO ///////////////////////////////////
+	if(peca[x][y]['peca']=='bispo'){
+		
+		for(i=1;possivel(x-i,y-i);i++);
+		for(i=1;possivel(x+i,y+i);i++);
+		for(i=1;possivel(x-i,y+i);i++);
+		for(i=1;possivel(x+i,y-i);i++);
+	}
+//////////////////////////////////////////////////////////////////////////////////////FIM BISPO ////////////////////////////
+
+//////////////////////////////////////////////////////////////////////////////////////RAINHA ///////////////////////////////////
+	if(peca[x][y]['peca']=='rainha'){
+		
+		for(i=1;possivel(x-i,y-i);i++);
+		for(i=1;possivel(x+i,y+i);i++);
+		for(i=1;possivel(x-i,y+i);i++);
+		for(i=1;possivel(x+i,y-i);i++);
+		for(i=1;possivel(x-i,y);i++);
+		for(i=1;possivel(x+i,y);i++);
+		for(i=1;possivel(x,y-i);i++);
+		for(i=1;possivel(x,y+i);i++);
+		
+	}
+//////////////////////////////////////////////////////////////////////////////////////FIM RAINHA ////////////////////////////
+
+
+
+function possivel(px,py){
+		if(px>0 && px <9 && py>0 && py <9 && peca[px][py]['cor']!= movimenta['selecionada']['cor']){
+			document.getElementById('t'+(px)+(py)).style.backgroundColor = "#3C9"; //muda cor de fundo
+			possiveis[c] = "t"+(px)+(py); c++;
+			
+			if(!peca[px][py]['peca']){
+				return true;
+			}
+		}else{
+			return false;
+		}
+
+	
+	}
+
+	return c;
+}
+
+function volta_fundo(){
+	var cf;
+	for(cf=0;cf<possiveis.length;cf++){
+		document.getElementById(possiveis[cf]).style.backgroundColor = "";
+	}	
+}
+
+function verifica_possivel(x,y,c){
+	var pode=0;
+	var cp;
+	var div = "t"+x+y;
+	
+	for(cp=1;cp<c;cp++){
+		
+		if(possiveis[cp]==div){
+			pode ++;
+		}
+		if(pode>0){
+			return 1;
+		}
+	}	
+	
+}
+
+function seleciona(x,y){
+	
+		
+		if((movimenta['selecionada']['x']==0 || peca[x][y]['cor'] == movimenta['selecionada']['cor']) && peca[x][y]['cor']==vez){
+			if(movimenta['selecionada']['x']!=0){
+				volta_fundo(); //volta a cor de fundo normal
+			}
+			if(peca[x][y]['peca']){ //se tiver uma peca nessa posição
+				movimenta['selecionada']['x'] = x;	//recebe x selecionado
+				movimenta['selecionada']['y'] = y;  //recebe y selecionado
+				movimenta['selecionada']['peca'] = peca[x][y]['peca']; //recebe a peca selecionada
+				movimenta['selecionada']['cor'] = peca[x][y]['cor'];	//recebe a cor selecionada
+				
+				cont_possiveis = possiveis_movimentos();	
+			}
+			
+		}else if(verifica_possivel(x,y,cont_possiveis)){ //se for segundo clique e a cor da peca destino for diferente da selecionada
+			
+			if(peca[x][y]['peca']=="rei"){
+				alert(movimenta['selecionada']['cor']+" venceu (:");
+				
+			}
+			
+			//Pra trocar de peça quando o peão chegar do outro lado
+			if(movimenta['selecionada']['peca']=='peao' && movimenta['selecionada']['cor']=='branco' && x==1){
+				document.getElementById('escolhebranco').style.display='block';	
+				document.getElementById('fundo').style.display='block';	
+				xe=x;ye=y;
+			}
+			if(movimenta['selecionada']['peca']=='peao' && movimenta['selecionada']['cor']=='preto' && x==8){
+				document.getElementById('escolhepreto').style.display='block';	
+				document.getElementById('fundo').style.display='block';					
+				xe=x;ye=y;
+			}
+			
+			if(peca[x][y]['cor'] != movimenta['selecionada']['cor']){
+				movimenta['destino']['x'] =x;	//recebe o x do destino(segundo clique)
+				movimenta['destino']['y'] =y;  //recebe y do destino(segundo clique)
+				
+				if(peca[x][y]['peca']){  //se tiver alguma peca nessa posição
+					movimenta['destino']['peca'] = peca[x][y]['peca'];	//destino recebe a peca selecionada
+					movimenta['destino']['cor'] = peca[x][y]['cor'];	//destino recebe a cor selecionada
+				}
+				
+				
+				document.getElementById("t"+movimenta['selecionada']['x']+""+movimenta['selecionada']['y']).innerHTML = ""; //selcionada fica sem imagem
+				document.getElementById("t"+x+""+y).innerHTML = il[movimenta['selecionada']['cor']][movimenta['selecionada']['peca']]; //destino recebe a imagem da peça selecinada
+				peca[x][y]['peca']=movimenta['selecionada']['peca'];	//posicao destino recebe a peca
+				peca[x][y]['cor']=movimenta['selecionada']['cor'];		//posicao destino recebe a cor
+								
+				peca[movimenta['selecionada']['x']][movimenta['selecionada']['y']]['peca'] = false;		//peca selecionada recebe 0
+				peca[movimenta['selecionada']['x']][movimenta['selecionada']['y']]['cor'] = false;		//cor selecionada recebe 0
+					
+				movimenta['selecionada']['x'] =0;	//selecionada x recebe 0 (pra na proxima ver q é o primeiro movimento)
+				movimenta['selecionada']['y'] =0;	//selecionada y recebe 0 (pra na proxima ver q é o primeiro movimento)
+				movimenta['selecionada']['peca']="0";	//selecionada peca recebe 0 (pra na proxima ver q é o primeiro movimento)
+				movimenta['selecionada']['cor']="0";	//selecionada cor recebe 0 (pra na proxima ver q é o primeiro movimento)
+				
+				
+			}
+
+			volta_fundo(); //volta a cor de fundo normal
+			
+			if(vez=="branco"){vez="preto";}else{vez="branco";} //troca a vez
+
+		}
+		
+		
+
+	
+}
+
+	function escolhe(pecae,core){
+			peca[xe][ye]['peca']=pecae;
+			document.getElementById("t"+xe+""+ye).innerHTML = il[core][pecae];
+			document.getElementById('escolhe'+core).style.display='none';
+			document.getElementById('fundo').style.display='none';
+	}
+
+	function escolhecor_incio(cor){
+			document.getElementById('escolhecor-inicio').style.display='none';
+			document.getElementById('fundo').style.display='none';
+			vez = cor; //vez de quem jogar
+
+	}
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+<body> <footer>
+    <div class="row">
+        <div class="col">
+            <img src="https://i.ibb.co/gL0Z997g/20250324-003205.png" class="logo" alt="">
+            <p>A plataforma da ETER República mantém alunos e a comunidade escolar atualizados sobre notícias, eventos e oportunidades em tempo real, facilitando o acesso a informações e garantindo que ninguém perca eventos ou chances profissionais.</p>
+        </div>
+        <div class="col">
+            <h3>Contato <div class="underline"><span></span></div></h3>
+            <p>ITPL Road</p>
+            <p>Dhania, Dhaka</p>
+            <p>Dhaka, PIN 521460, Bangladesh</p>
+            <p class="email-id">Eternews.com.br@gmail.com</p>
+            <h4>+55-0113254-254</h4>
+        </div>
+        <div class="col">
+            <h3>Links  <div class="underline"><span></span></div></h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Featured</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Sugestões <div class="underline"><span></span></div></h3>
+            <div class="email-contact">
+                <a href="mailto:Eternews.com.br@gmail.com" class="email-link">
+                    <i class="far fa-envelope"></i> Eternews.com.br@gmail.com
+                </a>
+            
+            </div>
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+
+
+
+    <hr>
+    <div class="contact-whatsapp">
+        <a href="https://wa.me/5511912345678" target="_blank" class="whatsapp-button">
+            <i class="fab fa-whatsapp"></i> Fale Conosco
+        </a>
+    </div>
+
+</footer>
+</body>
+
+
+
+
+
+
+
+
+<style>
+
+   
+footer{
+    width: 100%;
+    bottom: 0;
+    background: linear-gradient(to right, #2e2e2e, #727272);
+    color: #fff;
+    padding: 100px 0 30px;
+    border-top-left-radius: 125px;
+    font-size: 13px;
+    line-height: 20px;
+}
+.row{
+    width: 85%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 25%;
+    padding: 10px;
+}
+.col:nth-child(2), .col:nth-child(3){
+    flex-basis: 15%;
+}
+.logo{
+    width: 80px;
+    margin-bottom: 30px;
+}
+.col h3{
+    width: fit-content;
+    margin-bottom: 40px;
+    position: relative;
+}
+.email-id{
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+}
+ul li{
+    list-style: none;
+    margin-bottom: 12px;
+}
+ul li a{
+   text-decoration: none;
+   color: #fff;
+}
+form{
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 50px;
+}
+form .far{
+    font-size: 18px;
+    margin-right: 10px;
+}
+form input{
+    width: 100%;
+    background: transparent;
+    color: #ccc;
+    border: 0;
+    outline: none;
+}
+form button{
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+form button .fas{
+    font-size: 16px;
+    color: #ccc;
+}
+.social-icons .fab{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    border: 1px solid #fff;
+    margin-right: 15px;
+    color: #3b3b3b;
+    background: #fff;
+    cursor: pointer;
+    transition: .5s;
+}
+.social-icons .fab:hover{
+    background: #000000;
+    color: #fff;
+    transform: translateY(-7px);
+}
+hr{
+    width: 90%;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    margin: 20px auto;
+}
+
+
+
+
+
+
+
+
+
+
+.contact-whatsapp {
+    text-align: center; /* Center the button */
+    margin: 20px 0; /* Add some margin */
+}
+
+.whatsapp-button {
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text vertically */
+    background-color: #000000; /* WhatsApp green color */
+    color: white; /* Text color */
+    padding: 10px 100px; /* Padding for the button */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s; /* Smooth transition */
+}
+
+.whatsapp-button:hover {
+    background-color: #128C7E; /* Darker green on hover */
+}
+
+.whatsapp-button i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.email-contact {
+    margin: 20px 0; /* Add some margin */
+    text-align: center; /* Center the email link */
+}
+
+.email-link {
+    color: #FFFFFF; /* Text color */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text vertically */
+    transition: color 0.3s; /* Smooth transition for color */
+
+
+
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+
+
+}
+
+.email-link:hover {
+    color: #ccc; /* Change color on hover */
+}
+
+.email-link i {
+    margin-right: 5px; /* Space between icon and text */
+
+
+
+
+
+    
+}
+
+
+
+
+
+
+.copyright{
+    text-align: center;
+}
+.underline{
+    width: 100%; height: 5px;
+    background: #767676;
+    border-radius: 3px;
+    position: absolute;
+    top: 25px; left: 0;
+    overflow: hidden;
+
+}
+.underline span{
+    width: 15px; height: 100%;
+    background: #fff;
+    border-radius: 3px;
+    position: absolute;
+    top: 0; left: 10px;
+    animation: moving 2s linear infinite;
+}
+@keyframes moving{
+    0%{
+        left: -20px;
+    }
+    100%{
+        left: 100%;
+    }
+}
+
+@media (max-width:700px){
+    footer{
+        bottom: unset;
+    }
+    .col{
+        flex-basis: 100%;
+
+    }
+    .col:nth-child(2), .col:nth-child(3){
+        flex-basis:100%;
+    }
+}
+</style>
+
+
+
+
+</style>
+
+
+ <style>
+
+
+
+
+
+.borda{border:#F00;}
+.tabPreto{background:#03C;}
+
+/* TABULEIRO*/
+#tabuleiro{width: 577px; height: 577px; border:#000 solid 1px; margin:auto;}
+
+#tabuleiro div{width:70px; height:70px; float:left; margin:1px; font-size: 48px; text-align:center;}
+
+#t11, #t13, #t15, #t17, #t22, #t24, #t26, #t28, #t31, #t33, #t35, #t37, #t42, #t44, #t46, #t48, #t51, #t53, #t55, #t57, #t62, #t64, #t66, #t68, #t71, #t73, #t75, #t77, #t82, #t84, #t86, #t88{background-color:#FFF;}
+
+#t12, #t14, #t16, #t18, #t21, #t23, #t25, #t27, #t32, #t34, #t36, #t38, #t41, #t43, #t45, #t47, #t52, #t54, #t56, #t58, #t61, #t63, #t65, #t67, #t72, #t74, #t76, #t78, #t81, #t83, #t85, #t87{background-color:#999;} 
+
+
+div{ cursor:pointer;}
+
+
+#fundo{background:#000; position:fixed; width:100%; height:100%; z-index:999; top:0; left:0; opacity:0.50;-moz-opacity: 0.50;filter: alpha(opacity=50);}
+.escolhe{position:fixed;top:20%;left:40%;display:none;z-index:1000;background:#FFF;border:#000 solid 1px;}
+.escolhe div{width:70px; height:70px; float:left; margin:1px; font-size: 48px; text-align:center; float:left; margin:5px;}
+#escolhecor-inicio{ display:block; left:45%;}
+
+
+
+
+ </style>
+

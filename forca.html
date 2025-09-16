@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forca Educacional - Ensino Médio</title>
+
+
+
+    
+
+
+      <!-- font-awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .letter-box {
+            width: 40px;
+            height: 50px;
+            border-bottom: 3px solid #7A7A7A;
+            margin: 0 5px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-size: 1.8rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .keyboard-letter {
+            width: 40px;
+            height: 40px;
+            background-color: #7A7A7A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .keyboard-letter:hover {
+            background-color: #C0C0C0;
+            transform: scale(1.05);
+        }
+        
+        .keyboard-letter:disabled {
+            background-color: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .keyboard-letter.correct {
+            background-color: #4CAF50;
+        }
+        
+        .keyboard-letter.wrong {
+            background-color: #F44336;
+        }
+        
+        .hangman-drawing {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin: 0 auto;
+        }
+        
+        .hangman-part {
+            position: absolute;
+            background-color: #7A7A7A;
+            display: none;
+        }
+        
+        /* Hangman parts */
+        .gallows-1 { width: 100px; height: 10px; top: 0; right: 0; }
+        .gallows-2 { width: 10px; height: 50px; top: 0; right: 0; }
+        .gallows-3 { width: 100px; height: 10px; top: 0; left: 0; }
+        .gallows-4 { width: 10px; height: 300px; top: 0; left: 0; }
+        
+        .head { width: 40px; height: 40px; border-radius: 50%; top: 50px; right: 30px; border: 5px solid #7A7A7A; background-color: transparent; }
+        .body { width: 5px; height: 80px; top: 90px; right: 50px; }
+        .left-arm { width: 40px; height: 5px; top: 110px; right: 50px; transform: rotate(30deg); transform-origin: left; }
+        .right-arm { width: 40px; height: 5px; top: 110px; right: 15px; transform: rotate(-30deg); transform-origin: right; }
+        .left-leg { width: 40px; height: 5px; top: 170px; right: 50px; transform: rotate(-30deg); transform-origin: left; }
+        .right-leg { width: 40px; height: 5px; top: 170px; right: 15px; transform: rotate(30deg); transform-origin: right; }
+        
+        .subject-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            background-color: #333;
+        }
+        
+        @media (max-width: 640px) {
+            .letter-box {
+                width: 30px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+            
+            .keyboard-letter {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .hangman-drawing {
+                width: 150px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center py-8 px-4">
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-2">FORCA EDUCACIONAL</h1>
+        <p class="text-gray-300">Aprenda conteúdos do ensino médio de forma divertida!</p>
+    </header>
+    
+    <main class="w-full max-w-3xl">
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-xl font-semibold">Dica:</h2>
+                    <p id="hint" class="text-lg">Clique em "Nova Palavra" para começar</p>
+                </div>
+                <div>
+                    <span id="subject" class="subject-badge">?</span>
+                </div>
+            </div>
+            
+            <div class="hangman-drawing mb-8">
+                <!-- Gallows -->
+                <div class="hangman-part gallows-1"></div>
+                <div class="hangman-part gallows-2"></div>
+                <div class="hangman-part gallows-3"></div>
+                <div class="hangman-part gallows-4"></div>
+                
+                <!-- Hangman parts -->
+                <div class="hangman-part head"></div>
+                <div class="hangman-part body"></div>
+                <div class="hangman-part left-arm"></div>
+                <div class="hangman-part right-arm"></div>
+                <div class="hangman-part left-leg"></div>
+                <div class="hangman-part right-leg"></div>
+            </div>
+            
+            <div id="word-display" class="text-center mb-10">
+                <!-- Letters will appear here -->
+            </div>
+            
+            <div class="text-center mb-8">
+                <p class="mb-2">Erros: <span id="mistakes">0</span>/6</p>
+                <div id="message" class="text-xl font-bold h-8"></div>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <button id="new-word-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition">
+                    Nova Palavra
+                </button>
+            </div>
+            
+            <div class="keyboard grid grid-cols-9 gap-1 justify-center">
+                <!-- Keyboard will be generated here -->
+            </div>
+        </div>
+    </main>
+    
+    <footer class="text-center text-gray-500 mt-8">
+        <p>Jogo da Forca Educacional - Conteúdos do Ensino Médio</p>
+    </footer>
+
+    <script>
+        // Game data
+        const words = [
+            { word: "MITOSE", hint: "Processo biológico de divisão celular que resulta em duas células-filhas idênticas.", subject: "Biologia" },
+            { word: "FEUDALISMO", hint: "Sistema político da Idade Média baseado em relações de vassalagem.", subject: "História" },
+            { word: "VERBO", hint: "Classe gramatical que indica ação, estado ou fenômeno da natureza.", subject: "Português" },
+            { word: "ATRITO", hint: "Força que se opõe ao movimento relativo entre duas superfícies em contato.", subject: "Física" },
+            { word: "ÁTOMO", hint: "Partícula fundamental da matéria, composta por prótons, nêutrons e elétrons.", subject: "Química" },
+            { word: "PLANÍCIE", hint: "Tipo de relevo formado por erosão, com superfície plana e baixa altitude.", subject: "Geografia" },
+            { word: "LIVRO", hint: "Tradução da palavra inglesa 'book'.", subject: "Inglês" },
+            { word: "FUNÇÃO", hint: "Relação matemática entre conjuntos que associa cada elemento de um conjunto a exatamente um elemento de outro.", subject: "Matemática" },
+            { word: "DNA", hint: "Ácido nucleico que contém as instruções genéticas dos seres vivos.", subject: "Biologia" },
+            { word: "REPÚBLICA", hint: "Forma de governo em que o poder emana do povo, exercido por representantes eleitos.", subject: "História" },
+            { word: "METÁFORA", hint: "Figura de linguagem que estabelece uma comparação implícita entre dois elementos.", subject: "Português" },
+            { word: "VELOCIDADE", hint: "Grandeza física que mede a taxa de variação da posição de um corpo em função do tempo.", subject: "Física" },
+            { word: "MOL", hint: "Unidade de medida de quantidade de substância no Sistema Internacional.", subject: "Química" },
+            { word: "URBANIZAÇÃO", hint: "Processo de crescimento das cidades em relação às áreas rurais.", subject: "Geografia" },
+            { word: "GRAMMAR", hint: "Palavra em inglês que significa 'gramática'.", subject: "Inglês" },
+            { word: "LOGARITMO", hint: "Operação matemática que determina o expoente necessário para produzir um dado número.", subject: "Matemática" }
+        ];
+        
+        // Game variables
+        let selectedWord = "";
+        let selectedHint = "";
+        let selectedSubject = "";
+        let guessedLetters = [];
+        let mistakes = 0;
+        const maxMistakes = 6;
+        
+        // DOM elements
+        const wordDisplay = document.getElementById('word-display');
+        const hintElement = document.getElementById('hint');
+        const subjectElement = document.getElementById('subject');
+        const mistakesElement = document.getElementById('mistakes');
+        const messageElement = document.getElementById('message');
+        const newWordBtn = document.getElementById('new-word-btn');
+        const keyboardElement = document.querySelector('.keyboard');
+        const hangmanParts = document.querySelectorAll('.hangman-part');
+        
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            guessedLetters = [];
+            mistakes = 0;
+            messageElement.textContent = '';
+            messageElement.style.color = '#fff';
+            mistakesElement.textContent = mistakes;
+            
+            // Select a random word
+            const randomIndex = Math.floor(Math.random() * words.length);
+            selectedWord = words[randomIndex].word;
+            selectedHint = words[randomIndex].hint;
+            selectedSubject = words[randomIndex].subject;
+            
+            // Display hint and subject
+            hintElement.textContent = selectedHint;
+            subjectElement.textContent = selectedSubject;
+            
+            // Create letter placeholders
+            wordDisplay.innerHTML = '';
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letterBox = document.createElement('div');
+                letterBox.className = 'letter-box';
+                letterBox.id = `letter-${i}`;
+                wordDisplay.appendChild(letterBox);
+            }
+            
+            // Reset hangman drawing
+            hangmanParts.forEach(part => {
+                part.style.display = 'none';
+            });
+            
+            // Show gallows
+            document.querySelector('.gallows-1').style.display = 'block';
+            document.querySelector('.gallows-2').style.display = 'block';
+            document.querySelector('.gallows-3').style.display = 'block';
+            document.querySelector('.gallows-4').style.display = 'block';
+            
+            // Generate keyboard
+            generateKeyboard();
+            
+            // Enable all keyboard buttons
+            const keyboardButtons = document.querySelectorAll('.keyboard-letter');
+            keyboardButtons.forEach(button => {
+                button.disabled = false;
+                button.classList.remove('correct', 'wrong');
+            });
+        }
+        
+        // Generate keyboard buttons
+        function generateKeyboard() {
+            keyboardElement.innerHTML = '';
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            
+            letters.forEach(letter => {
+                const button = document.createElement('button');
+                button.className = 'keyboard-letter';
+                button.textContent = letter;
+                button.id = `key-${letter}`;
+                button.addEventListener('click', () => handleGuess(letter));
+                keyboardElement.appendChild(button);
+            });
+        }
+        
+        // Handle letter guess
+        function handleGuess(letter) {
+            if (guessedLetters.includes(letter)) return;
+            
+            guessedLetters.push(letter);
+            const button = document.getElementById(`key-${letter}`);
+            button.disabled = true;
+            
+            if (selectedWord.includes(letter)) {
+                // Correct guess
+                button.classList.add('correct');
+                updateWordDisplay();
+                
+                // Check if player won
+                if (checkWin()) {
+                    messageElement.textContent = 'Parabéns! Você acertou!';
+                    messageElement.style.color = '#4CAF50';
+                    disableKeyboard();
+                }
+            } else {
+                // Wrong guess
+                button.classList.add('wrong');
+                mistakes++;
+                mistakesElement.textContent = mistakes;
+                updateHangman();
+                
+                // Check if player lost
+                if (mistakes >= maxMistakes) {
+                    messageElement.textContent = `Game Over! A palavra era: ${selectedWord}`;
+                    messageElement.style.color = '#F44336';
+                    revealWord();
+                    disableKeyboard();
+                }
+            }
+        }
+        
+        // Update word display with guessed letters
+        function updateWordDisplay() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                const letterBox = document.getElementById(`letter-${i}`);
+                
+                if (guessedLetters.includes(letter)) {
+                    letterBox.textContent = letter;
+                } else {
+                    letterBox.textContent = '';
+                }
+            }
+        }
+        
+        // Reveal the entire word (when player loses)
+        function revealWord() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                const letterBox = document.getElementById(`letter-${i}`);
+                letterBox.textContent = letter;
+            }
+        }
+        
+        // Update hangman drawing based on mistakes
+        function updateHangman() {
+            const parts = [
+                'head', 'body', 'left-arm', 'right-arm', 
+                'left-leg', 'right-leg'
+            ];
+            
+            if (mistakes > 0 && mistakes <= parts.length) {
+                document.querySelector(`.${parts[mistakes-1]}`).style.display = 'block';
+            }
+        }
+        
+        // Check if player has won
+        function checkWin() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                if (!guessedLetters.includes(letter)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        // Disable all keyboard buttons
+        function disableKeyboard() {
+            const keyboardButtons = document.querySelectorAll('.keyboard-letter');
+            keyboardButtons.forEach(button => {
+                button.disabled = true;
+            });
+        }
+        
+        // Event listeners
+        newWordBtn.addEventListener('click', initGame);
+        
+        // Keyboard event listener
+        document.addEventListener('keydown', (e) => {
+            if (/^[a-z]$/i.test(e.key)) {
+                const letter = e.key.toUpperCase();
+                const button = document.getElementById(`key-${letter}`);
+                if (button && !button.disabled) {
+                    handleGuess(letter);
+                }
+            }
+        });
+        
+        // Initialize game on page load
+        initGame();
+    </script>
+</body>
+</html>

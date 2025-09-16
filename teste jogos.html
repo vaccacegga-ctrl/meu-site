@@ -1,0 +1,4277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlay - Jogos Educacionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .letter-box {
+            transition: all 0.3s ease;
+        }
+        
+        .letter-box:hover:not(.used) {
+            transform: scale(1.1);
+            background-color: #4f46e5;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .ticker {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 15s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .hangman-drawing {
+            stroke: white;
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+        
+        .hidden-part {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .show-part {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Navbar -->
+    <nav class="bg-black bg-opacity-70 backdrop-blur-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-gamepad text-purple-500 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-white">Edu<span class="text-purple-500">Play</span></span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-purple-700 transition">Início</a>
+                        <a href="#games" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Jogos</a>
+                        <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Sobre</a>
+                        <a href="#contact" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Contato</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-purple-700 transition">Início</a>
+                <a href="#games" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Jogos</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Sobre</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-purple-700 transition">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg pt-32 pb-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">Aprenda <span class="text-purple-400">Jogando</span></h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-300">Jogos educacionais divertidos para todas as idades. Melhore seus conhecimentos enquanto se diverte!</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#games" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition transform hover:scale-105">
+                    Começar a Jogar
+                </a>
+                <a href="#about" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition transform hover:scale-105">
+                    Saiba Mais
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Ticker -->
+    <div class="bg-purple-900 py-2 px-4 overflow-hidden">
+        <div class="ticker">
+            <div class="ticker-content text-sm md:text-base">
+                <span class="font-bold mr-4">📢 Novidade:</span> Novo jogo de matemática adicionado! • 
+                <span class="font-bold ml-4 mr-4">🏆 Competição:</span> Participe do nosso quiz semanal e ganhe prêmios! • 
+                <span class="font-bold ml-4 mr-4">🎉 Atualização:</span> Sistema de pontuação melhorado em todos os jogos!
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Section -->
+    <section id="games" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Nossos <span class="text-purple-400">Jogos</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Quiz Game -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-purple-700 flex items-center justify-center">
+                        <i class="fas fa-question-circle text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Quiz Educacional</h3>
+                        <p class="text-gray-400 mb-4">Teste seus conhecimentos em diversas áreas com nosso quiz interativo.</p>
+                        <button onclick="openGameModal('quiz')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg transition">
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hangman Game -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-blue-700 flex items-center justify-center">
+                        <i class="fas fa-ghost text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Jogo da Forca</h3>
+                        <p class="text-gray-400 mb-4">Adivinhe a palavra antes que o boneco seja enforcado!</p>
+                        <button onclick="openGameModal('hangman')" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Memory Game -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-green-700 flex items-center justify-center">
+                        <i class="fas fa-brain text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Jogo da Memória</h3>
+                        <p class="text-gray-400 mb-4">Encontre os pares correspondentes e exercite sua memória.</p>
+                        <button onclick="openGameModal('memory')" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition">
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Math Game -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-calculator text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Desafio Matemático</h3>
+                        <p class="text-gray-400 mb-4">Resolva problemas matemáticos contra o tempo.</p>
+                        <button onclick="openGameModal('math')" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-lg transition">
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Word Search -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-red-600 flex items-center justify-center">
+                        <i class="fas fa-search text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Caça-Palavras</h3>
+                        <p class="text-gray-400 mb-4">Encontre as palavras escondidas na grade de letras.</p>
+                        <button onclick="openGameModal('wordsearch')" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition">
+                            Jogar Agora
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Coming Soon -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg game-card transition duration-300">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center">
+                        <i class="fas fa-plus-circle text-6xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Novos Jogos</h3>
+                        <p class="text-gray-400 mb-4">Estamos preparando mais jogos educacionais para você!</p>
+                        <button class="w-full bg-gray-600 cursor-not-allowed text-gray-400 py-2 rounded-lg">
+                            Em Breve
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Sobre o <span class="text-purple-400">EduPlay</span></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Aprendizado através de jogos</h3>
+                    <p class="text-gray-400 mb-6">O EduPlay foi criado com a missão de tornar o aprendizado divertido e envolvente. Nossos jogos educacionais são projetados para ajudar estudantes de todas as idades a desenvolver habilidades importantes enquanto se divertem.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-purple-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-300">Jogos desenvolvidos por especialistas em educação</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-purple-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-300">Conteúdo alinhado com currículos escolares</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-purple-500 text-xl"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-300">Sistema de progresso e recompensas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-purple-600 rounded-full p-3 mr-4">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">Resultados Comprovados</h4>
+                            <p class="text-gray-400">Estudos mostram que o aprendizado baseado em jogos aumenta a retenção de conhecimento em até 90%.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center mb-6">
+                        <div class="bg-blue-600 rounded-full p-3 mr-4">
+                            <i class="fas fa-users text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">Para Todas as Idades</h4>
+                            <p class="text-gray-400">Nossos jogos são adaptáveis para diferentes níveis de aprendizado, do fundamental ao ensino médio.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <div class="bg-green-600 rounded-full p-3 mr-4">
+                            <i class="fas fa-gamepad text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">Diversão Garantida</h4>
+                            <p class="text-gray-400">Mais de 10.000 alunos já utilizaram nossa plataforma e aprovaram a experiência.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Entre em <span class="text-purple-400">Contato</span></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Fale Conosco</h3>
+                    <p class="text-gray-400 mb-6">Tem dúvidas, sugestões ou feedback? Preencha o formulário ao lado ou entre em contato através dos nossos canais.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="bg-purple-600 rounded-full p-3 mr-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-300">contato@eduplay.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="bg-blue-600 rounded-full p-3 mr-4">
+                                <i class="fas fa-phone-alt text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-300">(11) 98765-4321</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="bg-green-600 rounded-full p-3 mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-300">São Paulo, SP - Brasil</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4">Nos siga nas redes sociais</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gray-700 hover:bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-pink-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-blue-400 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 hover:bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg">
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-300 mb-2">Nome</label>
+                            <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-300 mb-2">E-mail</label>
+                            <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="subject" class="block text-gray-300 mb-2">Assunto</label>
+                            <select id="subject" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                <option>Dúvida</option>
+                                <option>Sugestão</option>
+                                <option>Feedback</option>
+                                <option>Parceria</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Mensagem</label>
+                            <textarea id="message" rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-purple-600"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-gamepad text-purple-500 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-white">Edu<span class="text-purple-500">Play</span></span>
+                    </div>
+                    <p class="text-gray-500 mt-2">Aprendizado através de jogos educacionais</p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end">
+                    <p class="text-gray-400 mb-2">© 2023 EduPlay. Todos os direitos reservados.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">Termos de Uso</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidade</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Modals -->
+    <!-- Quiz Game Modal -->
+    <div id="quiz-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+        .school-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .option:hover {
+            background-color: #f3f4f6;
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen font-sans">
+    <!-- Header -->
+    <header class="bg-black py-6 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold text-white">
+                    <i class="fas fa-graduation-cap mr-2"></i>Quiz Educacional
+                </h1>
+                <button id="theme-toggle" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <section id="welcome-section" class="text-center mb-12 fade-in">
+            <h2 class="text-4xl font-bold mb-4">Teste Seus Conhecimentos</h2>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">
+                Escolha uma área do conhecimento e responda às perguntas para avaliar seu desempenho. 
+                Ao final, você receberá um feedback com sua pontuação.
+            </p>
+            <div class="flex justify-center">
+                <button id="start-btn" class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-full text-lg transition transform hover:scale-105">
+                    Começar Quiz <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- School Selection Section -->
+        <section id="school-selection" class="hidden mb-12 fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-center">Escolha sua Área de Conhecimento</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Math Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="math">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-square-root-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Matemática</h3>
+                    </div>
+                    <p class="text-gray-400">Teste seus conhecimentos em álgebra, geometria e cálculo.</p>
+                </div>
+
+                <!-- Portuguese Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="portuguese">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-book text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Português</h3>
+                    </div>
+                    <p class="text-gray-400">Avalie sua gramática, interpretação de texto e literatura.</p>
+                </div>
+
+                <!-- Science Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="science">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-red-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-flask text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Ciências</h3>
+                    </div>
+                    <p class="text-gray-400">Conhecimentos em física, química e biologia.</p>
+                </div>
+
+                <!-- History Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="history">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-yellow-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-landmark text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">História</h3>
+                    </div>
+                    <p class="text-gray-400">Do Brasil e mundial, desde a antiguidade até os dias atuais.</p>
+                </div>
+
+                <!-- Geography Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="geography">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Geografia</h3>
+                    </div>
+                    <p class="text-gray-400">Conhecimentos sobre relevo, clima, população e economia.</p>
+                </div>
+
+                <!-- English Card -->
+                <div class="school-card bg-gray-900 rounded-xl p-6 cursor-pointer transition duration-300" data-school="english">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-pink-600 p-3 rounded-full mr-4">
+                            <i class="fas fa-language text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Inglês</h3>
+                    </div>
+                    <p class="text-gray-400">Gramática, vocabulário e compreensão do idioma inglês.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="hidden max-w-3xl mx-auto fade-in">
+            <div class="bg-gray-900 rounded-xl p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 id="quiz-title" class="text-2xl font-bold">Quiz de Matemática</h2>
+                    <div class="text-gray-400">
+                        <span id="current-question">1</span>/<span id="total-questions">10</span>
+                    </div>
+                </div>
+                
+                <div class="w-full bg-gray-800 rounded-full h-2.5 mb-6">
+                    <div id="progress-bar" class="bg-white h-2.5 rounded-full progress-bar" style="width: 0%"></div>
+                </div>
+                
+                <h3 id="question-text" class="text-xl mb-6">Qual é a fórmula para calcular a área de um círculo?</h3>
+                
+                <div id="options-container" class="space-y-3">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="flex justify-between">
+                <button id="back-btn" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition hidden">
+                    <i class="fas fa-arrow-left mr-2"></i> Voltar
+                </button>
+                <button id="next-btn" class="bg-white hover:bg-gray-200 text-black font-bold px-6 py-3 rounded-lg transition ml-auto">
+                    Próxima <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden max-w-2xl mx-auto text-center fade-in">
+            <div class="bg-gray-900 rounded-xl p-8 mb-6">
+                <h2 class="text-3xl font-bold mb-6">Resultado do Quiz</h2>
+                
+                <div id="result-emoji" class="text-6xl mb-6">😄</div>
+                
+                <h3 id="result-title" class="text-2xl font-bold mb-2">Muito Bom!</h3>
+                <p id="result-description" class="text-gray-400 mb-6">Você acertou <span id="correct-answers" class="font-bold text-white">9</span> de <span id="total-answers" class="font-bold text-white">10</span> perguntas!</p>
+                
+                <div class="w-full bg-gray-800 rounded-full h-4 mb-6">
+                    <div id="result-bar" class="bg-green-500 h-4 rounded-full progress-bar" style="width: 90%"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <p class="text-gray-400">Tempo médio por pergunta</p>
+                        <p id="average-time" class="text-xl font-bold">12s</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <p class="text-gray-400">Porcentagem de acerto</p>
+                        <p id="percentage" class="text-xl font-bold">90%</p>
+                    </div>
+                </div>
+                
+                <button id="restart-btn" class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-8 rounded-full text-lg transition transform hover:scale-105 mr-4">
+                    <i class="fas fa-redo mr-2"></i> Refazer Quiz
+                </button>
+                <button id="new-quiz-btn" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-full text-lg transition transform hover:scale-105">
+                    <i class="fas fa-book mr-2"></i> Novo Quiz
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center text-gray-400">
+            <p>© 2023 Quiz Educacional. Todos os direitos reservados.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+// Função para embaralhar um array
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Função para selecionar perguntas aleatórias
+function getRandomQuestions(questions, numQuestions) {
+    shuffleArray(questions);
+    return questions.slice(0, numQuestions);
+}
+
+// Quiz data for each subject
+const quizData = {
+    math: [
+        {
+            question: "Qual é a fórmula para calcular a área de um círculo?",
+            options: ["πr²", "2πr", "πd", "4/3πr³"],
+            answer: "πr²"
+        },
+        {
+            question: "Qual é o valor de x na equação 2x + 5 = 15?",
+            options: ["5", "10", "7.5", "20"],
+            answer: "5"
+        },
+        {
+            question: "Qual é o próximo número na sequência: 2, 4, 8, 16, ___?",
+            options: ["20", "24", "32", "64"],
+            answer: "32"
+        },
+        {
+            question: "Qual é a raiz quadrada de 144?",
+            options: ["11", "12", "13", "14"],
+            answer: "12"
+        },
+        {
+            question: "Quantos graus tem a soma dos ângulos internos de um triângulo?",
+            options: ["90°", "180°", "270°", "360°"],
+            answer: "180°"
+        },
+        {
+            question: "Qual é a fórmula da soma dos ângulos internos de um polígono?",
+            options: ["(n-2) × 180°", "n × 180°", "n × 360°", "(n+2) × 180°"],
+            answer: "(n-2) × 180°"
+        },
+        {
+            question: "Qual é o valor de π (pi) aproximadamente?",
+            options: ["3.14", "3.16", "3.12", "3.18"],
+            answer: "3.14"
+        },
+        {
+            question: "Qual é a equação da reta em sua forma geral?",
+            options: ["y = mx + b", "Ax + By + C = 0", "y = ax² + bx + c", "x² + y² = r²"],
+            answer: "Ax + By + C = 0"
+        }
+    ],
+    portuguese: [
+        {
+            question: "Qual destas palavras é um advérbio?",
+            options: ["Casa", "Rapidamente", "Bonito", "Correr"],
+            answer: "Rapidamente"
+        },
+        {
+            question: "Qual é o plural de 'cidadão'?",
+            options: ["Cidadãos", "Cidadães", "Cidadões", "Cidadãos ou cidadões"],
+            answer: "Cidadãos"
+        },
+        {
+            question: "Qual destes é um exemplo de figura de linguagem?",
+            options: ["Metáfora", "Substantivo", "Verbo", "Artigo"],
+            answer: "Metáfora"
+        },
+        {
+            question: "Quem escreveu 'Dom Casmurro'?",
+            options: ["Machado de Assis", "Carlos Drummond de Andrade", "Clarice Lispector", "Jorge Amado"],
+            answer: "Machado de Assis"
+        },
+        {
+            question: "Qual destas palavras está escrita corretamente?",
+            options: ["Exceção", "Excessão", "Exseção", "Ecsessão"],
+            answer: "Exceção"
+        },
+        {
+            question: "Qual é a função do pronome na frase?",
+            options: ["Substituir um substantivo", "Descrever um verbo", "Modificar um adjetivo", "Indicar uma preposição"],
+            answer: "Substituir um substantivo"
+        },
+        {
+            question: "Qual é o tempo verbal da frase: 'Eu comi'?",
+            options: ["Presente", "Pretérito", "Futuro", "Imperativo"],
+            answer: "Pretérito"
+        },
+        {
+            question: "Qual é a forma correta do verbo na frase: 'Ele _____ ao cinema ontem.'?",
+            options: ["vai", "foi", "irá", "ir"],
+            answer: "foi"
+        }
+    ],
+    science: [
+        {
+            question: "Qual é o elemento químico com símbolo 'O'?",
+            options: ["Ouro", "Ósmio", "Oxigênio", "Óxido"],
+            answer: "Oxigênio"
+        },
+        {
+            question: "Qual destes é um órgão do sistema digestivo?",
+            options: ["Cérebro", "Pulmão", "Fígado", "Coração"],
+            answer: "Fígado"
+        },
+        {
+            question: "Qual é a unidade básica da vida?",
+            options: ["Átomo", "Molécula", "Célula", "Tecido"],
+            answer: "Célula"
+        },
+        {
+            question: "Qual destes é um gás nobre?",
+            options: ["Hidrogênio", "Oxigênio", "Hélio", "Cloro"],
+            answer: "Hélio"
+        },
+        {
+            question: "Qual é a força que atrai objetos para o centro da Terra?",
+            options: ["Magnetismo", "Gravidade", "Eletricidade", "Atrito"],
+            answer: "Gravidade"
+        },
+        {
+            question: "Qual é a principal fonte de energia para a Terra?",
+            options: ["O Sol", "O vento", "A água", "O carvão"],
+            answer: "O Sol"
+        },
+        {
+            question: "Qual é a fórmula da água?",
+            options: ["H2O", "CO2", "O2", "NaCl"],
+            answer: "H2O"
+        },
+        {
+            question: "Qual é o processo pelo qual as plantas produzem seu alimento?",
+            options: ["Respiração", "Fotossíntese", "Fermentação", "Digestão"],
+            answer: "Fotossíntese"
+        }
+    ],
+    history: [
+        {
+            question: "Em que ano o Brasil foi descoberto?",
+            options: ["1492", "1500", "1502", "1498"],
+            answer: "1500"
+        },
+        {
+            question: "Quem foi o primeiro presidente do Brasil?",
+            options: ["Dom Pedro II", "Deodoro da Fonseca", "Prudente de Morais", "Floriano Peixoto"],
+            answer: "Deodoro da Fonseca"
+        },
+        {
+            question: "Qual foi o período da ditadura militar no Brasil?",
+            options: ["1930-1945", "1954-1964", "1964-1985", "1985-1990"],
+            answer: "1964-1985"
+        },
+        {
+            question: "Onde ocorreu a primeira capital do Brasil?",
+            options: ["Rio de Janeiro", "São Paulo", "Salvador", "Brasília"],
+            answer: "Salvador"
+        },
+        {
+            question: "Qual foi o principal produto econômico do Brasil no período colonial?",
+            options: ["Café", "Açúcar", "Ouro", "Borracha"],
+            answer: "Açúcar"
+        },
+        {
+            question: "Quem foi o responsável pela independência do Brasil?",
+            options: ["Dom Pedro I", "Getúlio Vargas", "Joaquim Nabuco", "Tiradentes"],
+            answer: "Dom Pedro I"
+        },
+        {
+            question: "Qual foi a primeira capital do Brasil?",
+            options: ["Rio de Janeiro", "Salvador", "Brasília", "São Paulo"],
+            answer: "Salvador"
+        },
+        {
+            question: "Qual foi a guerra que ocorreu entre Brasil e Paraguai?",
+            options: ["Guerra do Paraguai", "Guerra de Canudos", "Guerra dos Farrapos", "Guerra do Contestado"],
+            answer: "Guerra do Paraguai"
+        }
+    ],
+    geography: [
+        {
+            question: "Qual é o maior país do mundo em área territorial?",
+            options: ["China", "Estados Unidos", "Rússia", "Canadá"],
+            answer: "Rússia"
+        },
+        {
+            question: "Qual é o rio mais longo do mundo?",
+            options: ["Amazonas", "Nilo", "Yangtzé", "Mississipi"],
+            answer: "Nilo"
+        },
+        {
+            question: "Qual destes países não faz parte da União Europeia?",
+            options: ["França", "Alemanha", "Suíça", "Itália"],
+            answer: "Suíça"
+        },
+        {
+            question: "Qual é o ponto mais alto do Brasil?",
+            options: ["Pico da Neblina", "Pico da Bandeira", "Morro da Igreja", "Pico Paraná"],
+            answer: "Pico da Neblina"
+        },
+        {
+            question: "Qual é o clima predominante no sertão nordestino?",
+            options: ["Tropical úmido", "Semiárido", "Equatorial", "Subtropical"],
+            answer: "Semiárido"
+        },
+        {
+            question: "Qual é a capital da França?",
+            options: ["Paris", "Londres", "Berlim", "Madri"],
+            answer: "Paris"
+        },
+        {
+            question: "Qual é o continente mais populoso?",
+            options: ["África", "Ásia", "Europa", "América"],
+            answer: "Ásia"
+        },
+        {
+            question: "Qual é a maior floresta tropical do mundo?",
+            options: ["Floresta Amazônica", "Floresta do Congo", "Floresta Boreal", "Floresta de Taiga"],
+            answer: "Floresta Amazônica"
+        }
+    ],
+    english: [
+        {
+            question: "What is the past tense of 'go'?",
+            options: ["Goed", "Went", "Gone", "Going"],
+            answer: "Went"
+        },
+        {
+            question: "What is the plural of 'child'?",
+            options: ["Childs", "Children", "Childes", "Childer"],
+            answer: "Children"
+        },
+        {
+            question: "Which of these is a synonym for 'happy'?",
+            options: ["Sad", "Joyful", "Angry", "Bored"],
+            answer: "Joyful"
+        },
+        {
+            question: "What is the opposite of 'hot'?",
+            options: ["Cold", "Warm", "Cool", "Chilly"],
+            answer: "Cold"
+        },
+        {
+            question: "Which word is a verb?",
+            options: ["Quick", "Run", "Beautiful", "Happiness"],
+            answer: "Run"
+        },
+        {
+            question: "What is the correct form of the verb in the sentence: 'She _____ to the store yesterday.'?",
+            options: ["go", "went", "gone", "going"],
+            answer: "went"
+        },
+        {
+            question: "What is the past participle of 'see'?",
+            options: ["Saw", "Seen", "Sighting", "Sees"],
+            answer: "Seen"
+        },
+        {
+            question: "Which of these sentences is correct?",
+            options: ["He go to school.", "He goes to school.", "He going to school.", "He gone to school."],
+            answer: "He goes to school."
+        }
+    ]
+};
+
+// Variáveis globais
+let currentQuestionIndex = 0;
+let currentScore = 0;
+let selectedSubject = '';
+let totalQuestions = 0;
+let selectedQuestions = [];
+
+// Início do quiz
+document.getElementById('start-btn').addEventListener('click', function() {
+    document.getElementById('welcome-section').classList.add('hidden');
+    document.getElementById('school-selection').classList.remove('hidden');
+});
+
+// Seleção da área de conhecimento
+document.querySelectorAll('.school-card').forEach(card => {
+    card.addEventListener('click', function() {
+        selectedSubject = this.getAttribute('data-school');
+        selectedQuestions = getRandomQuestions(quizData[selectedSubject], 5); // Seleciona 5 perguntas aleatórias
+        totalQuestions = selectedQuestions.length;
+        currentQuestionIndex = 0;
+        currentScore = 0;
+        document.getElementById('school-selection').classList.add('hidden');
+        document.getElementById('quiz-section').classList.remove('hidden');
+        loadQuestion();
+    });
+});
+
+// Carregar pergunta
+function loadQuestion() {
+    const currentQuestion = selectedQuestions[currentQuestionIndex];
+    document.getElementById('quiz-title').innerText = `Quiz de ${selectedSubject.charAt(0).toUpperCase() + selectedSubject.slice(1)}`;
+    document.getElementById('question-text').innerText = currentQuestion.question;
+    document.getElementById('current-question').innerText = currentQuestionIndex + 1;
+    document.getElementById('total-questions').innerText = totalQuestions;
+
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+    currentQuestion.options.forEach(option => {
+        const button = document.createElement('button');
+        button.innerText = option;
+        button.className = 'option bg-gray-800 text-white w-full py-2 rounded-lg';
+        button.addEventListener('click', () => selectOption(option));
+        optionsContainer.appendChild(button);
+    });
+
+    document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / totalQuestions) * 100}%`;
+}
+
+// Selecionar opção
+function selectOption(selectedOption) {
+    const currentQuestion = selectedQuestions[currentQuestionIndex];
+    if (selectedOption === currentQuestion.answer) {
+        currentScore++;
+    }
+    if (currentQuestionIndex < totalQuestions - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+    } else {
+        showResults();
+    }
+}
+
+// Mostrar resultados
+function showResults() {
+    document.getElementById('quiz-section').classList.add('hidden');
+    document.getElementById('results-section').classList.remove('hidden');
+    document.getElementById('correct-answers').innerText = currentScore;
+    document.getElementById('total-answers').innerText = totalQuestions;
+    const percentage = (currentScore / totalQuestions) * 100;
+    document.getElementById('percentage').innerText = `${percentage.toFixed(0)}%`;
+    document.getElementById('result-bar').style.width = `${percentage}%`;
+
+    let resultTitle = '';
+    let resultEmoji = '';
+    if (percentage >= 90) {
+        resultTitle = 'Excelente!';
+        resultEmoji = '😄';
+    } else if (percentage >= 70) {
+        resultTitle = 'Bom Trabalho!';
+        resultEmoji = '🙂';
+    } else if (percentage >= 50) {
+        resultTitle = 'Você Pode Melhorar!';
+        resultEmoji = '😐';
+    } else {
+        resultTitle = 'Tente Novamente!';
+        resultEmoji = '😞';
+    }
+    document.getElementById('result-title').innerText = resultTitle;
+    document.getElementById('result-emoji').innerText = resultEmoji;
+}
+
+// Reiniciar quiz
+document.getElementById('restart-btn').addEventListener('click', function() {
+    document.getElementById('results-section').classList.add('hidden');
+    document.getElementById('school-selection').classList.remove('hidden');
+});
+
+// Novo quiz
+document.getElementById('new-quiz-btn').addEventListener('click', function() {
+    document.getElementById('results-section').classList.add('hidden');
+    document.getElementById('welcome-section').classList.remove('hidden');
+});
+
+
+        document.getElementById('new-quiz-btn').addEventListener('click', function() {
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('welcome-section').classList.remove('hidden');
+        });
+    </script>
+
+
+
+
+</div>
+        </div>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="hangman-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                
+
+
+
+
+
+
+
+
+
+
+
+ <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .letter-box {
+            width: 40px;
+            height: 50px;
+            border-bottom: 3px solid #7A7A7A;
+            margin: 0 5px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-size: 1.8rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .keyboard-letter {
+            width: 40px;
+            height: 40px;
+            background-color: #7A7A7A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .keyboard-letter:hover {
+            background-color: #C0C0C0;
+            transform: scale(1.05);
+        }
+        
+        .keyboard-letter:disabled {
+            background-color: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .keyboard-letter.correct {
+            background-color: #4CAF50;
+        }
+        
+        .keyboard-letter.wrong {
+            background-color: #F44336;
+        }
+        
+        .hangman-drawing {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin: 0 auto;
+        }
+        
+        .hangman-part {
+            position: absolute;
+            background-color: #7A7A7A;
+            display: none;
+        }
+        
+        /* Hangman parts */
+        .gallows-1 { width: 100px; height: 10px; top: 0; right: 0; }
+        .gallows-2 { width: 10px; height: 50px; top: 0; right: 0; }
+        .gallows-3 { width: 100px; height: 10px; top: 0; left: 0; }
+        .gallows-4 { width: 10px; height: 300px; top: 0; left: 0; }
+        
+        .head { width: 40px; height: 40px; border-radius: 50%; top: 50px; right: 30px; border: 5px solid #7A7A7A; background-color: transparent; }
+        .body { width: 5px; height: 80px; top: 90px; right: 50px; }
+        .left-arm { width: 40px; height: 5px; top: 110px; right: 50px; transform: rotate(30deg); transform-origin: left; }
+        .right-arm { width: 40px; height: 5px; top: 110px; right: 15px; transform: rotate(-30deg); transform-origin: right; }
+        .left-leg { width: 40px; height: 5px; top: 170px; right: 50px; transform: rotate(-30deg); transform-origin: left; }
+        .right-leg { width: 40px; height: 5px; top: 170px; right: 15px; transform: rotate(30deg); transform-origin: right; }
+        
+        .subject-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            background-color: #333;
+        }
+        
+        @media (max-width: 640px) {
+            .letter-box {
+                width: 30px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+            
+            .keyboard-letter {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+            
+            .hangman-drawing {
+                width: 150px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center py-8 px-4">
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-2">FORCA EDUCACIONAL</h1>
+        <p class="text-gray-300">Aprenda conteúdos do ensino médio de forma divertida!</p>
+    </header>
+    
+    <main class="w-full max-w-3xl">
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-xl font-semibold">Dica:</h2>
+                    <p id="hint" class="text-lg">Clique em "Nova Palavra" para começar</p>
+                </div>
+                <div>
+                    <span id="subject" class="subject-badge">?</span>
+                </div>
+            </div>
+            
+            <div class="hangman-drawing mb-8">
+                <!-- Gallows -->
+                <div class="hangman-part gallows-1"></div>
+                <div class="hangman-part gallows-2"></div>
+                <div class="hangman-part gallows-3"></div>
+                <div class="hangman-part gallows-4"></div>
+                
+                <!-- Hangman parts -->
+                <div class="hangman-part head"></div>
+                <div class="hangman-part body"></div>
+                <div class="hangman-part left-arm"></div>
+                <div class="hangman-part right-arm"></div>
+                <div class="hangman-part left-leg"></div>
+                <div class="hangman-part right-leg"></div>
+            </div>
+            
+            <div id="word-display" class="text-center mb-10">
+                <!-- Letters will appear here -->
+            </div>
+            
+            <div class="text-center mb-8">
+                <p class="mb-2">Erros: <span id="mistakes">0</span>/6</p>
+                <div id="message" class="text-xl font-bold h-8"></div>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <button id="new-word-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition">
+                    Nova Palavra
+                </button>
+            </div>
+            
+            <div class="keyboard grid grid-cols-9 gap-1 justify-center">
+                <!-- Keyboard will be generated here -->
+            </div>
+        </div>
+    </main>
+    
+    <footer class="text-center text-gray-500 mt-8">
+        <p>Jogo da Forca Educacional - Conteúdos do Ensino Médio</p>
+    </footer>
+
+    <script>
+        // Game data
+        const words = [
+            { word: "MITOSE", hint: "Processo biológico de divisão celular que resulta em duas células-filhas idênticas.", subject: "Biologia" },
+            { word: "FEUDALISMO", hint: "Sistema político da Idade Média baseado em relações de vassalagem.", subject: "História" },
+            { word: "VERBO", hint: "Classe gramatical que indica ação, estado ou fenômeno da natureza.", subject: "Português" },
+            { word: "ATRITO", hint: "Força que se opõe ao movimento relativo entre duas superfícies em contato.", subject: "Física" },
+            { word: "ÁTOMO", hint: "Partícula fundamental da matéria, composta por prótons, nêutrons e elétrons.", subject: "Química" },
+            { word: "PLANÍCIE", hint: "Tipo de relevo formado por erosão, com superfície plana e baixa altitude.", subject: "Geografia" },
+            { word: "LIVRO", hint: "Tradução da palavra inglesa 'book'.", subject: "Inglês" },
+            { word: "FUNÇÃO", hint: "Relação matemática entre conjuntos que associa cada elemento de um conjunto a exatamente um elemento de outro.", subject: "Matemática" },
+            { word: "DNA", hint: "Ácido nucleico que contém as instruções genéticas dos seres vivos.", subject: "Biologia" },
+            { word: "REPÚBLICA", hint: "Forma de governo em que o poder emana do povo, exercido por representantes eleitos.", subject: "História" },
+            { word: "METÁFORA", hint: "Figura de linguagem que estabelece uma comparação implícita entre dois elementos.", subject: "Português" },
+            { word: "VELOCIDADE", hint: "Grandeza física que mede a taxa de variação da posição de um corpo em função do tempo.", subject: "Física" },
+            { word: "MOL", hint: "Unidade de medida de quantidade de substância no Sistema Internacional.", subject: "Química" },
+            { word: "URBANIZAÇÃO", hint: "Processo de crescimento das cidades em relação às áreas rurais.", subject: "Geografia" },
+            { word: "GRAMMAR", hint: "Palavra em inglês que significa 'gramática'.", subject: "Inglês" },
+            { word: "LOGARITMO", hint: "Operação matemática que determina o expoente necessário para produzir um dado número.", subject: "Matemática" }
+        ];
+        
+        // Game variables
+        let selectedWord = "";
+        let selectedHint = "";
+        let guessedLetters = [];
+        let mistakes = 0;
+        const maxMistakes = 6;
+        
+        // DOM elements
+        const wordDisplay = document.getElementById('word-display');
+        const hintElement = document.getElementById('hint');
+        const subjectElement = document.getElementById('subject');
+        const mistakesElement = document.getElementById('mistakes');
+        const messageElement = document.getElementById('message');
+        const newWordBtn = document.getElementById('new-word-btn');
+        const keyboardElement = document.querySelector('.keyboard');
+        const hangmanParts = document.querySelectorAll('.hangman-part');
+        
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            guessedLetters = [];
+            mistakes = 0;
+            messageElement.textContent = '';
+            mistakesElement.textContent = mistakes;
+            
+            // Select a random word
+            const randomIndex = Math.floor(Math.random() * words.length);
+            selectedWord = words[randomIndex].word;
+            selectedHint = words[randomIndex].hint;
+            selectedSubject = words[randomIndex].subject;
+            
+            // Display hint and subject
+            hintElement.textContent = selectedHint;
+            subjectElement.textContent = selectedSubject;
+            
+            // Create letter placeholders
+            wordDisplay.innerHTML = '';
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letterBox = document.createElement('div');
+                letterBox.className = 'letter-box';
+                letterBox.id = `letter-${i}`;
+                wordDisplay.appendChild(letterBox);
+            }
+            
+            // Reset hangman drawing
+            hangmanParts.forEach(part => {
+                part.style.display = 'none';
+            });
+            
+            // Show gallows
+            document.querySelector('.gallows-1').style.display = 'block';
+            document.querySelector('.gallows-2').style.display = 'block';
+            document.querySelector('.gallows-3').style.display = 'block';
+            document.querySelector('.gallows-4').style.display = 'block';
+            
+            // Generate keyboard
+            generateKeyboard();
+            
+            // Enable all keyboard buttons
+            const keyboardButtons = document.querySelectorAll('.keyboard-letter');
+            keyboardButtons.forEach(button => {
+                button.disabled = false;
+                button.classList.remove('correct', 'wrong');
+            });
+        }
+        
+        // Generate keyboard buttons
+        function generateKeyboard() {
+            keyboardElement.innerHTML = '';
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            
+            letters.forEach(letter => {
+                const button = document.createElement('button');
+                button.className = 'keyboard-letter';
+                button.textContent = letter;
+                button.id = `key-${letter}`;
+                button.addEventListener('click', () => handleGuess(letter));
+                keyboardElement.appendChild(button);
+            });
+        }
+        
+        // Handle letter guess
+        function handleGuess(letter) {
+            if (guessedLetters.includes(letter)) return;
+            
+            guessedLetters.push(letter);
+            const button = document.getElementById(`key-${letter}`);
+            button.disabled = true;
+            
+            if (selectedWord.includes(letter)) {
+                // Correct guess
+                button.classList.add('correct');
+                updateWordDisplay();
+                
+                // Check if player won
+                if (checkWin()) {
+                    messageElement.textContent = 'Parabéns! Você acertou!';
+                    messageElement.style.color = '#4CAF50';
+                    disableKeyboard();
+                }
+            } else {
+                // Wrong guess
+                button.classList.add('wrong');
+                mistakes++;
+                mistakesElement.textContent = mistakes;
+                updateHangman();
+                
+                // Check if player lost
+                if (mistakes >= maxMistakes) {
+                    messageElement.textContent = `Game Over! A palavra era: ${selectedWord}`;
+                    messageElement.style.color = '#F44336';
+                    revealWord();
+                    disableKeyboard();
+                }
+            }
+        }
+        
+        // Update word display with guessed letters
+        function updateWordDisplay() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                const letterBox = document.getElementById(`letter-${i}`);
+                
+                if (guessedLetters.includes(letter)) {
+                    letterBox.textContent = letter;
+                }
+            }
+        }
+        
+        // Reveal the entire word (when player loses)
+        function revealWord() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                const letterBox = document.getElementById(`letter-${i}`);
+                letterBox.textContent = letter;
+            }
+        }
+        
+        // Update hangman drawing based on mistakes
+        function updateHangman() {
+            const parts = [
+                'head', 'body', 'left-arm', 'right-arm', 
+                'left-leg', 'right-leg'
+            ];
+            
+            if (mistakes > 0 && mistakes <= parts.length) {
+                document.querySelector(`.${parts[mistakes-1]}`).style.display = 'block';
+            }
+        }
+        
+        // Check if player has won
+        function checkWin() {
+            for (let i = 0; i < selectedWord.length; i++) {
+                const letter = selectedWord[i];
+                if (!guessedLetters.includes(letter)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        // Disable all keyboard buttons
+        function disableKeyboard() {
+            const keyboardButtons = document.querySelectorAll('.keyboard-letter');
+            keyboardButtons.forEach(button => {
+                button.disabled = true;
+            });
+        }
+        
+        // Event listeners
+        newWordBtn.addEventListener('click', initGame);
+        
+        // Keyboard event listener
+        document.addEventListener('keydown', (e) => {
+            if (/^[a-z]$/i.test(e.key)) {
+                const letter = e.key.toUpperCase();
+                const button = document.getElementById(`key-${letter}`);
+                if (button && !button.disabled) {
+                    handleGuess(letter);
+                }
+            }
+        });
+        
+        // Initialize game on page load
+        initGame();
+    </script>
+
+
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="memory-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                
+
+
+
+   <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#000000',
+                        accent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .progress-track {
+            height: 8px;
+            transition: width 0.5s ease;
+        }
+        .level-dot {
+            transition: all 0.3s ease;
+        }
+        .animate-bounce {
+            animation: bounce 0.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-100 font-sans min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-3xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-accent mb-2">Desafio do Saber</h1>
+            <p class="text-gray-300">Teste seus conhecimentos educacionais offline!</p>
+            <div id="game-status" class="mt-4 hidden">
+                <div class="flex justify-between items-center bg-white p-3 rounded-lg shadow">
+                    <div id="lives" class="flex space-x-1">
+                        <span class="text-red-500 text-xl"><i class="fas fa-heart"></i></span>
+                        <span class="text-red-500 text-xl"><i class="fas fa-heart"></i></span>
+                        <span class="text-red-500 text-xl"><i class="fas fa-heart"></i></span>
+                    </div>
+                    <div class="text-lg">
+                        <span id="current-level" class="font-bold text-blue-600">1</span> / 10
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <div id="game-area" class="relative">
+            <!-- Start Screen -->
+            <div id="start-screen" class="bg-gray-900 rounded-xl shadow-lg p-6 text-center border border-gray-800">
+                <div class="mb-6">
+                    <i class="fas fa-brain text-6xl text-blue-500 mb-4"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-4">Bem-vindo ao Desafio!</h2>
+                <p class="text-gray-300 mb-6">Teste seus conhecimentos em matérias do ensino médio. Você começa no nível 1 e terá que responder perguntas corretamente para avançar. Você tem 3 vidas - cuidado com os erros!</p>
+                <button id="start-btni" class="bg-accent hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 transform hover:scale-105">
+                    Começar Jogo
+                </button>
+            </div>
+
+            <!-- Progress Track -->
+            <div id="progress-container" class="hidden">
+                <div class="relative mb-12">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-gray-500">Nível 1</span>
+                        <span class="text-sm font-medium text-gray-500">Nível 10</span>
+                    </div>
+                    <div class="bg-gray-700 rounded-full h-3 overflow-hidden">
+                        <div id="progress-bar" class="bg-blue-600 h-full rounded-full progress-track" style="width: 10%"></div>
+                    </div>
+                    <div class="flex justify-between relative -mt-5">
+                        <div class="w-6 h-6 rounded-full bg-blue-600 level-dot flex items-center justify-center text-white text-xs font-bold">1</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">2</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">3</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">4</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">5</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">6</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">7</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">8</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">9</div>
+                        <div class="w-6 h-6 rounded-full bg-gray-300 level-dot flex items-center justify-center text-gray-600 text-xs font-bold">10</div>
+                    </div>
+                </div>
+
+                <!-- Question Screen -->
+                <div id="question-screen" class="hidden">
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span id="question-subject" class="text-xs font-semibold bg-blue-100 text-blue-800 py-1 px-2 rounded">Matemática</span>
+                            <span id="question-difficulty" class="text-xs font-semibold bg-gray-100 text-gray-800 py-1 px-2 rounded">Fácil</span>
+                        </div>
+                        <h3 id="question-text" class="text-xl font-medium text-white mb-6">Quanto é 5 x 6?</h3>
+                        <div id="options-container" class="space-y-3">
+                            <!-- Options will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Screen -->
+                <div id="feedback-screen" class="hidden">
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-8 text-center">
+                        <div id="correct-answer" class="hidden">
+                            <i class="fas fa-check-circle text-5xl text-green-500 mb-4 animate-bounce"></i>
+                            <h3 class="text-2xl font-bold text-green-600 mb-2">Resposta Correta!</h3>
+                            <p class="text-gray-300 mb-4">Muito bem! Avance para o próximo nível.</p>
+                        </div>
+                        <div id="wrong-answer" class="hidden">
+                            <i class="fas fa-times-circle text-5xl text-red-500 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-red-600 mb-2">Resposta Incorreta!</h3>
+                            <p class="text-gray-600 mb-4" id="correct-explanation"></p>
+                            <p class="text-gray-600 mb-4">Você perdeu uma vida.</p>
+                        </div>
+                        <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 mt-4">
+                            Continuar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div id="game-over-screen" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                        <i class="fas fa-gamepad text-5xl text-red-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Fim de Jogo!</h3>
+                        <p class="text-gray-300 mb-6">Você chegou até o nível <span id="final-level" class="font-bold">1</span>. Tente novamente para melhorar seu resultado!</p>
+                        <button id="restart-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 transform hover:scale-105">
+                            Jogar Novamente
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Victory Screen -->
+                <div id="victory-screen" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                        <i class="fas fa-trophy text-5xl text-yellow-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Parabéns!</h3>
+                        <p class="text-gray-300 mb-6">Você completou todos os níveis e se tornou um Mestre do Saber!</p>
+                        <div class="flex justify-center space-x-4">
+                            <button id="play-again-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                Jogar Novamente
+                            </button>
+                            <button id="share-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                                <i class="fas fa-share-alt mr-2"></i>Compartilhar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Game data
+const questionis = [
+    // 30 perguntas pré-cadastradas
+    { question: "Quanto é 5 x 6?", options: ["25", "30", "36", "20"], correct: 1, subject: "Matemática", difficulty: "Fácil", explanation: "5 x 6 = 30 (cinco vezes seis)." },
+    { question: "Qual é a capital do Brasil?", options: ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"], correct: 2, subject: "Geografia", difficulty: "Fácil", explanation: "Brasília é a capital do Brasil desde 1960." },
+    { question: "Quantas sílabas tem a palavra 'banana'?", options: ["2", "3", "4", "5"], correct: 1, subject: "Português", difficulty: "Fácil", explanation: "Ba-na-na = 3 sílabas." },
+    { question: "Qual é a capital da Argentina?", options: ["Montevidéu", "Lima", "Buenos Aires", "Santiago"], correct: 2, subject: "Geografia", difficulty: "Médio", explanation: "Buenos Aires é a capital e maior cidade da Argentina." },
+    { question: "O que é uma mitocôndria?", options: ["Parte do sistema nervoso", "Organela responsável pela respiração celular", "Tipo de célula sanguínea", "Estrutura responsável pela divisão celular"], correct: 1, subject: "Biologia", difficulty: "Médio", explanation: "A mitocôndria é a organela celular responsável pela produção de energia (respiração celular)." },
+    { question: "Qual destes é um número primo?", options: ["9", "15", "17", "21"], correct: 2, subject: "Matemática", difficulty: "Médio", explanation: "17 só pode ser dividido por 1 e por ele mesmo, sendo um número primo." },
+    { question: "Quem escreveu 'Os Lusíadas'?", options: ["Fernando Pessoa", "Luís de Camões", "Eça de Queirós", "Machado de Assis"], correct: 1, subject: "Literatura", difficulty: "Difícil", explanation: "'Os Lusíadas' é a obra mais importante de Luís Vaz de Camões, publicada em 1572." },
+    { question: "Qual destes elementos químicos é um gás nobre?", options: ["Oxigênio", "Hélio", "Cloro", "Nitrogênio"], correct: 1, subject: "Química", difficulty: "Difícil", explanation: "O Hélio (He) faz parte da família dos gases nobres que são pouco reativos." },
+    { question: "Em que ano o Brasil declarou sua independência?", options: ["1808", "1822", "1840", "1889"], correct: 1, subject: "História", difficulty: "Difícil", explanation: "O Brasil declarou independência de Portugal em 7 de setembro de 1822." },
+    { question: "Explique a diferença entre força e pressão na Física:", options: ["Força é massa x aceleração, pressão é força/área", "Força e pressão são a mesma coisa", "Força é energia, pressão é força x tempo", "Força é direcional, pressão não existe"], correct: 0, subject: "Física", difficulty: "Desafio", explanation: "Força = massa x aceleração (F = m.a). Pressão = força distribuída sobre uma área (P = F/A)." },
+    
+    // 20 novas perguntas
+    { question: "Qual é a fórmula da área do triângulo?", options: ["base × altura", "(base + altura) ÷ 2", "(base × altura) ÷ 2", "base² + altura²"], correct: 2, subject: "Matemática", difficulty: "Fácil", explanation: "A fórmula da área do triângulo é (base × altura) ÷ 2." },
+    { question: "Em que ano foi proclamada a República no Brasil?", options: ["1500", "1889", "1822", "1989"], correct: 1, subject: "História", difficulty: "Fácil", explanation: "A República foi proclamada no Brasil em 1889." },
+    { question: "Qual é o símbolo químico da água?", options: ["O₂", "CO₂", "H₂O", "OH"], correct: 2, subject: "Química", difficulty: "Fácil", explanation: "O símbolo químico da água é H₂O." },
+    { question: "Qual é o sujeito da frase: 'As crianças brincavam no pátio'?", options: ["brincavam", "no pátio", "As crianças", "pátio"], correct: 2, subject: "Português", difficulty: "Fácil", explanation: "O sujeito da frase é 'As crianças'." },
+    { question: "Qual a velocidade da luz no vácuo?", options: ["150.000 km/h", "300.000 km/s", "299.792 km/h", "1.080.000 km/s"], correct: 1, subject: "Física", difficulty: "Fácil", explanation: "A velocidade da luz no vácuo é de 300.000 km/s." },
+    { question: "Quem foi o primeiro presidente do Brasil?", options: ["Juscelino Kubitschek", "Getúlio Vargas", "Dom Pedro II", "Deodoro da Fonseca"], correct: 3, subject: "História", difficulty: "Fácil", explanation: "O primeiro presidente do Brasil foi Deodoro da Fonseca." },
+    { question: "O que é mitose?", options: ["Reprodução dos gametas", "Fusão de duas células", "Divisão celular que gera duas células idênticas", "Formação de proteínas"], correct: 2, subject: "Biologia", difficulty: "Médio", explanation: "Mitose é a divisão celular que gera duas células idênticas." },
+    { question: "Quanto é 2³?", options: ["6", "8", "4", "9"], correct: 1, subject: "Matemática", difficulty: "Fácil", explanation: "2³ é igual a 8." },
+    { question: "Qual é a capital da Austrália?", options: ["Sydney", "Melbourne", "Brisbane", "Camberra"], correct: 3, subject: "Geografia", difficulty: "Fácil", explanation: "A capital da Austrália é Camberra." },
+    { question: "O que é um átomo?", options: ["Um tipo de célula", "Unidade mínima da matéria", "Uma partícula elétrica", "Uma proteína"], correct: 1, subject: "Química", difficulty: "Fácil", explanation: "Um átomo é a unidade mínima da matéria." },
+    { question: "Qual continente tem mais países?", options: ["América", "Europa", "África", "Ásia"], correct: 2, subject: "Geografia", difficulty: "Médio", explanation: "A África é o continente com mais países." },
+    { question: "O que é hipérbole?", options: ["Comparação", "Repetição de sons", "Exagero intencional", "Personificação"], correct: 2, subject: "Literatura", difficulty: "Médio", explanation: "Hipérbole é um exagero intencional." },
+    { question: "Função dos ribossomos nas células:", options: ["Armazenamento de energia", "Respiração celular", "Produção de proteínas", "Transporte de nutrientes"], correct: 2, subject: "Biologia", difficulty: "Médio", explanation: "Os ribossomos são responsáveis pela produção de proteínas." },
+    { question: "Valor aproximado de π (pi):", options: ["3,14", "2,71", "1,62", "4,13"], correct: 0, subject: "Matemática", difficulty: "Fácil", explanation: "O valor aproximado de π é 3,14." },
+    { question: "Autor de 'Dom Casmurro':", options: ["José de Alencar", "Machado de Assis", "Manuel Bandeira", "Carlos Drummond de Andrade"], correct: 1, subject: "Literatura", difficulty: "Médio", explanation: "'Dom Casmurro' foi escrito por Machado de Assis." },
+    { question: "Diferença entre clima e tempo:", options: ["Clima é mais quente que o tempo", "Tempo é a média do clima", "Tempo é momentâneo; clima é a média ao longo dos anos", "São sinônimos"], correct: 2, subject: "Geografia", difficulty: "Médio", explanation: "Tempo é momentâneo; clima é a média ao longo dos anos." },
+    { question: "Número de cromossomos em uma célula humana:", options: ["23", "92", "48", "46"], correct: 3, subject: "Biologia", difficulty: "Médio", explanation: "Uma célula humana possui 46 cromossomos." },
+    { question: "O que é um verbo?", options: ["Palavra que nomeia objetos", "Palavra que expressa ação, estado ou fenômeno", "Palavra que substitui nomes", "Palavra que indica lugar"], correct: 1, subject: "Português", difficulty: "Fácil", explanation: "Um verbo expressa ação, estado ou fenômeno." },
+    { question: "Qual planeta é conhecido como 'Planeta Vermelho'?", options: ["Marte", "Mercúrio", "Vênus", "Saturno"], correct: 0, subject: "Astronomia", difficulty: "Fácil", explanation: "Marte é conhecido como o 'Planeta Vermelho'." },
+    { question: "Qual é o processo responsável pela fotossíntese nas plantas?", options: ["Clorofila", "Mitose", "Osmose", "Respiração celular"], correct: 0, subject: "Biologia", difficulty: "Fácil", explanation: "A clorofila é responsável pela fotossíntese nas plantas." }
+];
+
+// DOM Elements
+const startScreen = document.getElementById('start-screen');
+const startBtn = document.getElementById('start-btni');
+const progressContainer = document.getElementById('progress-container');
+const questionScreen = document.getElementById('question-screen');
+const feedbackScreen = document.getElementById('feedback-screen');
+const gameOverScreen = document.getElementById('game-over-screen');
+const victoryScreen = document.getElementById('victory-screen');
+const questionText = document.getElementById('question-text');
+const questionSubject = document.getElementById('question-subject');
+const questionDifficulty = document.getElementById('question-difficulty');
+const optionsContainer = document.getElementById('options-container');
+const correctAnswerScreen = document.getElementById('correct-answer');
+const wrongAnswerScreen = document.getElementById('wrong-answer');
+const correctExplanation = document.getElementById('correct-explanation');
+const nextBtn = document.getElementById('next-btn');
+const restartBtn = document.getElementById('restart-btn');
+const playAgainBtn = document.getElementById('play-again-btn');
+const shareBtn = document.getElementById('share-btn');
+const gameStatus = document.getElementById('game-status');
+const livesDisplay = document.getElementById('lives');
+const currentLevelDisplay = document.getElementById('current-level');
+const finalLevelDisplay = document.getElementById('final-level');
+const progressBar = document.getElementById('progress-bar');
+const levelDots = document.querySelectorAll('.level-dot');
+
+// Game state
+let gameState = {
+    currentLevel: 1,
+    lives: 3,
+    score: 0,
+    gameStarted: false,
+    gameOver: false,
+    victory: false,
+    selectedQuestions: [] // Para armazenar as perguntas selecionadas
+};
+
+// Função para iniciar o jogo
+function startGame() {
+    gameState.gameStarted = true;
+    gameState.currentLevel = 1;
+    gameState.lives = 3;
+    gameState.score = 0;
+    gameState.selectedQuestions = getRandomQuestions(questions, 10); // Sortear 10 perguntas
+    startScreen.classList.add('hidden');
+    progressContainer.classList.remove('hidden');
+    gameStatus.classList.remove('hidden');
+    updateGameStatus();
+    showQuestion();
+}
+
+// Função para obter perguntas aleatórias
+function getRandomQuestions(questions, num) {
+    const shuffled = questions.sort(() => 0.5 - Math.random()); // Embaralhar perguntas
+    return shuffled.slice(0, num); // Retornar as primeiras 'num' perguntas
+}
+
+// Função para reiniciar o jogo
+function resetGame() {
+    gameState = {
+        currentLevel: 1,
+        lives: 3,
+        score: 0,
+        gameStarted: false,
+        gameOver: false,
+        victory: false,
+        selectedQuestions: [] // Para armazenar as perguntas selecionadas
+    };
+    
+    victoryScreen.classList.add('hidden');
+    gameOverScreen.classList.add('hidden');
+    progressContainer.classList.add('hidden');
+    gameStatus.classList.add('hidden');
+    startScreen.classList.remove('hidden'); // Exibe a tela inicial
+}
+
+// Função para mostrar a tela de Game Over
+function showGameOverScreen() {
+    questionScreen.classList.add('hidden');
+    gameOverScreen.classList.remove('hidden');
+    finalLevelDisplay.textContent = gameState.currentLevel - 1; // Atualiza o nível final
+}
+
+// Função para mostrar a tela de Vitória
+function showVictoryScreen() {
+    questionScreen.classList.add('hidden');
+    victoryScreen.classList.remove('hidden');
+}
+
+
+// Função para atualizar o status do jogo
+function updateGameStatus() {
+    // Atualizar vidas
+    livesDisplay.innerHTML = '';
+    for (let i = 0; i < gameState.lives; i++) {
+        livesDisplay.innerHTML += '<span class="text-red-500 text-xl"><i class="fas fa-heart"></i></span>';
+    }
+    
+    // Atualizar nível atual
+    currentLevelDisplay.textContent = gameState.currentLevel;
+    
+    // Atualizar barra de progresso
+    const progressPercent = (gameState.currentLevel - 1) * 10 + 10;
+    progressBar.style.width = `${progressPercent}%`;
+}
+
+// Função para mostrar a pergunta
+function showQuestion() {
+    const question = gameState.selectedQuestions[gameState.currentLevel - 1];
+    
+    questionText.textContent = question.question;
+    questionSubject.textContent = question.subject;
+    questionDifficulty.textContent = question.difficulty;
+    
+    optionsContainer.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.textContent = option;
+        button.className = 'w-full p-3 border border-gray-300 rounded-lg text-left hover:bg-blue-50';
+        button.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(button);
+    });
+    
+    questionScreen.classList.remove('hidden');
+}
+
+// Função para selecionar a resposta
+function selectAnswer(selectedIndex) {
+    const question = gameState.selectedQuestions[gameState.currentLevel - 1];
+    
+    if (selectedIndex === question.correct) {
+        gameState.score += 10;
+        gameState.currentLevel++;
+        if (gameState.currentLevel > 10) {
+            gameState.victory = true;
+            showVictoryScreen();
+        } else {
+            showQuestion();
+        }
+    } else {
+        gameState.lives--;
+        if (gameState.lives <= 0) {
+            gameState.gameOver = true;
+            showGameOverScreen();
+        } else {
+            showQuestion();
+        }
+    }
+    updateGameStatus();
+}
+
+// Função para mostrar a tela de Game Over
+function showGameOverScreen() {
+    questionScreen.classList.add('hidden');
+    gameOverScreen.classList.remove('hidden');
+}
+
+// Função para mostrar a tela de Vitória
+function showVictoryScreen() {
+    questionScreen.classList.add('hidden');
+    victoryScreen.classList.remove('hidden');
+}
+
+// Função para compartilhar resultado
+function shareResult() {
+    let text = gameState.victory ?
+        `🥇 Venci o Desafio do Conhecimento! Consegui alcançar o nível máximo!` :
+        `🎮 Joguei o Desafio do Conhecimento e cheguei até o nível ${gameState.currentLevel - 1}. Tente você também!`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'Desafio do Conhecimento',
+            text: text,
+            url: window.location.href
+        }).catch(err => console.log('Error sharing:', err));
+    } else {
+        alert(text + "\nCopie o link: " + window.location.href);
+    }
+}
+function updateGameStatus() {
+    // Atualizar vidas
+    livesDisplay.innerHTML = '';
+    for (let i = 0; i < gameState.lives; i++) {
+        livesDisplay.innerHTML += '<span class="text-red-500 text-xl"><i class="fas fa-heart"></i></span>';
+    }
+    
+    // Atualizar nível atual
+    currentLevelDisplay.textContent = gameState.currentLevel;
+    
+    // Atualizar barra de progresso
+    const progressPercent = (gameState.currentLevel - 1) * 10 + 10;
+    progressBar.style.width = `${progressPercent}%`;
+
+    // Atualizar cor dos pontos de nível
+    levelDots.forEach((dot, index) => {
+        if (index < gameState.currentLevel) {
+            dot.classList.remove('bg-gray-300', 'text-gray-600');
+            dot.classList.add('bg-blue-600', 'text-white');
+        } else {
+            dot.classList.remove('bg-blue-600', 'text-white');
+            dot.classList.add('bg-gray-300', 'text-gray-600');
+        }
+    });
+}
+function restartAndStartGame() {
+  // Reseta estado, mas não exibe tela inicial
+  gameState.currentLevel = 1;
+  gameState.lives = 3;
+  gameState.score = 0;
+  gameState.gameStarted = true;
+  gameState.gameOver = false;
+  gameState.victory = false;
+  gameState.selectedQuestions = getRandomQuestions(questions, 10);
+
+  // Ajusta as telas, ocultar todas exceto o que interessa
+  startScreen.classList.add('hidden');
+  victoryScreen.classList.add('hidden');
+  gameOverScreen.classList.add('hidden');
+  progressContainer.classList.remove('hidden');
+  gameStatus.classList.remove('hidden');
+  questionScreen.classList.remove('hidden');
+  feedbackScreen.classList.add('hidden');
+
+  updateGameStatus();
+  showQuestion();
+}
+
+// E aí nos listeners:
+restartBtn.addEventListener('click', restartAndStartGame);
+playAgainBtn.addEventListener('click', restartAndStartGame);
+
+
+
+// Event Listeners
+startBtn.addEventListener('click', startGame);
+nextBtn.addEventListener('click', nextQuestion);
+
+restartBtn.addEventListener('click', () => {
+    resetGame();
+    startGame();
+});
+playAgainBtn.addEventListener('click', () => {
+    resetGame();
+    startGame();
+});
+
+
+
+
+shareBtn.addEventListener('click', shareResult);
+
+
+    </script>
+
+
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="math-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio ENEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timer-ring {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 0;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .prose p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col">
+    <!-- Main container -->
+    <div id="app" class="flex-1 flex flex-col max-w-6xl mx-auto w-full px-4">
+        <!-- Home Screen -->
+        <div id="home-screen" class="flex-1 flex flex-col items-center justify-center py-10 fade-in">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-8">
+                    <i class="fas fa-graduation-cap text-5xl text-green-500 mr-4"></i>
+                    <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-500 to-blue-500 bg-clip-text text-transparent">Desafio ENEM</h1>
+                </div>
+                <p class="text-lg md:text-xl mb-12 max-w-2xl mx-auto text-gray-300">
+                    Prepare-se para o ENEM com este jogo interativo. Teste seus conhecimentos e melhore seu desempenho!
+                </p>
+                
+                <div class="flex flex-col space-y-4 w-full max-w-md mx-auto">
+                    <button onclick="showScreen('subject-screen')" class="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-500 hover:to-green-600 text-white font-bold py-4 px-6 rounded-lg text-lg transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-play mr-2"></i> Iniciar Desafio
+                    </button>
+                    <button onclick="showScreen('ranking-screen')" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold py-4 px-6 rounded-lg text-lg transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-trophy mr-2"></i> Ver Ranking
+                    </button>
+                    <button onclick="showScreen('stats-screen')" class="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white font-bold py-4 px-6 rounded-lg text-lg transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-chart-line mr-2"></i> Estatísticas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Selection Screen -->
+        <div id="subject-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="mb-8 flex items-center">
+                <button onclick="showScreen('home-screen')" class="mr-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-arrow-left text-2xl"></i>
+                </button>
+                <h2 class="text-3xl font-bold">Escolha a matéria</h2>
+            </div>
+            
+            <p class="text-xl mb-8 text-gray-300">
+                Selecione a área do conhecimento que deseja praticar:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                <button onclick="selectSubject('linguagens')" class="bg-gradient-to-r from-blue-800 to-blue-900 hover:from-blue-700 hover:to-blue-800 p-6 rounded-xl flex items-center transition-all transform hover:scale-102">
+                    <div class="mr-4 bg-blue-600 p-3 rounded-full">
+                        <i class="fas fa-language text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-xl">Linguagens e Códigos</h3>
+                        <p class="text-sm text-blue-200">Português, Literatura, Inglês/Espanhol</p>
+                    </div>
+                </button>
+                
+                <button onclick="selectSubject('matematica')" class="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 p-6 rounded-xl flex items-center transition-all transform hover:scale-102">
+                    <div class="mr-4 bg-red-600 p-3 rounded-full">
+                        <i class="fas fa-square-root-alt text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-xl">Matemática</h3>
+                        <p class="text-sm text-red-200">Álgebra, Geometria, Estatística</p>
+                    </div>
+                </button>
+                
+                <button onclick="selectSubject('natureza')" class="bg-gradient-to-r from-green-800 to-green-900 hover:from-green-700 hover:to-green-800 p-6 rounded-xl flex items-center transition-all transform hover:scale-102">
+                    <div class="mr-4 bg-green-600 p-3 rounded-full">
+                        <i class="fas fa-atom text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-xl">Ciências da Natureza</h3>
+                        <p class="text-sm text-green-200">Biologia, Física, Química</p>
+                    </div>
+                </button>
+                
+                <button onclick="selectSubject('humanas')" class="bg-gradient-to-r from-yellow-800 to-yellow-900 hover:from-yellow-700 hover:to-yellow-800 p-6 rounded-xl flex items-center transition-all transform hover:scale-102">
+                    <div class="mr-4 bg-yellow-600 p-3 rounded-full">
+                        <i class="fas fa-globe-americas text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-xl">Ciências Humanas</h3>
+                        <p class="text-sm text-yellow-200">História, Geografia, Filosofia, Sociologia</p>
+                    </div>
+                </button>
+                
+                <button onclick="selectSubject('redacao')" class="bg-gradient-to-r from-purple-800 to-purple-900 hover:from-purple-700 hover:to-purple-800 p-6 rounded-xl flex items-center transition-all transform hover:scale-102 md:col-span-2">
+                    <div class="mr-4 bg-purple-600 p-3 rounded-full">
+                        <i class="fas fa-pen-fancy text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="font-bold text-xl">Redação</h3>
+                        <p class="text-sm text-purple-200">Temas e técnicas de escrita</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Mode Screen -->
+        <div id="game-mode-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="mb-8 flex items-center">
+                <button onclick="showScreen('subject-screen')" class="mr-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-arrow-left text-2xl"></i>
+                </button>
+                <h2 class="text-3xl font-bold">Modo de Jogo</h2>
+            </div>
+            
+            <p class="text-xl mb-8 text-gray-300">
+                Escolha como deseja jogar:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-900 rounded-xl p-6 border-2 border-gray-800 hover:border-green-500 transition-all transform hover:scale-102 group">
+                    <div class="w-16 h-16 bg-green-700 rounded-full flex items-center justify-center mb-4 mx-auto group-hover:bg-green-600 transition-colors">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Quiz Rápido</h3>
+                    <p class="text-gray-400 text-center mb-4">10 questões sorteadas</p>
+                    <button onclick="startGame('quick')" class="w-full bg-green-700 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        Jogar
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border-2 border-gray-800 hover:border-blue-500 transition-all transform hover:scale-102 group">
+                    <div class="w-16 h-16 bg-blue-700 rounded-full flex items-center justify-center mb-4 mx-auto group-hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-hourglass-half text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Simulado Completo</h3>
+                    <p class="text-gray-400 text-center mb-4">45 questões (como no ENEM)</p>
+                    <button onclick="startGame('full')" class="w-full bg-blue-700 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        Jogar
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border-2 border-gray-800 hover:border-yellow-500 transition-all transform hover:scale-102 group">
+                    <div class="w-16 h-16 bg-yellow-700 rounded-full flex items-center justify-center mb-4 mx-auto group-hover:bg-yellow-600 transition-colors">
+                        <i class="fas fa-calendar-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-2">Por Ano</h3>
+                    <p class="text-gray-400 text-center mb-4">Questões de anos específicos</p>
+                    <button onclick="showYearSelection()" class="w-full bg-yellow-700 hover:bg-yellow-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        Escolher Ano
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Year Selection Popup -->
+        <div id="year-selection" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+            <div class="bg-gray-900 rounded-xl p-6 max-w-md w-full border border-gray-700">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Selecione o ano</h3>
+                    <button onclick="hideYearSelection()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <button onclick="selectYear(2022)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2022</button>
+                    <button onclick="selectYear(2021)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2021</button>
+                    <button onclick="selectYear(2020)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2020</button>
+                    <button onclick="selectYear(2019)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2019</button>
+                    <button onclick="selectYear(2018)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2018</button>
+                    <button onclick="selectYear(2017)" class="bg-gray-800 hover:bg-gray-700 py-2 px-4 rounded transition-colors">2017</button>
+                </div>
+                
+                <button onclick="startGame('year')" class="w-full bg-yellow-600 hover:bg-yellow-500 text-white py-2 px-4 rounded-lg transition-colors mt-2">
+                    Confirmar e Jogar
+                </button>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold" id="subject-title">Ciências Humanas</h2>
+                    <p class="text-gray-400" id="question-counter">Questão 1 de 10</p>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative w-12 h-12 mr-3">
+                        <svg class="w-full h-full" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#1F2937" stroke-width="8"/>
+                            <circle id="timer-ring" cx="50" cy="50" r="45" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                        <span id="timer" class="absolute inset-0 flex items-center justify-center text-lg font-bold">90</span>
+                    </div>
+                    <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                        <span id="score" class="font-bold text-green-400">0</span> pts
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 mb-8 border border-gray-800 prose prose-invert max-w-none" id="question-text">
+                Loading question...
+            </div>
+            
+            <div class="space-y-3 mb-8" id="options-container">
+                <!-- Options will be inserted here by JavaScript -->
+            </div>
+            
+            <div class="mt-auto pt-4 border-t border-gray-800 flex justify-between">
+                <button onclick="showScreen('game-mode-screen')" class="bg-gray-800 hover:bg-gray-700 text-white py-2 px-6 rounded-lg transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Sair
+                </button>
+                
+                <button id="next-btn" onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-500 text-white py-2 px-6 rounded-lg transition-colors opacity-0 invisible">
+                    Próxima <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                
+                <button id="submit-btn" onclick="submitAnswer()" class="bg-green-600 hover:bg-green-500 text-white py-2 px-6 rounded-lg transition-colors">
+                    Responder
+                </button>
+            </div>
+        </div>
+
+        <!-- Answer Feedback Screen -->
+        <div id="feedback-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">
+                    <span id="feedback-icon" class="mr-2"></span>
+                    <span id="feedback-title">Resposta Correta!</span>
+                </h2>
+                <div id="feedback-subtitle" class="text-gray-400"></div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 mb-8 border border-gray-800">
+                <h3 class="text-xl font-bold mb-4">Explicação:</h3>
+                <div class="prose prose-invert max-w-none" id="explanation-text">
+                    Loading explanation...
+                </div>
+            </div>
+            
+            <div class="flex justify-between mt-auto pt-4 border-t border-gray-800">
+                <button onclick="showQuestion()" class="bg-gray-800 hover:bg-gray-700 text-white py-2 px-6 rounded-lg transition-colors">
+                    <i class="fas fa-question-circle mr-2"></i> Ver Questão Novamente
+                </button>
+                
+                <button onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-500 text-white py-2 px-6 rounded-lg transition-colors">
+                    Próxima Questão <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="text-center mb-10">
+                <div class="w-24 h-24 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-trophy text-4xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">Quiz Concluído!</h2>
+                <p class="text-gray-400 mb-6">Veja como você foi no desafio</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Pontuação</h3>
+                    <div class="text-4xl font-bold text-green-500" id="final-score">0</div>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Acertos</h3>
+                    <div class="text-4xl font-bold" id="correct-answers">0</div>
+                    <p class="text-gray-400">de <span id="total-questions">0</span> questões</p>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Tempo Médio</h3>
+                    <div class="text-4xl font-bold" id="average-time">0</div>
+                    <p class="text-gray-400">segundos por questão</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 mb-10">
+                <h3 class="text-xl font-bold mb-4">Conquistas</h3>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center bg-gray-800 rounded-full px-4 py-2">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center mr-2">
+                            <i class="fas fa-star text-xs"></i>
+                        </div>
+                        <span>Novo Jogador</span>
+                    </div>
+                    <div class="flex items-center bg-gray-800 rounded-full px-4 py-2">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-2">
+                            <i class="fas fa-bolt text-xs"></i>
+                        </div>
+                        <span>3 Respostas Rápidas</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-auto">
+                <button onclick="reviewAnswers()" class="bg-gray-800 hover:bg-gray-700 text-white py-3 px-6 rounded-lg transition-colors">
+                    <i class="fas fa-book-open mr-2"></i> Rever Respostas
+                </button>
+                
+                <button onclick="startGame(currentGameMode)" class="bg-blue-600 hover:bg-blue-500 text-white py-3 px-6 rounded-lg transition-colors">
+                    <i class="fas fa-redo mr-2"></i> Jogar Novamente
+                </button>
+                
+                <button onclick="showScreen('home-screen')" class="bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded-lg transition-colors">
+                    <i class="fas fa-home mr-2"></i> Voltar ao Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Ranking Screen -->
+        <div id="ranking-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="mb-8 flex items-center">
+                <button onclick="showScreen('home-screen')" class="mr-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-arrow-left text-2xl"></i>
+                </button>
+                <h2 class="text-3xl font-bold">Ranking dos Jogadores</h2>
+            </div>
+            
+            <div class="overflow-x-auto mb-10">
+                <table class="w-full border-collapse">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="py-3 px-4 text-left rounded-tl-lg">Posição</th>
+                            <th class="py-3 px-4 text-left">Jogador</th>
+                            <th class="py-3 px-4 text-left">Pontuação</th>
+                            <th class="py-3 px-4 text-left">Matéria</th>
+                            <th class="py-3 px-4 text-left rounded-tr-lg">Acertos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-800 hover:bg-gray-900/50">
+                            <td class="py-3 px-4 flex items-center">
+                                <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-xs font-bold">1</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <img src="https://randomuser.me/api/portraits/men/1.jpg" class="w-8 h-8 rounded-full mr-3" alt="Player">
+                                    <span>João Silva</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 font-bold text-green-400">1,250</td>
+                            <td class="py-3 px-4">Matemática</td>
+                            <td class="py-3 px-4">38/45</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-900/50">
+                            <td class="py-3 px-4 flex items-center">
+                                <div class="w-6 h-6 bg-gray-500 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-xs font-bold">2</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <img src="https://randomuser.me/api/portraits/women/2.jpg" class="w-8 h-8 rounded-full mr-3" alt="Player">
+                                    <span>Maria Oliveira</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 font-bold text-green-400">1,180</td>
+                            <td class="py-3 px-4">Ciências Humanas</td>
+                            <td class="py-3 px-4">35/45</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-900/50">
+                            <td class="py-3 px-4 flex items-center">
+                                <div class="w-6 h-6 bg-amber-600 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-xs font-bold">3</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <img src="https://randomuser.me/api/portraits/men/3.jpg" class="w-8 h-8 rounded-full mr-3" alt="Player">
+                                    <span>Carlos Souza</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 font-bold text-green-400">1,050</td>
+                            <td class="py-3 px-4">Ciências da Natureza</td>
+                            <td class="py-3 px-4">32/45</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-900/50">
+                            <td class="py-3 px-4 flex items-center">
+                                <div class="w-6 h-6 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-xs font-bold">4</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <img src="https://randomuser.me/api/portraits/women/4.jpg" class="w-8 h-8 rounded-full mr-3" alt="Player">
+                                    <span>Ana Costa</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 font-bold text-green-400">980</td>
+                            <td class="py-3 px-4">Linguagens</td>
+                            <td class="py-3 px-4">29/45</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-900/50">
+                            <td class="py-3 px-4 flex items-center">
+                                <div class="w-6 h-6 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-xs font-bold">5</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <img src="https://randomuser.me/api/portraits/men/5.jpg" class="w-8 h-8 rounded-full mr-3" alt="Player">
+                                    <span>Pedro Alves</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-4 font-bold text-green-400">920</td>
+                            <td class="py-3 px-4">Redação</td>
+                            <td class="py-3 px-4">28/45</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics Screen -->
+        <div id="stats-screen" class="hidden flex-1 flex flex-col py-8 fade-in">
+            <div class="mb-8 flex items-center">
+                <button onclick="showScreen('home-screen')" class="mr-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-arrow-left text-2xl"></i>
+                </button>
+                <h2 class="text-3xl font-bold">Minhas Estatísticas</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Jogos Completos</h3>
+                    <div class="text-4xl font-bold">12</div>
+                    <p class="text-gray-400 mt-2">desafios realizados</p>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Taxa de Acertos</h3>
+                    <div class="text-4xl font-bold">68<span class="text-xl">%</span></div>
+                    <p class="text-gray-400 mt-2">média geral</p>
+                </div>
+                
+                <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4">Tempo Médio</h3>
+                    <div class="text-4xl font-bold">42</div>
+                    <p class="text-gray-400 mt-2">segundos por questão</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 mb-10">
+                <h3 class="text-xl font-bold mb-6">Desempenho por Matéria</h3>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Linguagens</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Matemática</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-red-600 h-2.5 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Ciências da Natureza</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-green-600 h-2.5 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Ciências Humanas</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-yellow-600 h-2.5 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 border border-gray-800">
+                <h3 class="text-xl font-bold mb-6">Conquistas</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-medal text-xl"></i>
+                        </div>
+                        <p class="text-sm">Novo Jogador</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-brain text-xl"></i>
+                        </div>
+                        <p class="text-sm">3 Acertos em Sequência</p>
+                    </div>
+                    
+                    <div class="text-center opacity-50">
+                        <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-rocket text-xl"></i>
+                        </div>
+                        <p class="text-sm">Responda em menos de 30s</p>
+                    </div>
+                    
+                    <div class="text-center opacity-50">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <i class="fas fa-trophy text-xl"></i>
+                        </div>
+                        <p class="text-sm">Primeiro lugar no ranking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="hover:text-white"><i class="fas fa-info-circle"></i> Sobre</a>
+                <a href="#" class="hover:text-white"><i class="fas fa-envelope"></i> Contato</a>
+                <a href="#" class="hover:text-white"><i class="fas fa-users"></i> Créditos</a>
+                <a href="#" class="hover:text-white"><i class="fas fa-shield-alt"></i> Privacidade</a>
+            </div>
+            <p class="text-sm">
+                © 2023 Desafio ENEM. Este é um projeto educacional não oficial.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Game state variables
+        let currentGameMode = 'quick';
+        let currentSubject = 'humanas';
+        let selectedYear = 2022;
+        let score = 0;
+        let correctAnswers = 0;
+        let totalTime = 0;
+        let selectedAnswer = null;
+        let timerInterval = null;
+        let timeLeft = 90;
+        let questions = [];
+        let userAnswers = [];
+        
+        // Updated questions database with all provided questions
+        const questionsDatabase = {
+            linguagens: [
+                {
+                    id: 1,
+                    year: 2018,
+                    subject: "Linguagens e Códigos",
+                    text: "A linguagem utilizada em propagandas busca:",
+                    options: {
+                        A: "Expor dados científicos",
+                        B: "Convencer o leitor por meio da persuasão",
+                        C: "Narrar acontecimentos históricos",
+                        D: "Relatar experiências pessoais",
+                        E: "Explicar fenômenos naturais"
+                    },
+                    correct: "B",
+                    explanation: "A linguagem publicitária tem como objetivo principal persuadir o leitor para aderir à ideia ou consumir o produto."
+                },
+                {
+                    id: 2,
+                    year: 2016,
+                    subject: "Linguagens e Códigos", 
+                    text: "No trecho: 'A gente vai se acostumando', o uso da forma verbal 'vai' indica:",
+                    options: {
+                        A: "Ação habitual",
+                        B: "Ação passada",
+                        C: "Ordem",
+                        D: "Desejo",
+                        E: "Proibição"
+                    },
+                    correct: "A",
+                    explanation: "A construção 'vai + gerúndio' indica uma ação progressiva e habitual, como algo que ocorre com frequência."
+                },
+                {
+                    id: 3,
+                    year: 2015,
+                    subject: "Linguagens e Códigos",
+                    text: "A função da linguagem predominante em um texto poético é:",
+                    options: {
+                        A: "Referencial",
+                        B: "Fática",
+                        C: "Emotiva",
+                        D: "Apelativa",
+                        E: "Metalinguística"
+                    },
+                    correct: "C",
+                    explanation: "A função emotiva é comum em textos poéticos, pois prioriza a expressão dos sentimentos e emoções do emissor."
+                },
+                {
+                    id: 4,
+                    year: 2017,
+                    subject: "Linguagens e Códigos",
+                    text: "O uso de figuras de linguagem, como metáfora, hipérbole e metonímia, tem como objetivo:",
+                    options: {
+                        A: "Tornar o texto mais técnico",
+                        B: "Descartar ambiguidades",
+                        C: "Enriquecer a expressividade textual",
+                        D: "Eliminar recursos poéticos",
+                        E: "Simplificar o conteúdo"
+                    },
+                    correct: "C",
+                    explanation: "As figuras de linguagem são usadas para criar efeitos expressivos, simbólicos e subjetivos nos textos."
+                },
+                {
+                    id: 5,
+                    year: 2014,
+                    subject: "Linguagens e Códigos",
+                    text: "Em um texto dissertativo-argumentativo, o uso de conectivos como 'portanto', 'além disso' e 'contudo' serve para:",
+                    options: {
+                        A: "Introduzir metáforas",
+                        B: "Apresentar dados científicos",
+                        C: "Estabelecer relações lógicas entre ideias",
+                        D: "Criar suspense",
+                        E: "Definir personagens"
+                    },
+                    correct: "C",
+                    explanation: "Os conectivos articulam as partes do texto, garantindo coesão e clareza nas ideias apresentadas."
+                },
+                {
+                    id: 6,
+                    year: 2019,
+                    subject: "Linguagens e Códigos",
+                    text: "A principal característica do Realismo brasileiro é:",
+                    options: {
+                        A: "Exaltação da pátria",
+                        B: "Subjetividade exagerada",
+                        C: "Crítica social e análise psicológica",
+                        D: "Ênfase em sentimentos religiosos",
+                        E: "Uso de linguagem arcaica"
+                    },
+                    correct: "C",
+                    explanation: "O Realismo prioriza a análise racional dos comportamentos e críticas às hipocrisias sociais."
+                },
+                {
+                    id: 7,
+                    year: 2018,
+                    subject: "Linguagens e Códigos",
+                    text: "O Romantismo no Brasil teve como uma de suas marcas:",
+                    options: {
+                        A: "Desprezo pelo nacionalismo",
+                        B: "Objetividade científica",
+                        C: "Idealização do amor e da figura feminina",
+                        D: "Desconstrução da linguagem",
+                        E: "Rejeição aos sentimentos"
+                    },
+                    correct: "C",
+                    explanation: "O Romantismo idealizava o amor, a natureza e figuras como a mulher, o herói e o indígena."
+                },
+                {
+                    id: 8,
+                    year: 2016,
+                    subject: "Linguagens e Códigos",
+                    text: "Em 'O Auto da Barca do Inferno', de Gil Vicente, a crítica é feita por meio de:",
+                    options: {
+                        A: "Códigos jurídicos",
+                        B: "Argumentação filosófica",
+                        C: "Personagens alegóricos",
+                        D: "Leis religiosas",
+                        E: "Exposição científica"
+                    },
+                    correct: "C",
+                    explanation: "Gil Vicente usa personagens alegóricos para representar pecados e comportamentos sociais criticados na época."
+                },
+                {
+                    id: 9,
+                    year: 2015,
+                    subject: "Linguagens e Códigos",
+                    text: "O Modernismo brasileiro (1ª fase) caracterizou-se por:",
+                    options: {
+                        A: "Conservadorismo estético",
+                        B: "Rejeição ao nacionalismo",
+                        C: "Ruptura com modelos clássicos e valorização do cotidiano",
+                        D: "Apego ao academicismo",
+                        E: "Ausência de humor e crítica"
+                    },
+                    correct: "C",
+                    explanation: "A Semana de Arte Moderna de 1922 marca a busca por uma arte brasileira autêntica, livre dos modelos europeus."
+                },
+                {
+                    id: 10,
+                    year: 2014,
+                    subject: "Linguagens e Códigos",
+                    text: "Uma característica marcante do simbolismo é:",
+                    options: {
+                        A: "Descrição objetiva da realidade",
+                        B: "Valorização do som e da musicalidade",
+                        C: "Uso de vocabulário técnico",
+                        D: "Crítica política direta",
+                        E: "Realismo extremo"
+                    },
+                    correct: "B",
+                    explanation: "O simbolismo valoriza a musicalidade, subjetividade e o misticismo na construção poética."
+                },
+                {
+                    id: 11,
+                    year: 2019,
+                    subject: "Linguagens e Códigos",
+                    text: "What is the main idea of the sentence: 'Fast food is convenient, but it can harm your health if consumed frequently.'?",
+                    options: {
+                        A: "Fast food should be banned",
+                        B: "Eating fast food makes you smarter",
+                        C: "Fast food is always healthy",
+                        D: "Fast food is easy, but bad when eaten too often",
+                        E: "You should never eat fast food"
+                    },
+                    correct: "D",
+                    explanation: "A frase aponta a praticidade do fast food, mas alerta para seus riscos à saúde quando consumido com frequência."
+                },
+                {
+                    id: 12,
+                    year: 2018,
+                    subject: "Linguagens e Códigos",
+                    text: "What does the sentence 'She was so tired that she couldn't keep her eyes open.' express?",
+                    options: {
+                        A: "Surprise",
+                        B: "Extreme fatigue",
+                        C: "Happiness",
+                        D: "Confidence",
+                        E: "Hunger"
+                    },
+                    correct: "B",
+                    explanation: "A frase indica que a pessoa estava extremamente cansada, a ponto de não conseguir manter os olhos abertos."
+                },
+                {
+                    id: 13,
+                    year: 2017,
+                    subject: "Linguagens e Códigos",
+                    text: "Which word means the same as 'improve'?",
+                    options: {
+                        A: "Destroy",
+                        B: "Fix",
+                        C: "Enhance",
+                        D: "Ignore",
+                        E: "Delay"
+                    },
+                    correct: "C",
+                    explanation: "'Enhance' é sinônimo de 'improve' (melhorar)."
+                },
+                {
+                    id: 14,
+                    year: 2016,
+                    subject: "Linguagens e Códigos",
+                    text: "What is the purpose of the sentence 'Global warming is a serious issue that affects every country.'?",
+                    options: {
+                        A: "To entertain",
+                        B: "To narrate a story",
+                        C: "To warn about a global problem",
+                        D: "To ask for money",
+                        E: "To describe a place"
+                    },
+                    correct: "C",
+                    explanation: "O objetivo é alertar para um problema ambiental que afeta o mundo todo."
+                },
+                {
+                    id: 15,
+                    year: 2015,
+                    subject: "Linguagens e Códigos",
+                    text: "Choose the correct translation for: 'She doesn't like watching TV.'",
+                    options: {
+                        A: "Ela gosta de ver TV.",
+                        B: "Ela não gosta de ver TV.",
+                        C: "Ela não assiste TV todos os dias.",
+                        D: "Ela vê TV com frequência.",
+                        E: "Ela gosta de dormir cedo."
+                    },
+                    correct: "B",
+                    explanation: "A tradução correta de 'She doesn't like watching TV' é 'Ela não gosta de ver TV.'"
+                },
+                {
+                    id: 16,
+                    year: 2019,
+                    subject: "Linguagens e Códigos",
+                    text: "¿Cuál es el tema del texto: 'Hoy en día, las redes sociales influyen en la vida de millones de personas.'?",
+                    options: {
+                        A: "La importancia de la televisión",
+                        B: "El uso del teléfono",
+                        C: "El impacto de las redes sociales",
+                        D: "La música tradicional",
+                        E: "El transporte público"
+                    },
+                    correct: "C",
+                    explanation: "O texto trata da influência das redes sociais na vida moderna."
+                },
+                {
+                    id: 17,
+                    year: 2018,
+                    subject: "Linguagens e Códigos",
+                    text: "¿Qué significa 'amistad'?",
+                    options: {
+                        A: "Inimigo",
+                        B: "Amizade",
+                        C: "Mentira",
+                        D: "Dinheiro",
+                        E: "Trabalho"
+                    },
+                    correct: "B",
+                    explanation: "'Amistad' significa 'amizade' em português."
+                },
+                {
+                    id: 18,
+                    year: 2017,
+                    subject: "Linguagens e Códigos",
+                    text: "¿Por qué se retrasó el tren en la frase 'El tren salió con una hora de retraso debido a problemas técnicos.'?",
+                    options: {
+                        A: "Por la lluvia",
+                        B: "Por problemas técnicos",
+                        C: "Por falta de pasajeros",
+                        D: "Porque era feriado",
+                        E: "Por decisión del conductor"
+                    },
+                    correct: "B",
+                    explanation: "O texto afirma que o atraso foi causado por problemas técnicos."
+                },
+                {
+                    id: 19,
+                    year: 2016,
+                    subject: "Linguagens e Códigos",
+                    text: "La palabra 'libro' en portugués es:",
+                    options: {
+                        A: "Livro",
+                        B: "Mesa",
+                        C: "Cadeira",
+                        D: "Escola",
+                        E: "Janela"
+                    },
+                    correct: "A",
+                    explanation: "'Libro' em espanhol é 'livro' em português."
+                },
+                {
+                    id: 20,
+                    year: 2015,
+                    subject: "Linguagens e Códigos",
+                    text: "¿Cuál es la intención del texto 'Los jóvenes participan activamente en proyectos comunitarios para mejorar su barrio.'?",
+                    options: {
+                        A: "Criticar a los adultos",
+                        B: "Contar un chiste",
+                        C: "Mostrar el compromiso juvenil",
+                        D: "Hablar de vacaciones",
+                        E: "Describir un juego"
+                    },
+                    correct: "C",
+                    explanation: "O texto valoriza o envolvimento dos jovens com projetos sociais locais."
+                }
+            ],
+            matematica: [
+                {
+                    id: 1,
+                    year: 2018,
+                    subject: "Matemática",
+                    text: "Um produto tem seu preço aumentado em 20%. Depois, sofre um desconto de 20%. Em relação ao preço inicial, o preço final:",
+                    options: {
+                        A: "Aumenta 4%",
+                        B: "Permanente o mesmo", 
+                        C: "Aumenta 20%",
+                        D: "Diminui 4%",
+                        E: "Diminui 20%"
+                    },
+                    correct: "D",
+                    explanation: "Se o preço inicial é 100, com aumento de 20% fica 120. Depois, desconto de 20% sobre 120 é 24, então o preço final é 96. A queda foi de 4%."
+                },
+                {
+                    id: 2,
+                    year: 2017,
+                    subject: "Matemática",
+                    text: "Um triângulo retângulo tem catetos medindo 3 cm e 4 cm. Qual o comprimento da hipotenusa?",
+                    options: {
+                        A: "5 cm",
+                        B: "6 cm", 
+                        C: "7 cm", 
+                        D: "8 cm", 
+                        E: "9 cm"
+                    },
+                    correct: "A",
+                    explanation: "Pelo Teorema de Pitágoras, hipotenusa = √(3² + 4²) = √(9 + 16) = √25 = 5 cm."
+                },
+                {
+                    id: 3, 
+                    year: 2019,
+                    subject: "Matemática", 
+                    text: "Uma pesquisa mostrou que 60% dos entrevistados gostam de futebol, 50% gostam de vôlei, e 30% gostam dos dois esportes. Qual a porcentagem que gosta de pelo menos um dos esportes?",
+                    options: {
+                        A: "80%", 
+                        B: "90%", 
+                        C: "100%", 
+                        D: "110%", 
+                        E: "120%"
+                    },
+                    correct: "A",
+                    explanation: "Usando a fórmula de união de conjuntos: P(futebol ou vôlei) = P(futebol) + P(vôlei) – P(os dois) = 60% + 50% – 30% = 80%."
+                },
+                {
+                    id: 4,
+                    year: 2016,
+                    subject: "Matemática",
+                    text: "A função f(x) = 2x - 3 tem qual valor para f(4)?",
+                    options: {
+                        A: "5", 
+                        B: "6", 
+                        C: "7", 
+                        D: "8", 
+                        E: "9"
+                    },
+                    correct: "A",
+                    explanation: "f(4) = 2×4 – 3 = 8 – 3 = 5."
+                },
+                {
+                    id: 5,
+                    year: 2015,
+                    subject: "Matemática", 
+                    text: "Qual é a área de um círculo de raio 3 cm?",
+                    options: {
+                        A: "9π cm²", 
+                        B: "6π cm²", 
+                        C: "12π cm²", 
+                        D: "18π cm²", 
+                        E: "27π cm²"
+                    },
+                    correct: "A",
+                    explanation: "Área = π × r² = π × 3² = 9π cm²."
+                },
+                {
+                    id: 6,
+                    year: 2014,
+                    subject: "Matemática",
+                    text: "A sequência 2, 4, 8, 16, ... é uma progressão:",
+                    options: {
+                        A: "Aritmética de razão 2",
+                        B: "Geométrica de razão 2",
+                        C: "Aritmética de razão 4",
+                        D: "Geométrica de razão 4",
+                        E: "Aritmética de razão 1"
+                    },
+                    correct: "B",
+                    explanation: "Cada termo é o dobro do anterior, portanto a razão é 2 e é progressão geométrica."
+                },
+                {
+                    id: 7,
+                    year: 2013,
+                    subject: "Matemática",
+                    text: "Um cubo tem aresta medindo 5 cm. Qual seu volume?",
+                    options: {
+                        A: "25 cm³", 
+                        B: "50 cm³", 
+                        C: "100 cm³", 
+                        D: "125 cm³", 
+                        E: "150 cm³"
+                    },
+                    correct: "D",
+                    explanation: "Volume do cubo = aresta³ = 5³ = 125 cm³."
+                },
+                {
+                    id: 8,
+                    year: 2017,
+                    subject: "Matemática",
+                    text: "Em uma turma, a média das notas de Matemática foi 7. Se uma nova prova foi aplicada e a média passou para 7,5, qual é a nota da nova prova?",
+                    options: {
+                        A: "8", 
+                        B: "7", 
+                        C: "9", 
+                        D: "10", 
+                        E: "6"
+                    },
+                    correct: "A",
+                    explanation: "Para aumentar a média de 7 para 7,5 após a prova, a nota da prova precisa ser maior que 7. O cálculo mostra que a nota é 8."
+                },
+                {
+                    id: 9,
+                    year: 2016,
+                    subject: "Matemática",
+                    text: "Qual o valor de x na equação 3(x – 2) = 2x + 5?",
+                    options: {
+                        A: "11", 
+                        B: "9", 
+                        C: "7", 
+                        D: "5", 
+                        E: "3"
+                    },
+                    correct: "A",
+                    explanation: "3x – 6 = 2x + 5 → 3x – 2x = 5 + 6 → x = 11"
+                },
+                {
+                    id: 10,
+                    year: 2018,
+                    subject: "Matemática",
+                    text: "A área de um triângulo com base 8 cm e altura 5 cm é:",
+                    options: {
+                        A: "20 cm²", 
+                        B: "40 cm²", 
+                        C: "10 cm²", 
+                        D: "15 cm²", 
+                        E: "25 cm²"
+                    },
+                    correct: "A",
+                    explanation: "Área = (base × altura) / 2 = (8 × 5) / 2 = 20 cm²."
+                },
+                {
+                    id: 11,
+                    year: 2015,
+                    subject: "Matemática",
+                    text: "Resolva a equação: x² - 5x + 6 = 0",
+                    options: {
+                        A: "x=2 ou x=3",
+                        B: "x=1 ou x=6",
+                        C: "x=-2 ou x=-3",
+                        D: "x=0 ou x=5",
+                        E: "x=1 ou x=5"
+                    },
+                    correct: "A",
+                    explanation: "Fatorando a equação: (x-2)(x-3)=0, então x=2 ou x=3."
+                },
+                {
+                    id: 12,
+                    year: 2016,
+                    subject: "Matemática",
+                    text: "Um círculo tem raio igual a 10 cm. Qual a medida da circunferência?",
+                    options: {
+                        A: "10π cm",
+                        B: "20π cm",
+                        C: "50π cm",
+                        D: "100π cm",
+                        E: "200π cm"
+                    },
+                    correct: "B",
+                    explanation: "Circunferência = 2πr = 2×π×10 = 20π cm."
+                },
+                {
+                    id: 13,
+                    year: 2017,
+                    subject: "Matemática",
+                    text: "A média aritmética dos números 4, 8, 12 e 16 é:",
+                    options: {
+                        A: "9",
+                        B: "10",
+                        C: "11",
+                        D: "12",
+                        E: "13"
+                    },
+                    correct: "B",
+                    explanation: "Média = (4+8+12+16)/4 = 40/4 = 10."
+                },
+                {
+                    id: 14,
+                    year: 2018,
+                    subject: "Matemática",
+                    text: "O valor de x que satisfaz a equação 2x + 5 = 13 é:",
+                    options: {
+                        A: "3",
+                        B: "4",
+                        C: "5",
+                        D: "6",
+                        E: "7"
+                    },
+                    correct: "B",
+                    explanation: "2x + 5 = 13 → 2x = 8 → x = 4."
+                },
+                {
+                    id: 15,
+                    year: 2019,
+                    subject: "Matemática",
+                    text: "Qual é o volume de uma caixa cúbica com aresta 6 cm?",
+                    options: {
+                        A: "36 cm³",
+                        B: "72 cm³",
+                        C: "108 cm³",
+                        D: "216 cm³",
+                        E: "432 cm³"
+                    },
+                    correct: "D",
+                    explanation: "Volume = aresta³ = 6³ = 216 cm³."
+                }
+            ],
+            natureza: [
+                {
+                    id: 1,
+                    year: 2017,
+                    subject: "Ciências da Natureza",
+                    text: "Qual organela celular é responsável pela produção de energia na célula?",
+                    options: {
+                        A: "Ribossomo",
+                        B: "Lisossomo",
+                        C: "Mitocôndria",
+                        D: "Retículo endoplasmático",
+                        E: "Complexo de Golgi"
+                    },
+                    correct: "C",
+                    explanation: "A mitocôndria é conhecida como a 'usina de energia' da célula porque realiza a respiração celular, produzindo ATP."
+                },
+                {
+                    id: 2,
+                    year: 2018,
+                    subject: "Ciências da Natureza",
+                    text: "Qual é a função principal dos glóbulos vermelhos?",
+                    options: {
+                        A: "Combater infecções",
+                        B: "Transportar oxigênio",
+                        C: "Produzir hormônios",
+                        D: "Armazenar gordura",
+                        E: "Coagular o sangue"
+                    },
+                    correct: "B",
+                    explanation: "Os glóbulos vermelhos (hemácias) transportam oxigênio dos pulmões para os tecidos do corpo."
+                },
+                {
+                    id: 3,
+                    year: 2016,
+                    subject: "Ciências da Natureza",
+                    text: "Qual processo biológico está diretamente relacionado à troca gasosa nos pulmões?",
+                    options: {
+                        A: "Fotossíntese",
+                        B: "Osmose",
+                        C: "Difusão",
+                        D: "Mitose",
+                        E: "Fermentação"
+                    },
+                    correct: "C",
+                    explanation: "A difusão permite a passagem do oxigênio para o sangue và do dióxido de carbono para o ar nos alvéolos pulmonares."
+                },
+                {
+                    id: 4,
+                    year: 2019,
+                    subject: "Ciências da Natureza",
+                    text: "Os antibióticos atuam principalmente contra:",
+                    options: {
+                        A: "Vírus",
+                        B: "Bactérias",
+                        C: "Fungos",
+                        D: "Protozoários",
+                        E: "Parasitas"
+                    },
+                    correct: "B",
+                    explanation: "Antibióticos combatem bactérias, não são eficazes contra vírus."
+                },
+                {
+                    id: 5,
+                    year: 2015,
+                    subject: "Ciências da Natureza",
+                    text: "Qual é a função do sistema imunológico?",
+                    options: {
+                        A: "Produzir energia",
+                        B: "Defender o organismo contra agentes invasores",
+                        C: "Regular a temperatura corporal",
+                        D: "Transportar nutrientes",
+                        E: "Controlar a pressão arterial"
+                    },
+                    correct: "B",
+                    explanation: "O sistema imunológico protege o organismo contra invasores, como bactérias e vírus."
+                },
+                {
+                    id: 6,
+                    year: 2018,
+                    subject: "Física",
+                    text: "A velocidade média é calculada por:",
+                    options: {
+                        A: "v = Δt/Δs",
+                        B: "v = Δs/Δt",
+                        C: "v = Δs × Δt",
+                        D: "v = Δs + Δt",
+                        E: "v = Δs – Δt"
+                    },
+                    correct: "B",
+                    explanation: "Velocidade média = deslocamento (Δs) dividido pelo intervalo de tempo (Δt)."
+                },
+                {
+                    id: 7,
+                    year: 2017,
+                    subject: "Física",
+                    text: "Um corpo em queda livre na Terra está sujeito a uma aceleração aproximada de:",
+                    options: {
+                        A: "5 m/s²",
+                        B: "9,8 m/s²",
+                        C: "15 m/s²",
+                        D: "20 m/s²",
+                        E: "25 m/s²"
+                    },
+                    correct: "B",
+                    explanation: "A aceleração da gravidade na Terra é cerca de 9,8 m/s²."
+                },
+                {
+                    id: 8,
+                    year: 2016,
+                    subject: "Física",
+                    text: "A energia cinética de um corpo depende de:",
+                    options: {
+                        A: "Sua massa e velocidade",
+                        B: "Sua massa e altura",
+                        C: "Sua velocidade e altura",
+                        D: "Apenas da massa",
+                        E: "Apenas da velocidade"
+                    },
+                    correct: "A",
+                    explanation: "Energia cinética = ½mv², depende da massa e do quadrado da velocidade."
+                },
+                {
+                    id: 9,
+                    year: 2019,
+                    subject: "Física",
+                    text: "Qual unidade do Sistema Internacional é usada para medir força?",
+                    options: {
+                        A: "Joule",
+                        B: "Newton",
+                        C: "Watt",
+                        D: "Pascal",
+                        E: "Volt"
+                    },
+                    correct: "B",
+                    explanation: "Newton (N) é a unidade de força no SI."
+                },
+                {
+                    id: 10,
+                    year: 2015,
+                    subject: "Física",
+                    text: "A luz se propaga no vácuo com velocidade aproximada de:",
+                    options: {
+                        A: "3 × 10⁶ m/s",
+                        B: "3 × 10⁷ m/s",
+                        C: "3 × 10⁸ m/s",
+                        D: "3 × 10⁹ m/s",
+                        E: "3 × 10¹⁰ m/s"
+                    },
+                    correct: "C",
+                    explanation: "A velocidade da luz no vácuo é cerca de 3 × 10⁸ metros por segundo."
+                },
+                {
+                    id: 11,
+                    year: 2019,
+                    subject: "Biologia",
+                    text: "Os antibióticos são eficazes contra:",
+                    options: {
+                        A: "Vírus",
+                        B: "Protozoários",
+                        C: "Fungos",
+                        D: "Bactérias",
+                        E: "Vermes"
+                    },
+                    correct: "D",
+                    explanation: "Antibióticos atuam exclusivamente contra bactérias, não sendo eficazes contra vírus (como os da gripe ou COVID-19)."
+                },
+                {
+                    id: 12,
+                    year: 2018,
+                    subject: "Biologia",
+                    text: "Qual é a principal função da mitocôndria?",
+                    options: {
+                        A: "Armazenar água",
+                        B: "Produzir proteínas",
+                        C: "Produzir energia (ATP)",
+                        D: "Fazer digestão celular",
+                        E: "Sintetizar lipídios"
+                    },
+                    correct: "C",
+                    explanation: "A mitocôndria é a 'usina de energia' da célula, responsável pela respiração celular e produção de ATP."
+                },
+                {
+                    id: 13,
+                    year: 2017,
+                    subject: "Biologia",
+                    text: "A seleção natural ocorre quando:",
+                    options: {
+                        A: "Todos os organismos sobrevivem",
+                        B: "O ambiente seleciona os mais adaptados",
+                        C: "Os indivíduos escolhem com quem cruzar",
+                        D: "Apenas os mais fortes sobrevivem",
+                        E: "Os mais inteligentes vencem"
+                    },
+                    correct: "B",
+                    explanation: "A seleção natural ocorre quando os indivíduos mais adaptados ao ambiente têm maior chance de sobreviver e reproduzir."
+                },
+                {
+                    id: 14,
+                    year: 2016,
+                    subject: "Biologia",
+                    text: "A fotossíntese ocorre nos:",
+                    options: {
+                        A: "Ribossomos",
+                        B: "Mitocôndrias",
+                        C: "Cloroplastos",
+                        D: "Lisossomos",
+                        E: "Centríolos"
+                    },
+                    correct: "C",
+                    explanation: "A fotossíntese é realizada nos cloroplastos, estruturas presentes nas células vegetais."
+                },
+                {
+                    id: 15,
+                    year: 2015,
+                    subject: "Biologia",
+                    text: "Qual a função dos anticorpos no sistema imunológico?",
+                    options: {
+                        A: "Produzir hormônios",
+                        B: "Romper membranas celulares",
+                        C: "Transportar oxigênio",
+                        D: "Reconhecer e neutralizar antígenos",
+                        E: "Realizar a digestão de alimentos"
+                    },
+                    correct: "D",
+                    explanation: "Os anticorpos são proteínas que reconhecem antígenos (como vírus e bactérias) e ajudam na sua neutralização."
+                }
+            ],
+            humanas: [
+                {
+                    id: 1,
+                    year: 2017,
+                    subject: "História",
+                    text: "A Lei Áurea (1888) aboliu oficialmente a escravidão no Brasil. Contudo, os ex-escravizados continuaram enfrentando diversos problemas. Qual foi um deles?",
+                    options: {
+                        A: "Indenização financeira",
+                        B: "Inserção imediata no mercado formal",
+                        C: "Falta de políticas públicas de integração",
+                        D: "Recebimento de lotes de terra",
+                        E: "Garantia de educação básica gratuita"
+                    },
+                    correct: "C",
+                    explanation: "A abolição não foi acompanhada de políticas públicas de inclusão, o que perpetuou a exclusão social e econômica dos negros."
+                },
+                {
+                    id: 2,
+                    year: 2016,
+                    subject: "História",
+                    text: "A Inconfidência Mineira, no século XVIII, foi um movimento influenciado por:",
+                    options: {
+                        A: "Ideias iluministas e independência dos EUA",
+                        B: "Socialismo europeu",
+                        C: "Nacionalismo germânico",
+                        D: "Doutrina Monroe",
+                        E: "Absolutismo francês"
+                    },
+                    correct: "A",
+                    explanation: "Os inconfidentes foram influenciados pelo Iluminismo e pela Independência dos Estados Unidos."
+                },
+                {
+                    id: 3,
+                    year: 2015,
+                    subject: "História",
+                    text: "Durante o Estado Novo (1937–1945), Getúlio Vargas adotou uma política autoritária baseada em:",
+                    options: {
+                        A: "Liberalismo econômico",
+                        B: "Democracia plena",
+                        C: "Censura e repressão",
+                        D: "Abertura comercial",
+                        E: "Parlamentarismo"
+                    },
+                    correct: "C",
+                    explanation: "O Estado Novo foi marcado pela centralização do poder, censura e repressão às oposições."
+                },
+                {
+                    id: 4,
+                    year: 2018,
+                    subject: "História",
+                    text: "A Revolução Industrial provocou:",
+                    options: {
+                        A: "Expansão rural",
+                        B: "Substituição de máquinas por trabalhadores",
+                        C: "Êxodo rural e crescimento urbano",
+                        D: "Igualdade social imediata",
+                        E: "Fortalecimento da agricultura artesanal"
+                    },
+                    correct: "C",
+                    explanation: "Com a industrialização, milhares migraram para as cidades em busca de trabalho, criando grandes centros urbanos."
+                },
+                {
+                    id: 5,
+                    year: 2019,
+                    subject: "História",
+                    text: "A Guerra Fria foi marcada por:",
+                    options: {
+                        A: "Conflitos diretos entre EUA e URSS",
+                        B: "Equilíbrio militar e ideológico entre dois blocos",
+                        C: "Alianças comerciales entre China e EUA",
+                        D: "Desmilitarização global",
+                        E: "Supremacia europeia"
+                    },
+                    correct: "B",
+                    explanation: "A Guerra Fria foi caracterizada pela disputa entre capitalismo (EUA) e socialismo (URSS), sem confronto direto entre eles."
+                },
+                {
+                    id: 6,
+                    year: 2019,
+                    subject: "Geografia",
+                    text: "A desertificação é um fenômeno que:",
+                    options: {
+                        A: "Aumenta a umidade do solo",
+                        B: "Ocorre somente em florestas tropicais",
+                        C: "Degrada terras em regiões áridas e semiáridas",
+                        D: "Estimula a agricultura irrigada",
+                        E: "Favorece a biodiversidade"
+                    },
+                    correct: "C",
+                    explanation: "A desertificação ocorre com o uso inadequado do solo, principalmente em áreas áridas e semiáridas, como o sertão nordestino."
+                },
+                {
+                    id: 7,
+                    year: 2017,
+                    subject: "Geografia",
+                    text: "As migrações pendulares referem-se a:",
+                    options: {
+                        A: "Mudanças permanentes de estado",
+                        B: "Movimentos internacionais",
+                        C: "Deslocamentos diários casa-trabalho",
+                        D: "Retorno ao local de origem",
+                        E: "Migrações por guerras"
+                    },
+                    correct: "C",
+                    explanation: "Migração pendular ocorre quando o indivíduo se desloca diariamente entre o local de moradia e trabalho/estudo."
+                },
+                {
+                    id: 8,
+                    year: 2016,
+                    subject: "Geografia",
+                    text: "O agronegócio no Brasil se caracteriza por:",
+                    options: {
+                        A: "Uso exclusivo de mão de obra familiar",
+                        B: "Baixa produtividade",
+                        C: "Agricultura tradicional",
+                        D: "Uso intensivo de tecnologia e exportação",
+                        E: "Ênfase na subsistência"
+                    },
+                    correct: "D",
+                    explanation: "O agronegócio envolve tecnologia, produção em larga escala e foco na exportação."
+                },
+                {
+                    id: 9,
+                    year: 2015,
+                    subject: "Geografia",
+                    text: "O que é globalização?",
+                    options: {
+                        A: "Isolamento dos países",
+                        B: "Redução da comunicação",
+                        C: "Ampliação da interdependência econômica e cultural",
+                        D: "Nacionalismo exacerbado",
+                        E: "Rejeição ao comércio exterior"
+                    },
+                    correct: "C",
+                    explanation: "A globalização promove maior integração entre países, principalmente nas areas econômica, política e cultural."
+                },
+                {
+                    id: 10,
+                    year: 2014,
+                    subject: "Geografia",
+                    text: "Um dos principais problemas ambientais urbanos brasileiros é:",
+                    options: {
+                        A: "Desertificação",
+                        B: "Poluição atmosférica",
+                        C: "Maremotos",
+                        D: "Vulcanismo",
+                        E: "Tufões"
+                    },
+                    correct: "B",
+                    explanation: "A poluição do ar nas grandes cidades é causada principalmente pela emissão de gases de veículos e indústrias."
+                },
+                {
+                    id: 11,
+                    year: 2017,
+                    subject: "Filosofia",
+                    text: "Para Sócrates, o conhecimento nasce da:",
+                    options: {
+                        A: "Memorização de mitos",
+                        B: "Retórica política",
+                        C: "Dúvida e diálogo (maiêutica)",
+                        D: "Imposição da verdade",
+                        E: "Leitura de textos antigos"
+                    },
+                    correct: "C",
+                    explanation: "Sócrates acreditava que a verdade era descoberta por meio do diálogo e da reflexão crítica (maiêutica)."
+                },
+                {
+                    id: 12,
+                    year: 2016,
+                    subject: "Filosofia",
+                    text: "Qual filósofo escreveu 'O contrato social'?",
+                    options: {
+                        A: "Sócrates",
+                        B: "Aristóteles",
+                        C: "Rousseau",
+                        D: "Marx",
+                        E: "Hobbes"
+                    },
+                    correct: "C",
+                    explanation: "Jean-Jacques Rousseau, filósofo iluminista, escreveu 'O Contrato Social', defendendo a soberania popular."
+                },
+                {
+                    id: 13,
+                    year: 2015,
+                    subject: "Filosofia",
+                    text: "Para Platão, o mundo sensível:",
+                    options: {
+                        A: "É a fonte da verdade",
+                        B: "Representa as aparências",
+                        C: "É a realidade plena",
+                        D: "Deve ser o foco della sciencia",
+                        E: "É a mesma coisa que o mundo das ideias"
+                    },
+                    correct: "B",
+                    explanation: "Platão afirmava que o mundo sensível é imperfeito e apenas uma cópia do mundo das ideias, onde está a verdadeira essência."
+                },
+                {
+                    id: 14,
+                    year: 2014,
+                    subject: "Filosofia",
+                    text: "A Filosofia surgiu na Grécia Antiga com a busca por:",
+                    options: {
+                        A: "Tradições religiosas",
+                        B: "Explicações racionais para o mundo",
+                        C: "Milagres sobrenaturais",
+                        D: "Códigos legais",
+                        E: "Arte mitológica"
+                    },
+                    correct: "B",
+                    explanation: "A Filosofia nasce quando os gregos começam a buscar explicações lógicas e racionais para os fenômenos da natureza."
+                },
+                {
+                    id: 15,
+                    year: 2013,
+                    subject: "Filosofia",
+                    text: "'Penso, logo existo' é uma frase de:",
+                    options: {
+                        A: "Kant",
+                        B: "Aristóteles",
+                        C: "Descartes",
+                        D: "Hegel",
+                        E: "Nietzsche"
+                    },
+                    correct: "C",
+                    explanation: "A frase é de René Descartes, filósofo racionalista francês do século XVII."
+                },
+                {
+                    id: 16,
+                    year: 2019,
+                    subject: "Sociologia",
+                    text: "O termo 'mobilidade social' significa:",
+                    options: {
+                        A: "Permanência da classe social",
+                        B: "Mudança de posição social",
+                        C: "Estagnação social",
+                        D: "Ausência de oportunidades",
+                        E: "Igualdade absoluta"
+                    },
+                    correct: "B",
+                    explanation: "Mobilidade social é a mudança de classe social de um indivíduo ou grupo, para cima ou para baixo."
+                },
+                {
+                    id: 17,
+                    year: 2018,
+                    subject: "Sociologia",
+                    text: "Segundo Karl Marx, a luta de classes ocorre entre:",
+                    options: {
+                        A: "Camponeses e padres",
+                        B: "Burguesia e proletariado",
+                        C: "Artistas e cientistas",
+                        D: "Professoros e alunos",
+                        E: "Ricos e muito ricos"
+                    },
+                    correct: "B",
+                    explanation: "Marx analisava a sociedade como um conflito permanente entre a burguesia (proprietários dos meios de produção) e o proletariado (trabalhadores assalariados)."
+                }
+            ],
+            redacao: [
+                {
+                    id: 1,
+                    year: 2022,
+                    subject: "Redação",
+                    text: "Qual destes elementos é considerado indispensável no desenvolvimento de um texto dissertativo-argumentativo?",
+                    options: {
+                        A: "Rima nos parágrafos",
+                        B: "Linguagem figurada dominante",
+                        C: "Progressão temática linear",
+                        D: "Palavras em língua estrangeira",
+                        E: "Expressões coloquiais"
+                    },
+                    correct: "C",
+                    explanation: "Uma redação do ENEM precisa ter clareza e progressão lógica de ideias. As outras alternativas são inadequadas: (A) poemas rimam, (B) deve evitar muitas metáforas, (D) deve usar português formal e (E) deve evitar gírias."
+                },
+                {
+                    id: 2,
+                    year: 2021,
+                    subject: "Redação",
+                    text: "Qual aspecto NÃO é avaliado na competência 3 (Coerência) da redação do ENEM?",
+                    options: {
+                        A: "Seleção de informações",
+                        B: "Hierarquia de ideias",
+                        C: "Objetividade de linguagem",
+                        D: "Legibilidade da letra",
+                        E: "Relacionamento entre partes"
+                    },
+                    correct: "D",
+                    explanation: "A legibilidade da letra não faz parte dos critérios de avaliação da redação do ENEM. As outras alternativas estão relacionadas com a coerência textual."
+                },
+                {
+                    id: 3,
+                    year: 2020,
+                    subject: "Redação",
+                    text: "Qual estratégia textual é adequada para a conclusão da redação do ENEM?",
+                    options: {
+                        A: "Apresentar novo argumento",
+                        B: "Repetir exatamente a introdução",
+                        C: "Resumir todos os argumentos",
+                        D: "Retomar a tese e propor solução",
+                        E: "Incluir citação sem explicação"
+                    },
+                    correct: "D",
+                    explanation: "A conclusão deve retomar o tema e propor uma solução para o problema, mantendo a argumentação desenvolvida."
+                },
+                {
+                    id: 4,
+                    year: 2019,
+                    subject: "Redação",
+                    text: "Qual erro mais prejudica a nota na competência 1 (Domínio da norma culta)?",
+                    options: {
+                        A: "Uso de linguagem muito formal",
+                        B: "Excesso de conectivos",
+                        C: "Falta de referências externas",
+                        D: "Desvios gramaticais graves",
+                        E: "Texto muito curto"
+                    },
+                    correct: "D",
+                    explanation: "Desvios gramaticais graves como erros de concordância, regência e pontuação são os mais prejudiciais nesta competência."
+                },
+                {
+                    id: 5,
+                    year: 2018,
+                    subject: "Redação",
+                    text: "O que caracteriza um bom repertório sociocultural na redação do ENEM?",
+                    options: {
+                        A: "Citações longas e complexas",
+                        B: "Referências adequadas ao tema",
+                        C: "Uso de termos técnicos",
+                        D: "Mistura de vários idiomas",
+                        E: "Cópia de textos famosos"
+                    },
+                    correct: "B",
+                    explanation: "Um bom repertório apresenta conceitos, autores ou fatos relevantes e bem articulados com o tema proposto."
+                }
+            ]
+        };
+
+        // Initialize with some demo data
+        function initDemoData() {
+            questions = questionsDatabase.humanas.concat(
+                questionsDatabase.natureza,
+                questionsDatabase.matematica,
+                questionsDatabase.linguagens,
+                questionsDatabase.redacao
+            );
+            
+            // Just for demo, shuffle questions and take first 10
+            questions = shuffleArray(questions).slice(0, 10);
+        }
+
+        // Helper function to shuffle array
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Show a specific screen and hide others
+        function showScreen(screenId) {
+            // Clear any running timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            // Hide all screens
+            document.querySelectorAll('#app > div').forEach(div => {
+                div.classList.add('hidden');
+            });
+            
+            // Show the requested screen
+            document.getElementById(screenId).classList.remove('hidden');
+            document.getElementById(screenId).classList.add('fade-in');
+            
+            // Special cases
+            if (screenId === 'question-screen') {
+                loadQuestion();
+                startTimer();
+            }
+        }
+
+        // Subject selection
+        function selectSubject(subject) {
+            currentSubject = subject;
+            document.getElementById('subject-title').textContent = getSubjectName(subject);
+            showScreen('game-mode-screen');
+        }
+
+        function getSubjectName(subjectKey) {
+            const names = {
+                'linguagens': 'Linguagens e Códigos',
+                'matematica': 'Matemática',
+                'natureza': 'Ciências da Natureza',
+                'humanas': 'Ciências Humanas',
+                'redacao': 'Redação'
+            };
+            return names[subjectKey] || subjectKey;
+        }
+
+        // Game mode selection
+        function startGame(mode) {
+            currentGameMode = mode;
+            
+            // Filter questions based on subject
+            questions = questionsDatabase[currentSubject];
+            
+            // For demo purposes, we'll use the filtered questions if they exist, otherwise all
+            if (!questions || questions.length === 0) {
+                questions = questionsDatabase.humanas; // Fallback to humanas
+            }
+            
+            // Depending on game mode, select different number of questions
+            if (mode === 'quick') {
+                questions = shuffleArray(questions).slice(0, 10);
+            } else if (mode === 'full') {
+                // Normally we would have more questions for a full test
+                questions = shuffleArray(questions).slice(0, 45);
+            } else if (mode === 'year') {
+                questions = questions.filter(q => q.year === selectedYear);
+                if (questions.length === 0) {
+                    questions = questionsDatabase.humanas.filter(q => q.year === selectedYear);
+                    if (questions.length === 0) {
+                        questions = questionsDatabase.humanas.slice(0, 10); // Final fallback
+                    }
+                }
+            }
+            
+            // Reset game state
+            currentQuestionIndex = 0;
+            score = 0;
+            correctAnswers = 0;
+            totalTime = 0;
+            userAnswers = [];
+            
+            showScreen('question-screen');
+        }
+
+        // Year selection
+        function showYearSelection() {
+            document.getElementById('year-selection').classList.remove('hidden');
+        }
+
+        function hideYearSelection() {
+            document.getElementById('year-selection').classList.add('hidden');
+        }
+
+        function selectYear(year) {
+            selectedYear = year;
+        }
+
+        // Question handling
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Update question counter
+            document.getElementById('question-counter').textContent = 
+                `Questão ${currentQuestionIndex + 1} de ${questions.length}`;
+            
+            // Update subject title
+            document.getElementById('subject-title').textContent = question.subject;
+            
+            // Set question text
+            document.getElementById('question-text').innerHTML = 
+                `<strong>ENEM ${question.year}:</strong> ${question.text}`;
+            
+            // Create options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(question.options)) {
+                const option = document.createElement('button');
+                option.className = 'w-full text-left bg-gray-800 hover:bg-gray-700 p-4 rounded-lg border border-gray-700 transition-colors';
+                option.innerHTML = `
+                    <span class="font-bold mr-3">${key})</span>
+                    <span>${value}</span>
+                `;
+                option.dataset.option = key;
+                option.onclick = () => selectOption(option);
+                optionsContainer.appendChild(option);
+            }
+            
+            // Reset answer selection
+            selectedAnswer = null;
+            
+            // Update score
+            document.getElementById('score').textContent = score;
+            
+            // Reset timer
+            timeLeft = 90;
+            document.getElementById('timer').textContent = timeLeft;
+            
+            // Hide next button, show submit button
+            document.getElementById('next-btn').classList.add('opacity-0', 'invisible');
+            document.getElementById('submit-btn').classList.remove('opacity-0', 'invisible');
+        }
+
+        function selectOption(optionElement) {
+            // Deselect all options
+            document.querySelectorAll('#options-container button').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-900/30');
+            });
+            
+            // Select clicked option
+            optionElement.classList.add('border-blue-500', 'bg-blue-900/30');
+            selectedAnswer = optionElement.dataset.option;
+        }
+
+        function submitAnswer() {
+            if (!selectedAnswer) {
+                alert('Por favor, selecione uma resposta antes de confirmar.');
+                return;
+            }
+            
+            // Stop timer
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            // Calculate time bonus
+            const timeBonus = Math.floor(timeLeft / 3); // Up to 30 points
+            
+            // Get current question
+            const question = questions[currentQuestionIndex];
+            
+            // Check if answer is correct
+            const isCorrect = selectedAnswer === question.correct;
+            
+            // Update score
+            if (isCorrect) {
+                score += 100 + timeBonus;
+                correctAnswers++;
+            }
+            
+            // Store user answer
+            userAnswers.push({
+                question: question,
+                userAnswer: selectedAnswer,
+                isCorrect: isCorrect,
+                timeSpent: 90 - timeLeft
+            });
+            
+            // Total time spent
+            totalTime += 90 - timeLeft;
+            
+            // Show feedback
+            showFeedback(question, selectedAnswer, isCorrect);
+        }
+
+        function showFeedback(question, selectedAnswer, isCorrect) {
+            // Set feedback elements
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackSubtitle = document.getElementById('feedback-subtitle');
+            
+            if (isCorrect) {
+                feedbackIcon.innerHTML = '<i class="fas fa-check-circle text-green-500 text-4xl"></i>';
+                feedbackTitle.textContent = 'Resposta Correta!';
+                feedbackTitle.className = 'text-3xl font-bold mb-2 text-green-500';
+                feedbackSubtitle.innerHTML = `Você ganhou <span class="font-bold">${100 + Math.floor(timeLeft/3)} pontos</span> (100 pela resposta + ${Math.floor(timeLeft/3)} bônus de tempo)`;
+            } else {
+                feedbackIcon.innerHTML = '<i class="fas fa-times-circle text-red-500 text-4xl"></i>';
+                feedbackTitle.textContent = 'Resposta Incorreta';
+                feedbackTitle.className = 'text-3xl font-bold mb-2 text-red-500';
+                feedbackSubtitle.innerHTML = `A resposta correta era <span class="font-bold">${question.correct}) ${question.options[question.correct]}</span>`;
+            }
+            
+            // Set explanation
+            document.getElementById('explanation-text').innerHTML = question.explanation;
+            
+            // Show feedback screen
+            showScreen('feedback-screen');
+        }
+
+        function showQuestion() {
+            showScreen('question-screen');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showScreen('question-screen');
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            // Calculate average time
+            const avgTime = totalTime / questions.length;
+            
+            // Update results UI
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-answers').textContent = correctAnswers;
+            document.getElementById('total-questions').textContent = questions.length;
+            document.getElementById('average-time').textContent = avgTime.toFixed(1);
+            
+            showScreen('results-screen');
+        }
+
+        function reviewAnswers() {
+            // In a full implementation, this would show a review screen
+            alert('Em uma implementação completa, esta tela mostraria todas as questões e respostas do usuário.');
+        }
+
+        // Timer functions
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const timerRing = document.getElementById('timer-ring');
+            
+            // Reset timer
+            timeLeft = 90;
+            timerElement.textContent = timeLeft;
+            timerRing.style.strokeDashoffset = 0;
+            
+            // Start countdown
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                // Update the ring
+                const offset = 283 - (283 * timeLeft) / 90;
+                timerRing.style.strokeDashoffset = offset;
+                
+                // Change color when time is running out
+                if (timeLeft <= 15) {
+                    timerRing.style.stroke = '#EF4444'; // red
+                }
+                
+                // Time's up!
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    submitAnswer();
+                }
+            }, 1000);
+        }
+
+        // Initialize the app
+        function initApp() {
+            initDemoData();
+            showScreen('home-screen');
+        }
+
+        // Start the app when the page loads
+        window.onload = initApp;
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- JavaScript for Modal Control -->
+    <script>
+        function openGameModal(game) {
+            document.getElementById(game + '-modal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Placeholder functions for game logic
+        function startQuiz() {
+            // Logic to start the quiz
+        }
+
+        function nextQuestion() {
+            // Logic to go to the next question
+        }
+
+        function restartQuiz() {
+            // Logic to restart the quiz
+        }
+
+        function startHangman() {
+            // Logic to start the hangman game
+        }
+
+        function restartHangman() {
+            // Logic to restart the hangman game
+        }
+
+        function startMemoryGame() {
+            // Logic to start the memory game
+        }
+
+        function restartMemoryGame() {
+            // Logic to restart the memory game
+        }
+    </script>
+</body>
+</html>

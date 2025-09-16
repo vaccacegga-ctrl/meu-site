@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+
+
+
+    
+    <meta name="viewport" content="width=device-width, 
+
+initial-scale=1.0">
+    <title>Eter News</title>
+
+    <link rel="preconnect" 
+
+href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" 
+
+crossorigin>
+    <link href="https://fonts.googleapis.com/css2?
+
+family=Inter:wght@400;600;700&display=swap" 
+
+rel="stylesheet">
+    
+    
+    <link rel="stylesheet" 
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-
+
+awesome/5.15.4/css/all.min.css"/>
+    
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" 
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-
+
+awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" 
+
+type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+
+      
+
+
+
+
+
+
+
+
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+
+
+
+
+
+
+      
+
+      <meta name="theme-color" content=" #000000">
+
+
+      <meta charset="UTF-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+          integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"
+          />
+
+
+
+  </head>
+    
+    
+    
+    
+    
+    
+    
+    <style>
+    
+       
+
+
+
+
+
+
+       * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        body {
+            background: url('lofi.jpg');
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0); /* Fundo 
+
+transparente */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%; /* Reduzir o padding */
+            backdrop-filter: blur(25px);
+    width: 100%; /* Adicione esta linha */
+    height: 70px; /* Altura reduzida */
+    z-index: 1000; /* Adicione esta linha */
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduzir o espaço entre logo e 
+
+texto */
+        }
+
+        .logo h1 {
+            font-size: 30px; /* Tamanho da fonte reduzido 
+
+*/
+        }
+
+        .navigation {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto; /* Move a navegação para a 
+
+direita */
+        }
+
+        .navigation li {
+            list-style-type: none;
+        }
+
+        .navigation li a {
+            text-decoration: none;
+            font-size: 12px; /* Tamanho da fonte reduzido 
+
+*/
+            font-weight: 600;
+            padding: 5px 10px; /* Reduzir o padding */
+            border-radius: 50px; /* Bordas arredondadas */
+            transition: 150ms;
+        }
+
+        .navigation li a:hover {
+            background: #4a4a4a;
+        }
+
+        input {
+            display: none;
+        }
+
+        .menu {
+            display: none;
+        }
+
+
+
+
+
+
+
+
+
+
+        
+        @media screen and (max-width: 952px) {
+    .navigation {
+        position: absolute;
+        top: 70px;
+        flex-direction: column;
+        align-items: center; /* Centraliza os itens */
+        gap: 20px; /* Espaçamento entre os itens */
+        background: rgba(0, 0, 0, 0.65);
+        width: 100%;
+        right: 0;
+        padding: 0; /* Remova o padding */
+        margin: 0; /* Remova a margin */
+        display: none; /* Esconda o menu */
+        text-align: center; /* Centraliza o texto da lista 
+
+*/
+    }
+
+    input:checked ~ .navigation {
+        display: block; /* Exiba o menu */
+        padding: 20px 0; /* Adicione padding */
+    }
+
+    .navigation li {
+        font-size: 18px; /* Aumenta o tamanho da fonte */
+        margin: 20px 0; /* Aumenta o espaçamento vertical 
+
+entre os itens */
+    }
+
+    .navigation li a {
+        padding: 10px 20px; /* Aumenta o padding para mais 
+
+espaço */
+        display: block; /* Faz o link ocupar toda a largura 
+
+do item da lista */
+    }
+}
+
+
+
+
+
+
+
+.menu {
+    display: none; /* Esconde o botão hamburguer por padrão 
+
+*/
+}
+
+@media screen and (max-width: 952px) {
+    .menu {
+        display: block; /* Exibe o botão hamburguer apenas 
+
+em telas menores */
+        width: 50px; /* Largura do botão hamburguer */
+    }
+}
+    .menu label {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .x-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .line-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .x-icon {
+        display: block;
+    }
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #111;
+            color: #FFFFFF;
+        }
+
+        /* Header */
+        header {
+    background-color: transparent; /* Torna o cabeçalho 
+
+transparente */
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    position: absolute; /* Adicione esta linha */
+    width: 100%; /* Adicione esta linha */
+    z-index: 1000; /* Adicione esta linha */
+}
+        .hamburger {
+            color: #FFFFFF;
+            font-size: 1.5rem; /* Tamanho do ícone do menu 
+
+*/
+            text-decoration: none; /* Remove sublinhado */
+            margin-right: auto; /* Empurra a logo para o 
+
+centro */
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: center; /* Centraliza a logo */
+            flex: 1; /* Permite que a logo ocupe o espaço 
+
+restante */
+        }
+
+        .menu {
+            margin-left: auto; /* Alinha o menu à direita 
+
+*/
+        }
+
+        .menu a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Menu Suspenso */
+        .dropdown {
+            display: none; /* Esconde o menu por padrão */
+            position: fixed; /* Fixa o menu na tela */
+            top: 0; /* Alinha ao topo */
+            left: 0; /* Alinha à esquerda */
+            width: 100%; /* Largura total */
+            height: 100%; /* Altura total */
+            background-color: rgba(34, 34, 34, 0.95); /* 
+
+Fundo escuro com transparência */
+            z-index: 1000; /* Garante que o menu fique 
+
+acima de outros elementos */
+            flex-direction: column; /* Coloca os itens em 
+
+coluna */
+            align-items: center; /* Centraliza os itens */
+            justify-content: center; /* Centraliza 
+
+verticalmente */
+        }
+
+        .dropdown a {
+            display: block; /* Faz cada item ocupar toda a 
+
+largura */
+            padding: 1rem; /* Espaçamento interno */
+            color: #FFFFFF; /* Cor do texto */
+            text-decoration: none; /* Remove sublinhado */
+            font-size: 1.5rem; /* Tamanho do texto */
+            width: 100%; /* Largura total */
+            text-align: center; /* Centraliza o texto */
+        }
+
+        .dropdown a:hover {
+            background-color: #919191; /* Cor ao passar o 
+
+mouse */
+        }
+
+        .close-menu {
+            position: absolute; /* Posiciona o botão de 
+
+fechar */
+            top: 1rem; /* Distância do topo */
+            right: 1rem; /* Distância da direita */
+            font-size: 1.5rem; /* Tamanho do ícone */
+            color: #FFFFFF; /* Cor do ícone */
+            cursor: pointer; /* Muda o cursor para indicar 
+
+que é clicável */
+        }
+
+        /* Hero Section */
+        /* Hero Section */
+        .hero {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://quintinews.wordpress.com/wp-content/uploads/2012/05/imagem-085.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.hero-title {
+    font-size: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* Ticker */
+        .ticker {
+            background-color:#212121;
+            padding: 1rem;
+            overflow: hidden;
+            
+        }
+
+        .ticker p {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+      
+
+        .containerint {
+           
+            width: 100%;
+            max-width: 1040px;
+            margin: auto;
+            background-color: rgb(0, 0, 0);
+            margin-top: 20px; /* Add margin to separate 
+
+from the slideshow */
+
+        }
+
+        .rightside {
+            width: 275px;
+            min-height: 200px;
+            background-color: rgb(154, 154, 154);
+            float: right;
+            margin-left: 12px;
+
+        }
+
+        
+
+        .leftside {
+            width: 753px;
+            float: left;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        .widget {
+            background-color: rgb(0, 0, 0);
+            border: 1px solid rgb(77, 77, 77);
+            margin-bottom: 15px;
+            
+        }
+
+        .widget_titulo {
+            height: 30px;
+            background-color: #494949;
+            border-bottom: 1px solid rgb(255, 255, 255);
+            line-height: 30px;
+            padding-left: 4px;
+        }
+
+        .widget_conteudo {
+            text-align: center;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .noticia_item {
+            font-size: 14px;
+            margin: 0px 10px;
+            padding: 10px 0px;
+            text-align: left;
+            border-bottom: 1px solid grey;
+        }
+
+        .noticia_item a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+        }
+
+        .slideshow {
+            height: 335px;
+            background-color: #CCC;
+            overflow: hidden; /* Tudo que não estiver 
+
+dentro da div slideshow não será mostrado */
+            margin-bottom: 20px;
+            
+        }
+
+        .slideshow_area {
+            width: 3012px; /* 5 vezes a largura do slide */
+            height: 335px;
+            transition: all 1s linear;
+        }
+
+        .slide {
+            height: 335px;
+            float: left;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .slide_info {
+            height: 70px;
+            background-image: url
+
+('../images/slideshow_bg.png');
+            background-size: 70px;
+            background: linear-gradient(rgba
+
+(255,255,255,0), rgba(0,0,0,1));
+            margin-top: 265px;
+        }
+
+        .slide_info_titulo {
+            font-size: 20px;
+            color: white;
+            padding-top: 15px;
+            padding-left: 20px;
+        }
+
+        .slide_info_subtitulo {
+            font-size: 13px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .slide_bolinhas {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            padding: 5px;
+        }
+
+        .bolinha {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 5px;
+            cursor: pointer; /* Aparecer o cursor ao passar 
+
+o mouse */
+            border-radius: 10px;
+            background-color: rgb(100, 100, 100);
+        }
+
+        .noticiaarea1 {
+            width: 430px;
+            float: left;
+        }
+
+        .noticiaarea2 {
+            width: 321px;
+            float: left;
+        }
+
+        .noticiaitem {
+            text-align: left;
+            height: 88px;
+            margin-top: 7px;
+            margin-bottom: 15px;
+        }
+
+        .noticiaimg {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgb(255, 255, 255);
+            padding: 3px;
+            float: left;
+        }
+
+        .noticiatitulo {
+            margin-left: 6px;
+            font-size: 16px;
+            float: left;
+            width: 226px;
+        }
+
+        .noticiainfo {
+            width: 220px;
+            font-size: 12px;
+            margin-left: 6px;
+            margin-top: 5px;
+            color: #999;
+            float: left;
+        }
+
+        .noticiabig {
+            margin-left: 10px;
+        }
+
+        .noticiabig .noticiaimg {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiaimg img {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiatitulo {
+            width: 384px;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .noticiabig .noticiainfo {
+            width: 392px;
+            margin-bottom: 5px;
+        }
+
+        .menumobile {
+            display: none;
+        }
+
+
+
+
+
+
+        
+        @media only screen and (min-width: 906px) and 
+
+(max-width: 1057px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 890px;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .leftside {
+                width: 603px;
+            }
+
+            .noticiaarea1 {
+                width: 280px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 250px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 250px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 250px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (min-width: 783px) and 
+
+(max-width: 906px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 768px;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+            }
+
+            .noticiaarea1 {
+                width: 445px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 415px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 415px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 415px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (max-width: 783px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 320px;
+            }
+
+            .topoleft {
+                display: none;
+            }
+
+            .toporight {
+                width: 100%;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .menu ul {
+                display: none;
+                position: absolute;
+                background-color: red;
+                z-index: 10;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            .menu li {
+                float: none;
+                height: auto;
+            }
+
+            .menu li img {
+                display: none;
+            }
+
+            .submenu {
+                width: 220px;
+                position: static;
+                display: block;
+            }
+
+            .submenu div {
+                width: 210px;
+            }
+
+            .menuint li {
+                width: 200px;
+            }
+
+            .menumobile {
+                display: block;
+            }
+
+            .ultimasnoticias {
+                display: none;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+                margin-top: 10px;
+            }
+
+            .noticiaarea1 {
+                height: auto;
+                width: 320px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 290px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 290px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 290px;
+                font-size: 25px;
+            }
+
+            .noticiabig .noticiainfo {
+                width: 290px;
+            }
+
+            .noticiaarea2 {
+                width: 300px;
+                margin: auto;
+                float: none;
+                clear: both;
+                padding-top: 20px;
+            }
+
+            .noticiaitem {
+                clear: both;
+            }
+
+            .noticiatitulo {
+                width: 206px;
+            }
+
+            .noticiainfo {
+                width: 206px;
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
+            
+        }
+    </style>
+
+
+
+<style>
+    .logo {
+        display: flex;
+        align-items: center; /* Alinha o logo e o texto horizontalmente */
+        gap: 10px; /* Espaço entre o logo e o texto */
+        margin-top: 30px; /* Aumenta o valor para descer mais */
+    }
+
+    .logo img {
+        height: 50px; /* Ajusta a altura do logo */
+    }
+
+    .logo h1 {
+        font-size: 30px; /* Tamanho do texto */
+        color: white; /* Cor do texto */
+        text-align: center; /* Centraliza o texto */
+    }
+</style>
+
+
+
+
+
+
+
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img 
+
+src="https://i.ibb.co/39Bkx3KJ/20250322-195214.png" 
+
+alt="Logo" style="height: 50px;"> <!-- Ajustar a altura do 
+
+logo -->
+                <h1>ETER NEWS</h1>
+            </div>
+            <input type="checkbox" id="checkbox">
+            <div class="menu">
+                <label for="checkbox"></label>
+                <svg xmlns="http://www.w3.org/2000/svg" 
+
+fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+
+stroke="currentColor" class="line-icon">
+                    <path stroke-linecap="round" stroke-
+
+linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25
+    
+                    h16.5" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" 
+
+fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+
+stroke="currentColor" class="x-icon">
+                    <path stroke-linecap="round" stroke-
+
+linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <ul class="navigation">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Esportes</a></li>
+                <li><a href="#" id="countdown-
+
+link">Contagem</a></li>
+                <li><a href="#" id="cardapio-
+
+link">Cardápio</a></li>
+                <li><a href="#">Sobre Nós</a></li>
+                <li><a href="#">Links</a></li>
+              
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title">QUIZ</h1>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="containerint">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <body>
+            <div class="container">
+                <div class="start-screen">
+                    <h1 class="heading">Quiz App</h1>
+                    <div class="settings">
+                        <label for="num-questions">Number of Questions:</label>
+                        <select id="num-questions">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                            <option value="40">40</option>
+                            <option value="50">50</option>
+                        </select>
+                        <label for="category">Select Category:</label>
+                        <select id="category">
+                            <option value="">any category</option>
+                            <option value="9">general knowledge</option>
+                            <option value="10">books</option>
+                            <option value="11">films</option>
+                            <option value="12">music</option>
+                            <option value="14">television</option>
+                            <option value="15">video games</option>
+                            <option value="16">board games</option>
+                            <option value="17">science and nature</option>
+                            <option value="18">computers</option>
+                            <option value="19">mathematics</option>
+                            <option value="20">mythology</option>
+                            <option value="21">sports</option>
+                            <option value="22">geography</option>
+                            <option value="23">history</option>
+                            <option value="24">politics</option>
+                            <option value="25">art</option>
+                            <option value="28">vehicles</option>
+                        </select>
+                        <label for="difficulty">Select difficulty:</label>
+                        <select id="difficulty">
+                            <option value="">any difficulty</option>
+                            <option value="easy">easy</option>
+                            <option value="medium">medium</option>
+                            <option value="hard">hard</option>
+                        </select>
+                        <label for="time">Select time per question:</label>
+                        <select id="time">
+                            <option value="10">10 seconds</option>
+                            <option value="15">15 seconds</option>
+                            <option value="20">20 seconds</option>
+                            <option value="25">25 seconds</option>
+                            <option value="30">30 seconds</option>
+                            <option value="60">60 seconds</option>
+                        </select>
+                    </div>
+                    <button class="btn start">Start Quiz</button>
+                </div>
+                <div class="quiz hide">
+                    <div class="timer">
+                        <div class="progress">
+                            <div class="progress-bar"></div>
+                            <span class="progress-text"></span>
+                        </div>
+                    </div>
+                    <div class="question-wrapper">
+                        <div class="number">
+                            Question <span class="current">1</span>
+                            <span class="total">/10</span>
+                        </div>
+                        <div class="question">This is a question This is a question?</div>
+                    </div>
+                    <div class="answer-wrapper">
+                        <div class="answer selected">
+                            <span class="text">answer</span>
+                            <span class="checkbox">
+                                <i class="fas fa-check"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn submit" disabled>Submit</button>
+                    <button class="btn next">Next</button>
+                </div>
+                <div class="end-screen hide">
+                    <h1 class="heading">Quiz App</h1>
+                    <div class="score">
+                        <span class="score-text">Your score:</span>
+                        <div>
+                            <span class="final-score">0</span>
+                            <span class="total-score">/10</span>
+                        </div>
+                    </div>
+                    <button class="btn restart">Restart Quiz</button>
+                </div>
+            </div>
+        
+            <script>
+                const progressBar = document.querySelector(".progress-bar"),
+                    progressText = document.querySelector(".progress-text");
+        
+                const progress = (value) => {
+                    const percentage = (value / time) * 100;
+                    progressBar.style.width = `${percentage}%`;
+                    progressText.innerHTML = `${value}`;
+                };
+        
+                const startBtn = document.querySelector(".start"),
+                    numQuestions = document.querySelector("#num-questions"),
+                    category = document.querySelector("#category"),
+                    difficulty = document.querySelector("#difficulty"),
+                    timePerQuestion = document.querySelector("#time"),
+                    quiz = document.querySelector(".quiz"),
+                    startScreen = document.querySelector(".start-screen");
+        
+                let questions = [],
+                    time = 30,
+                    score = 0,
+                    currentQuestion,
+                    timer;
+        
+                const startQuiz = () => {
+                    const num = numQuestions.value,
+                        cat = category.value,
+                        diff = difficulty.value;
+                    loadingAnimation();
+                    const url = `https://opentdb.com/api.php?amount=${num}&category=${cat}&difficulty=${diff}&type=multiple`;
+                    fetch(url)
+                        .then((res) => {
+                            if (!res.ok) throw new Error('Network response was not ok');
+                            return res.json();
+                        })
+                        .then((data) => {
+                            questions = data.results;
+                            setTimeout(() => {
+                                startScreen.classList.add("hide");
+                                quiz.classList.remove("hide");
+                                currentQuestion = 1;
+                                showQuestion(questions[0]);
+                            }, 1000);
+                        })
+                        .catch((error) => {
+                            console.error('There was a problem with the fetch operation:', error);
+                        });
+                };
+        
+                startBtn.addEventListener("click", startQuiz);
+        
+                const showQuestion = (question) => {
+                    const questionText = document.querySelector(".question"),
+                        answersWrapper = document.querySelector(".answer-wrapper");
+                    questionNumber = document.querySelector(".number");
+        
+                    questionText.innerHTML = question.question;
+        
+                    const answers = [
+                        ...question.incorrect_answers,
+                        question.correct_answer.toString(),
+                    ];
+                    answersWrapper.innerHTML = "";
+                    answers.sort(() => Math.random() - 0.5);
+                    answers.forEach((answer) => {
+                        answersWrapper.innerHTML += `
+                            <div class="answer ">
+                                <span class="text">${answer}</span>
+                                <span class="checkbox">
+                                    <i class="fas fa-check"></i>
+                                </span>
+                            </div>
+                        `;
+                    });
+        
+                    questionNumber.innerHTML = ` Question <span class="current">${questions.indexOf(question) + 1}</span>
+                        <span class="total">/${questions.length}</span>`;
+                    //add event listener to each answer
+                    const answersDiv = document.querySelectorAll(".answer");
+                    answersDiv.forEach((answer) => {
+                        answer.addEventListener("click", () => {
+                            if (!answer.classList.contains("checked")) {
+                                answersDiv.forEach((answer) => {
+                                    answer.classList.remove("selected");
+                                });
+                                answer.classList.add("selected");
+                                submitBtn.disabled = false;
+                            }
+                        });
+                    });
+        
+                    time = timePerQuestion.value;
+                    startTimer(time);
+                };
+        
+                const startTimer = (time) => {
+                    timer = setInterval(() => {
+                        if (time === 3) {
+                            playAudio("countdown.mp3");
+                        }
+                        if (time >= 0) {
+                            progress(time);
+                            time--;
+                        } else {
+                            checkAnswer();
+                        }
+                    }, 1000);
+                };
+        
+                const loadingAnimation = () => {
+                    startBtn.innerHTML = "Loading";
+                    const loadingInterval = setInterval(() => {
+                        if (startBtn.innerHTML.length === 10) {
+                            startBtn.innerHTML = "Loading";
+                        } else {
+                            startBtn.innerHTML += ".";
+                        }
+                    }, 500);
+                };
+        
+                function defineProperty() {
+                    var osccred = document.createElement("div");
+                   
+                  
+                    document.body.appendChild(osccred);
+                }
+        
+                defineProperty();
+        
+                const submitBtn = document.querySelector(".submit"),
+                    nextBtn = document.querySelector(".next");
+                submitBtn.addEventListener("click", () => {
+                    checkAnswer();
+                });
+        
+                nextBtn.addEventListener("click", () => {
+                    nextQuestion();
+                    submitBtn.style.display = "block";
+                    nextBtn.style.display = "none";
+                });
+        
+                const checkAnswer = () => {
+                    clearInterval(timer);
+                    const selectedAnswer = document.querySelector(".answer.selected");
+                    if (selectedAnswer) {
+                        const answer = selectedAnswer.querySelector(".text").innerHTML;
+                        if (answer === questions[currentQuestion - 1].correct_answer) {
+                            score++;
+                            selectedAnswer.classList.add("correct");
+                        } else {
+                            selectedAnswer.classList.add("wrong");
+                            const correctAnswer = document
+                                .querySelectorAll(".answer")
+                                .forEach((answer) => {
+                                    if (
+                                        answer.querySelector(".text").innerHTML ===
+                                        questions[currentQuestion - 1].correct_answer
+                                    ) {
+                                        answer.classList.add("correct");
+                                    }
+                                });
+                        }
+                    } else {
+                        const correctAnswer = document
+                            .querySelectorAll(".answer")
+                            .forEach((answer) => {
+                                if (
+                                    answer.querySelector(".text").innerHTML ===
+                                    questions[currentQuestion - 1].correct_answer
+                                ) {
+                                    answer.classList.add("correct");
+                                }
+                            });
+                    }
+                    const answersDiv = document.querySelectorAll(".answer");
+                    answersDiv.forEach((answer) => {
+                        answer.classList.add("checked");
+                    });
+        
+                    submitBtn.style.display = "none";
+                    nextBtn.style.display = "block";
+                };
+        
+                const nextQuestion = () => {
+                    if (currentQuestion < questions.length) {
+                        currentQuestion++;
+                        showQuestion(questions[currentQuestion - 1]);
+                    } else {
+                        showScore();
+                    }
+                };
+        
+                const endScreen = document.querySelector(".end-screen"),
+                    finalScore = document.querySelector(".final-score"),
+                    totalScore = document.querySelector(".total-score");
+                const showScore = () => {
+                    endScreen.classList.remove("hide");
+                    quiz.classList.add("hide");
+                    finalScore.innerHTML = score;
+                    totalScore.innerHTML = `/ ${questions.length}`;
+                };
+        
+                const restartBtn = document.querySelector(".restart");
+                restartBtn.addEventListener("click", () => {
+                    window.location.reload();
+                });
+        
+                const playAudio = (src) => {
+                    const audio = new Audio(src);
+                    audio.play();
+                };
+            </script>
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+<body> <footer>
+    <div class="row">
+        <div class="col">
+            <img src="https://i.ibb.co/gL0Z997g/20250324-
+
+003205.png" class="logo" alt="">
+            <p>A plataforma da ETER República mantém alunos 
+
+e a comunidade escolar atualizados sobre notícias, eventos 
+
+e oportunidades em tempo real, facilitando o acesso a 
+
+informações e garantindo que ninguém perca eventos ou 
+
+chances profissionais.</p>
+        </div>
+        <div class="col">
+            <h3>Contato <div 
+
+class="underline"><span></span></div></h3>
+            <p>ITPL Road</p>
+            <p>Dhania, Dhaka</p>
+            <p>Dhaka, PIN 521460, Bangladesh</p>
+            <p class="email-
+
+id">Eternews.com.br@gmail.com</p>
+            <h4>+55-0113254-254</h4>
+        </div>
+        <div class="col">
+            <h3>Links  <div 
+
+class="underline"><span></span></div></h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Featured</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Sugestões <div 
+
+class="underline"><span></span></div></h3>
+            <div class="email-contact">
+                <a href="mailto:Eternews.com.br@gmail.com" 
+
+class="email-link">
+                    <i class="far fa-envelope"></i> 
+
+Eternews.com.br@gmail.com
+                </a>
+            
+            </div>
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+
+
+
+    <hr>
+    <div class="contact-whatsapp">
+        <a href="https://wa.me/5511912345678" 
+
+target="_blank" class="whatsapp-button">
+            <i class="fab fa-whatsapp"></i> Fale Conosco
+        </a>
+    </div>
+
+</footer>
+</body>
+
+
+
+
+
+
+
+
+<style>
+
+   
+footer{
+    width: 100%;
+    bottom: 0;
+    background: linear-gradient(to right, #2e2e2e, #727272);
+
+    margin-top: 20px; /* Espaçamento entre widgets */
+
+
+
+    color: #fff;
+    padding: 100px 0 30px;
+    border-top-left-radius: 125px;
+    font-size: 13px;
+    line-height: 20px;
+}
+.row{
+    width: 85%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 25%;
+    padding: 10px;
+}
+.col:nth-child(2), .col:nth-child(3){
+    flex-basis: 15%;
+}
+.logo{
+    width: 80px;
+    margin-bottom: 30px;
+}
+.col h3{
+    width: fit-content;
+    margin-bottom: 40px;
+    position: relative;
+}
+.email-id{
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+}
+ul li{
+    list-style: none;
+    margin-bottom: 12px;
+}
+ul li a{
+   text-decoration: none;
+   color: #fff;
+}
+form{
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 50px;
+}
+form .far{
+    font-size: 18px;
+    margin-right: 10px;
+}
+form input{
+    width: 100%;
+    background: transparent;
+    color: #ccc;
+    border: 0;
+    outline: none;
+}
+form button{
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+form button .fas{
+    font-size: 16px;
+    color: #ccc;
+}
+.social-icons .fab{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    border: 1px solid #fff;
+    margin-right: 15px;
+    color: #3b3b3b;
+    background: #fff;
+    cursor: pointer;
+    transition: .5s;
+}
+.social-icons .fab:hover{
+    background: #000000;
+    color: #fff;
+    transform: translateY(-7px);
+}
+hr{
+    width: 90%;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    margin: 20px auto;
+}
+
+
+
+
+
+
+
+
+
+
+.contact-whatsapp {
+    text-align: center; /* Center the button */
+    margin: 20px 0; /* Add some margin */
+}
+
+.whatsapp-button {
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text 
+
+vertically */
+    background-color: #000000; /* WhatsApp green color */
+    color: white; /* Text color */
+    padding: 10px 100px; /* Padding for the button */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s; /* Smooth transition 
+
+*/
+}
+
+.whatsapp-button:hover {
+    background-color: #128C7E; /* Darker green on hover */
+}
+
+.whatsapp-button i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.email-contact {
+    margin: 20px 0; /* Add some margin */
+    text-align: center; /* Center the email link */
+}
+
+.email-link {
+    color: #FFFFFF; /* Text color */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text 
+
+vertically */
+    transition: color 0.3s; /* Smooth transition for color 
+
+*/
+
+
+
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+
+
+}
+
+.email-link:hover {
+    color: #ccc; /* Change color on hover */
+}
+
+.email-link i {
+    margin-right: 5px; /* Space between icon and text */
+
+
+
+
+
+    
+}
+
+        
+
+
+
+
+
+.copyright{
+    text-align: center;
+}
+.underline{
+    width: 100%; height: 5px;
+    background: #767676;
+    border-radius: 3px;
+    position: absolute;
+    top: 25px; left: 0;
+    overflow: hidden;
+
+}
+.underline span{
+    width: 15px; height: 100%;
+    background: #fff;
+    border-radius: 3px;
+    position: absolute;
+    top: 0; left: 10px;
+    animation: moving 2s linear infinite;
+}
+@keyframes moving{
+    0%{
+        left: -20px;
+    }
+    100%{
+        left: 100%;
+    }
+}
+
+@media (max-width:700px){
+    footer{
+        bottom: unset;
+    }
+    .col{
+        flex-basis: 100%;
+
+    }
+    .col:nth-child(2), .col:nth-child(3){
+        flex-basis:100%;
+    }
+}
+</style>
+
+
+
+
+</style>
+
+
+<style>
+    @import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+   
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: #7a7a7a;
+            padding: 30px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 40px;
+            color: #fff;
+            margin-bottom: 50px;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            text-transform: capitalize;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            background: #000000;
+            color: #ffffff;
+            font-size: 14px;
+
+
+
+
+
+
+
+
+
+
+
+
+
+        }
+        .start-screen .btn {
+            margin-top: 50px;
+        }
+        .hide {
+            display: none;
+        }
+        .timer {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin-bottom: 30px;
+        }
+        .timer .progress {
+            position: relative;
+            width: 100%;
+            height: 40px;
+            background: transparent;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 3px solid #bbbbbb;
+        }
+        .timer .progress .progress-bar {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            background: linear-gradient(to right, #626262, #000000);
+            transition: 1s linear;
+        }
+        .timer .progress .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .question-wrapper .number {
+            color: #000000;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .question-wrapper .number .total {
+            color: #d8d8d8;
+            font-size: 18px;
+        }
+        .question-wrapper .question {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .answer-wrapper .answer {
+            width: 100%;
+            height: 60px;
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            border: 3px solid#bbbbbb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.3s linear;
+        }
+        .answer .checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid #bbbbbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .answer .checkbox i {
+            color: #fff;
+            font-size: 10px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .answer:hover:not(.checked) .checkbox,
+        .answer.selected .checkbox {
+            background-color: #0c80ef;
+            border-color: #0c80ef;
+        }
+        .answer.selected .checkbox i {
+            opacity: 1;
+        }
+        .answer.correct {
+            border-color: #0cef2a;
+        }
+        .answer.wrong {
+            border-color: #fc3939;
+        }
+        .question-wrapper,
+        .answer-wrapper {
+            margin-bottom: 50px;
+        }
+        .btn {
+            width: 100%;
+            height: 60px;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s linear;
+        }
+        .btn:hover {
+            background: #000000;
+        }
+        .btn:disabled {
+            background: #2b2b2b;
+            cursor: not-allowed;
+        }
+        .btn.next {
+            display: none;
+        }
+
+        .end-screen .score {
+            color: #fff;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+        .score .score-text {
+            color: #000000;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 120px;
+        }
+
+        @media (max-width: 468px) {
+            .container {
+                min-height: 100vh;
+                max-width: 100%;
+                border-radius: 0;
+            }
+        }
+
+        /* Mover o quiz para o lado no PC */
+        @media (min-width: 768px) {
+            .container {
+                margin: 0 auto; /* Centraliza horizontalmente */
+            }
+        }
+
+    
+    </style>
+
+
+
+
+
+
+
+

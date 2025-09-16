@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+      
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+<meta name="theme-color" content=" #000000">
+
+
+    <title>Neuro Challenge</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px rgba(255,255,255,0.8), 
+                         0 0 10px rgba(255,255,255,0.6);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .matrix-fall {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .matrix-fall::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 90%, rgba(0, 255, 0, 0.1));
+            animation: matrixFall 5s linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes matrixFall {
+            from { background-position: 0 0; }
+            to { background-position: 0 100%; }
+        }
+        
+        .rainbow-border {
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #00ff00, #0000ff, #8000ff) 1;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 4s steps(40, end);
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .neuro-btn {
+            background: linear-gradient(145deg, #1a1a1a, #333333);
+            border: 1px solid #555;
+            transition: all 0.3s;
+        }
+        
+        .neuro-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        }
+        
+        .score-animation {
+            animation: scorePop 0.5s ease-out;
+        }
+        
+        @keyframes scorePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+    <!-- Matrix Rain Background -->
+    <div id="matrix-rain" class="fixed top-0 left-0 w-full h-full opacity-10 -z-10"></div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Start Screen -->
+        <div id="start-screen" class="text-center fade-in">
+            <div class="bg-gradient-to-br from-gray-900 to-black rounded-xl p-8 glow-box mb-8">
+                <h1 class="text-6xl font-extrabold neon-text mb-2">🧠 NEURO CHALLENGE</h1>
+                <p class="text-xl text-gray-400 mb-8">Desbloqueie o poder da sua mente com desafios cognitivos avançados</p>
+                
+                <!-- Loading Animation -->
+                <div class="w-full bg-gray-800 rounded-full h-2.5 mb-8">
+                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-blue-500 transition-all">
+                        <div class="text-4xl mb-4 text-blue-500"><i class="fas fa-brain"></i></div>
+                        <h3 class="text-xl font-bold mb-2">1. Teste de Interferência</h3>
+                        <p class="text-sm text-gray-400">Desafie seu controle executivo e atenção seletiva</p>
+                    </div>
+                    
+                    
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-purple-500 transition-all">
+                        <div class="text-4xl mb-4 text-purple-500"><i class="fas fa-memory"></i></div>
+                        <h3 class="text-xl font-bold mb-2">2. Labirinto Neural</h3>
+                        <p class="text-sm text-gray-400">Exercite sua memória de trabalho e capacidade espacial</p>
+                    </div>
+                    
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-green-500 transition-all">
+                        <div class="text-4xl mb-4 text-green-500"><i class="fas fa-search-plus"></i></div>
+                        <h3 class="text-xl font-bold mb-2">3. Campo de Percepção</h3>
+                        <p class="text-sm text-gray-400">Aprimore sua percepção visual e velocidade de processamento</p>
+                    </div>
+                </div>
+                
+                <button onclick="startGame()" class="neuro-btn text-white font-bold py-4 px-10 rounded-full text-lg rainbow-border hover:shadow-lg transition-all hover:bg-gray-800 mb-4">
+                    <i class="fas fa-rocket mr-2"></i> Iniciar Desafio
+                </button>
+                
+                <div class="text-gray-500 text-sm mt-4">
+                    <i class="fas fa-info-circle mr-1"></i> Cada nível desbloqueia insights sobre sua mente
+                </div>
+                
+                <!-- Toggle for sound -->
+                <div class="mt-6 flex justify-center">
+                    <button id="sound-toggle" class="p-2 rounded-full hover:bg-gray-800" onclick="toggleSound()">
+                        <i class="fas fa-volume-up text-blue-500"></i>
+                    </button>
+                    <span class="ml-2 text-gray-400">Som: Ligado</span>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 rounded-xl p-6 border border-gray-800 max-w-2xl mx-auto">
+                <h3 class="font-bold text-lg mb-3"><i class="fas fa-chart-line mr-2 text-blue-400"></i> Seu Progresso</h3>
+                <div class="flex justify-between text-sm mb-3">
+                    <span>Habilidades Cognitivas</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-3">
+                    <div id="global-progress" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 1 - Interference Test -->
+        <div id="level1" class="hidden">
+            <div class="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 glow-box mb-8 border border-gray-800">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-blue-400 mb-1">Nível 1: Teste de Interferência</h2>
+                        <p class="text-blue-300">Clique na COR da palavra, não no significado</p>
+                    </div>
+                    <div class="text-xl">
+                        <i class="fas fa-bolt text-yellow-400 mr-1"></i> 
+                        <span id="score1" class="font-bold">0</span> pontos
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-300"><i class="fas fa-info-circle mr-2"></i> Sobre este teste</h3>
+                        <p class="text-sm text-gray-400 mb-4">Este é um teste clássico de interferência cognitiva que mede sua capacidade de inibir respostas automáticas e focar em informações relevantes.</p>
+                        
+                        <div class="flex justify-between text-xs text-gray-500 mb-2">
+                            <span>Dificuldade atual:</span>
+                            <span id="difficulty-text">Fácil</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-1.5 mb-4">
+                            <div id="difficulty-bar" class="bg-green-500 h-1.5 rounded-full" style="width: 30%"></div>
+                        </div>
+                        
+                        <div id="level-stats" class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="bg-gray-900 p-2 rounded">
+                                <div class="font-bold text-blue-400">75%</div>
+                                <div class="text-gray-400">Precisão</div>
+                            </div>
+                            <div class="bg-gray-900 p-2 rounded">
+                                <div class="font-bold text-purple-400">0.85s</div>
+                                <div class="text-gray-400">Tempo médio</div>
+                            </div>
+                            <div class="bg-gray-900 p-2 rounded">
+                                <div class="font-bold text-green-400">12</div>
+                                <div class="text-gray-400">Sequência</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <div id="stroop-word" class="text-7xl font-bold my-8 py-10 rounded-xl bg-gray-800 glow-box flex items-center justify-center mx-auto w-full"></div>
+                        
+                        <div class="grid grid-cols-4 gap-4">
+                            <button onclick="checkColor('red')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-red-900 border-red-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #ff0000; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #ff0000; font-weight: bold;">Vermelho</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('blue')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-blue-900 border-blue-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #0000ff; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #0000ff; font-weight: bold;">Azul</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('green')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-green-900 border-green-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #008000; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #008000; font-weight: bold;">Verde</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('yellow')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-yellow-900 border-yellow-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #ffff00; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #FFD700; font-weight: bold;">Amarelo</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('pink')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-pink-900 border-pink-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #FF1493; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #FF1493; font-weight: bold;">Rosa</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('purple')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-purple-900 border-purple-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #8000FF; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #8000FF; font-weight: bold;">Roxo</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('cyan')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-cyan-900 border-cyan-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #00ffff; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #00ffff; font-weight: bold;">Ciano</span>
+                                </span>
+                            </button>
+                            <button onclick="checkColor('orange')" class="neuro-btn text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center transition-all hover:bg-orange-900 border-orange-900">
+                                <span style="display: flex; align-items: center;">
+                                    <span style="width: 16px; height: 16px; border-radius: 50%; background: #FF8C00; display: inline-block; margin-right: 8px;"></span>
+                                    <span style="color: #FF8C00; font-weight: bold;">Laranja</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="level1-feedback" class="mb-6 text-lg"></div>
+            
+            <div id="level1-complete" class="hidden">
+                <div class="bg-gradient-to-r from-green-900 to-green-800 border-l-4 border-green-500 text-white p-6 rounded-xl mb-6 glow-box">
+                    <p class="font-bold text-xl mb-2"><i class="fas fa-trophy mr-2"></i> Nível Dominado!</p>
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="text-sm text-green-300">Pontuação final:</p>
+                            <p class="text-3xl font-bold"><span id="final-score1">0</span> <span class="text-xl">pts</span></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-green-300">Ranking:</p>
+                            <p class="text-3xl font-bold">#<span id="rank1">-</span></p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-green-300">Recompensa:</p>
+                            <p class="text-2xl font-bold"><i class="fas fa-brain text-yellow-400"></i> +5XP</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button onclick="retryLevel(1)" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-redo mr-2"></i> Repetir
+                    </button>
+                    <button onclick="nextLevel(2)" class="neuro-btn bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full glow-box border-blue-400">
+                        Próximo Nível <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button onclick="showLessons(1)" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-book mr-2"></i> Aprender
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 2 - Memory Maze -->
+        <div id="level2" class="hidden">
+            <div class="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 glow-box mb-8 border border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-purple-400 mb-1">Nível 2: Labirinto Neural</h2>
+                        <p class="text-purple-300">Encontre todos os pares no menor número de movimentos</p>
+                    </div>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                            <div class="text-sm text-gray-400">Pares</div>
+                            <div class="text-xl font-bold" id="pairs-found-container">0/16</div>
+                        </div>
+                        <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                            <div class="text-sm text-gray-400">Movimentos</div>
+                            <div class="text-xl font-bold"><span id="attempts">0</span></div>
+                        </div>
+                        <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                            <div class="text-sm text-gray-400">Recorde</div>
+                            <div class="text-xl font-bold"><span id="record">-</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="memory-board" class="grid grid-cols-4 gap-3 mb-8"></div>
+                
+                <div class="flex items-center justify-between">
+                    <div id="hint-container" class="flex items-center">
+                        <button id="hint-btn" class="neuro-btn bg-gray-800 text-white font-bold py-2 px-4 rounded-full flex items-center" onclick="giveHint()">
+                            <i class="fas fa-lightbulb text-yellow-400 mr-2"></i> Dica <span id="hint-count" class="ml-1">(3)</span>
+                        </button>
+                        <div id="hint-indicator" class="ml-2 flex">
+                            <div class="w-2 h-2 rounded-full bg-yellow-400 mx-1"></div>
+                            <div class="w-2 h-2 rounded-full bg-yellow-400 mx-1"></div>
+                            <div class="w-2 h-2 rounded-full bg-yellow-400 mx-1"></div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="shuffleBoard()" class="neuro-btn bg-gray-800 text-white font-bold py-2 px-4 rounded-full flex items-center">
+                        <i class="fas fa-random mr-2"></i> Embaralhar
+                    </button>
+                </div>
+            </div>
+            
+            <div id="level2-complete" class="hidden">
+                <div class="bg-gradient-to-r from-purple-900 to-purple-800 border-l-4 border-purple-500 text-white p-6 rounded-xl mb-6 glow-box">
+                    <p class="font-bold text-xl mb-2"><i class="fas fa-trophy mr-2"></i> Labirinto Conquistado!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-purple-300">Total de Movimentos</p>
+                            <p class="text-2xl font-bold"><span id="final-attempts">0</span></p>
+                        </div>
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-purple-300">Eficiência</p>
+                            <p class="text-2xl font-bold"><span id="efficiency">-</span>%</p>
+                        </div>
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-purple-300">Recompensa</p>
+                            <p class="text-2xl font-bold"><i class="fas fa-brain text-yellow-400"></i> +10XP</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button onclick="retryLevel(2)" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-redo mr-2"></i> Repetir
+                    </button>
+                    <button onclick="nextLevel(3)" class="neuro-btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-full glow-box border-purple-400">
+                        Próximo Nível <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button onclick="showMemoryPatterns()" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-project-diagram mr-2"></i> Padrões
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3 - Perception Field -->
+        <div id="level3" class="hidden">
+            <div class="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 glow-box mb-8 border border-gray-800">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-green-400 mb-1">Nível 3: Campo de Percepção</h2>
+                        <p class="text-green-300">Identifique o elemento diferente o mais rápido possível</p>
+                    </div>
+                    <div class="flex items-center mt-4 md:mt-0">
+                        <div class="bg-gray-800 px-4 py-2 rounded-lg mr-4">
+                            <div class="text-sm text-gray-400">Round</div>
+                            <div class="text-xl font-bold"><span id="current-round">1</span>/10</div>
+                        </div>
+                        <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                            <div class="text-sm text-gray-400">Tempo</div>
+                            <div class="text-xl font-bold"><span id="timer">0.00</span>s</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div id="countdown" class="absolute inset-0 flex items-center justify-center text-9xl font-bold text-white z-10 hidden"></div>
+                    <div id="difference-grid" class="grid grid-cols-5 gap-3 mb-8 transition-opacity"></div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button id="start-round-btn" onclick="startPerceptionRound()" class="neuro-btn bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full glow-box border-green-400">
+                        <i class="fas fa-play mr-2"></i> Iniciar Round
+                    </button>
+                </div>
+            </div>
+            
+            <div id="level3-feedback" class="mb-6 text-lg"></div>
+            
+            <div id="level3-complete" class="hidden">
+                <div class="bg-gradient-to-r from-green-900 to-green-800 border-l-4 border-green-500 text-white p-6 rounded-xl mb-6 glow-box">
+                    <p class="font-bold text-xl mb-2"><i class="fas fa-trophy mr-2"></i> Percepção Aprimorada!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-green-300">Tempo Médio</p>
+                            <p class="text-2xl font-bold"><span id="final-time">0.00</span>s</p>
+                        </div>
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-green-300">Melhor Tempo</p>
+                            <p class="text-2xl font-bold"><span id="best-time">-</span>s</p>
+                        </div>
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-green-300">Pontuação</p>
+                            <p class="text-2xl font-bold"><span id="perception-score">0</span></p>
+                        </div>
+                        <div class="bg-black bg-opacity-30 p-4 rounded-lg">
+                            <p class="text-sm text-green-300">Recompensa</p>
+                            <p class="text-2xl font-bold"><i class="fas fa-brain text-yellow-400"></i> +15XP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <canvas id="time-chart" class="w-full h-64 bg-black bg-opacity-30 rounded-lg p-4"></canvas>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button onclick="retryLevel(3)" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-redo mr-2"></i> Repetir
+                    </button>
+                    <button onclick="showResult()" class="neuro-btn bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full glow-box border-green-400">
+                        Ver Resultado <i class="fas fa-trophy ml-2"></i>
+                    </button>
+                    <button onclick="showPerceptionTips()" class="neuro-btn text-white font-bold py-3 px-6 rounded-full">
+                        <i class="fas fa-eye mr-2"></i> Dicas Visuais
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div id="final-screen" class="hidden text-center">
+            <div class="relative">
+                <div class="absolute inset-0 bg-black opacity-70 rounded-xl"></div>
+                <div class="relative z-10 p-10">
+                    <div class="matrix-fall rounded-xl p-10 mb-10 text-white neon-text">
+                        <h2 class="text-5xl font-extrabold mb-6">🏆 MISSÃO COMPLETA 🏆</h2>
+                        <p class="text-2xl mb-8">Você dominou todos os desafios cognitivos!</p>
+                        
+                        <div class="bg-black bg-opacity-60 rounded-xl p-6 inline-block glow-box">
+                            <p class="text-xl">Sua recompensa psicológica:</p>
+                            <p class="text-6xl font-bold mt-4 pulse" id="psychology-word">NEUROPLASTICIDADE</p>
+                        </div>
+                        
+                        <div class="mt-8 text-xl">
+                            <p class="mb-4">Desbloqueado: <span class="font-bold" id="achievement">Mestre da Cognição</span></p>
+                            <div class="w-full bg-gray-800 rounded-full h-3 mx-auto max-w-md">
+                                <div id="xp-bar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="mt-2 text-sm">XP: <span id="xp-text">15</span>/100 para próximo nível</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-900 rounded-xl shadow-lg p-6 mb-8 glow-box">
+                        <h3 class="text-2xl font-bold text-gray-200 mb-6"><i class="fas fa-chart-pie mr-2"></i> Análise de Desempenho</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                                <h4 class="font-bold text-blue-400 mb-2 flex items-center">
+                                    <i class="fas fa-brain-circuit mr-2"></i> Controle Inibitório
+                                </h4>
+                                <div class="w-full bg-gray-700 rounded-full h-2.5 mb-2">
+                                    <div class="bg-blue-500 h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <p class="text-sm text-gray-400">Pontuação: <span id="summary-score1" class="font-bold text-white">0</span></p>
+                                <p class="text-xs text-gray-500 mt-1">Você superou 68% dos jogadores</p>
+                            </div>
+                            
+                            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                                <h4 class="font-bold text-purple-400 mb-2 flex items-center">
+                                    <i class="fas fa-memory mr-2"></i> Memória Espacial
+                                </h4>
+                                <div class="w-full bg-gray-700 rounded-full h-2.5 mb-2">
+                                    <div class="bg-purple-500 h-2.5 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <p class="text-sm text-gray-400">Movimentos: <span id="summary-attempts" class="font-bold text-white">0</span></p>
+                                <p class="text-xs text-gray-500 mt-1">Você superou 59% dos jogadores</p>
+                            </div>
+                            
+                            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                                <h4 class="font-bold text-green-400 mb-2 flex items-center">
+                                    <i class="fas fa-search-plus mr-2"></i> Percepção Visual
+                                </h4>
+                                <div class="w-full bg-gray-700 rounded-full h-2.5 mb-2">
+                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <p class="text-sm text-gray-400">Tempo: <span id="summary-time" class="font-bold text-white">0.00</span>s</p>
+                                <p class="text-xs text-gray-500 mt-1">Você superou 72% dos jogadores</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                            <h4 class="font-bold mb-3 text-gray-300"><i class="fas fa-medal mr-2 text-yellow-400"></i> Insights da Sua Jornada</h4>
+                            <div id="insights" class="text-sm text-gray-300 text-left">
+                                <div class="mb-2"><i class="fas fa-check-circle text-green-500 mr-2"></i> Seu controle inibitório está acima da média para sua faixa etária</div>
+                                <div class="mb-2"><i class="fas fa-check-circle text-green-500 mr-2"></i> Você demonstrou excelente memória espacial</div>
+                                <div class="mb-2"><i class="fas fa-star text-yellow-400 mr-2"></i> Área para melhorar: velocidade de processamento</div>
+                                <div><i class="fas fa-lightbulb text-blue-400 mr-2"></i> Praticar 10 minutos diários pode melhorar seu desempenho em 23%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-center gap-4">
+                        <button onclick="restartGame()" class="neuro-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-full text-lg glow-box">
+                            <i class="fas fa-redo mr-2"></i> Jogar Novamente
+                        </button>
+                        <button onclick="shareResults()" class="neuro-btn bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-10 rounded-full text-lg glow-box">
+                            <i class="fas fa-share-alt mr-2"></i> Compartilhar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Audio elements -->
+        <audio id="correct-sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="auto"></audio>
+        <audio id="wrong-sound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3" preload="auto"></audio>
+        <audio id="level-complete" src="https://www.soundjay.com/buttons/sounds/button-21.mp3" preload="auto"></audio>
+    </div>
+    
+    <!-- Matrix Rain Simulation -->
+    <script>
+        const matrixCanvas = document.createElement('canvas');
+        matrixCanvas.id = 'matrix-rain-canvas';
+        matrixCanvas.style.position = 'fixed';
+        matrixCanvas.style.top = '0';
+        matrixCanvas.style.left = '0';
+        matrixCanvas.style.width = '100%';
+        matrixCanvas.style.height = '100%';
+        matrixCanvas.style.zIndex = '-1';
+        document.getElementById('matrix-rain').appendChild(matrixCanvas);
+        
+        const canvas = document.getElementById('matrix-rain-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const symbols = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+        
+        const alphabet = katakana + latin + nums + symbols;
+        
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        
+        const rainDrops = [];
+        
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+        
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0f0';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+        
+        setInterval(draw, 30);
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+    
+    <script>
+        // Enhanced game state
+        const gameState = {
+            currentLevel: 0,
+            soundEnabled: true,
+            xp: 0,
+            achievements: [],
+            
+            // Psychological terms with definitions
+            psychologyTerms: {
+                "NEUROPLASTICIDADE": "Capacidade do cérebro de se reorganizar e formar novas conexões neurais",
+                "COGNIÇÃO": "Processos mentais que incluem pensamento, conhecimento e julgamento",
+                "METACOGNIÇÃO": "Consciência e compreensão dos próprios processos de pensamento",
+                "RESILIÊNCIA": "Capacidade de se adaptar e se recuperar diante de adversidades",
+                "SINESTESIA": "Condição neurológica onde estimulação de um sentido ativa outro",
+                "HIPERMNÉSIA": "Capacidade de lembrar com extraordinários detalhes",
+                "FLUÊNCIA": "Habilidade de gerar ideias criativas rapidamente"
+            },
+            
+            // Level 1 data
+            stroopWords: ["VERMELHO", "AZUL", "VERDE", "AMARELO", "ROSA", "ROXO", "CIANO", "LARANJA"],
+            stroopColors: ["red", "blue", "green", "yellow", "pink", "purple", "cyan", "orange"],
+            level1Score: 0,
+            correctAnswers: 0,
+            totalAnswers: 0,
+            reactionTimes: [],
+            currentDifficulty: 1, // 1-3 (easy, medium, hard)
+            
+            // Level 2 data
+            memoryCards: ["🔮", "🌌", "🌀", "🌈", "⚡", "🌠", "🌑", "🌕", "⭐", "🔥", "💧", "🍀", "🌻", "🌙", "🦋", "🍎"],
+            flippedCards: [],
+            matchedPairs: 0,
+            attempts: 0,
+            bestRecord: 0,
+            hintsRemaining: 3,
+            revealedPairs: 0,
+            
+            // Level 3 data
+            differenceRounds: 10,
+            currentRound: 0,
+            startTime: 0,
+            totalTime: 0,
+            bestTime: 999,
+            roundTimes: [],
+            differenceShapes: ["▲", "▼", "▶", "◀", "◆",  "★"],
+            selectedDifficulty: "medium", // easy, medium, hard
+            roundCompleted: false,
+            
+            // User stats
+            stats: {
+                level1: {
+                    bestScore: 0,
+                    accuracy: 0,
+                    avgReaction: 0
+                },
+                level2: {
+                    bestAttempts: 0,
+                    efficiency: 0,
+                    hintsUsed: 0
+                },
+                level3: {
+                    bestTime: 0,
+                    avgTime: 0,
+                    score: 0
+                }
+            }
+        };
+
+        // Initialize game
+        function initGame() {
+            // Set up progress bar animation
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 2;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+                document.getElementById('progress-text').textContent = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    document.getElementById('progress-text').textContent = "Preparado!";
+                }
+            }, 50);
+            
+            // Load saved game data from localStorage
+            loadGameData();
+            updateGlobalProgress();
+        }
+        
+        // Load game data from localStorage
+        function loadGameData() {
+            const savedData = localStorage.getItem('neuroChallengeData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                gameState.stats = data.stats || gameState.stats;
+                gameState.xp = data.xp || 0;
+                gameState.achievements = data.achievements || [];
+                
+                // Update best records
+                gameState.stats.level2.bestAttempts = data.stats?.level2?.bestAttempts || 0;
+                if (gameState.stats.level2.bestAttempts > 0) {
+                    document.getElementById('record').textContent = gameState.stats.level2.bestAttempts;
+                }
+                
+                gameState.stats.level3.bestTime = data.stats?.level3?.bestTime || 0;
+                if (gameState.stats.level3.bestTime > 0 && gameState.stats.level3.bestTime < 999) {
+                    document.getElementById('best-time').textContent = gameState.stats.level3.bestTime.toFixed(2);
+                }
+            }
+        }
+        
+        // Save game data to localStorage
+        function saveGameData() {
+            const gameData = {
+                stats: gameState.stats,
+                xp: gameState.xp,
+                achievements: gameState.achievements
+            };
+            localStorage.setItem('neuroChallengeData', JSON.stringify(gameData));
+        }
+        
+        // Update global progress bar
+        function updateGlobalProgress() {
+            let totalProgress = 0;
+            let completedLevels = 0;
+            
+            if (gameState.stats.level1.bestScore > 0) {
+                totalProgress += 30;
+                completedLevels++;
+            }
+            
+            if (gameState.stats.level2.bestAttempts > 0) {
+                totalProgress += 30;
+                completedLevels++;
+            }
+            
+            if (gameState.stats.level3.bestTime < 999) {
+                totalProgress += 40;
+                completedLevels++;
+            }
+            
+            document.getElementById('global-progress').style.width = `${totalProgress}%`;
+            
+            // Unlock achievements based on progress
+            if (completedLevels >= 1 && !gameState.achievements.includes("Iniciante")) {
+                gameState.achievements.push("Iniciante");
+            }
+            if (completedLevels >= 3 && !gameState.achievements.includes("Mestre da Cognição")) {
+                gameState.achievements.push("Mestre da Cognição");
+            }
+        }
+        
+        // Start the game
+        function startGame() {
+            hideAllScreens();
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('level1').classList.remove('hidden');
+            document.getElementById('level1').classList.add('fade-in');
+            startLevel1();
+            
+            // Play sound if enabled
+            if (gameState.soundEnabled) {
+                document.getElementById('correct-sound').play();
+            }
+        }
+
+        function hideAllScreens() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('level1').classList.add('hidden');
+            document.getElementById('level2').classList.add('hidden');
+            document.getElementById('level3').classList.add('hidden');
+            document.getElementById('final-screen').classList.add('hidden');
+        }
+
+        function nextLevel(level) {
+            gameState.currentLevel = level;
+            hideAllScreens();
+            
+            const nextLevelElement = document.getElementById(`level${level}`);
+            nextLevelElement.classList.remove('hidden');
+            nextLevelElement.classList.add('fade-in');
+            
+            if (level === 2) {
+                setupMemoryGame();
+            } else if (level === 3) {
+                setupPerceptionGame();
+            }
+            
+            // Update XP
+            gameState.xp += level * 5;
+            updateXpBar();
+        }
+        
+        function retryLevel(level) {
+            hideAllScreens();
+            const levelElement = document.getElementById(`level${level}`);
+            levelElement.classList.remove('hidden');
+            levelElement.classList.add('fade-in');
+            
+            if (level === 1) {
+                startLevel1();
+            } else if (level === 2) {
+                setupMemoryGame();
+            } else if (level === 3) {
+                setupPerceptionGame();
+            }
+            
+            // Play sound if enabled
+            if (gameState.soundEnabled) {
+                document.getElementById('wrong-sound').play();
+            }
+        }
+        
+        // Toggle sound on/off
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            const soundToggle = document.getElementById('sound-toggle');
+            const soundText = soundToggle.nextElementSibling;
+            
+            if (gameState.soundEnabled) {
+                soundToggle.innerHTML = '<i class="fas fa-volume-up text-blue-500"></i>';
+                soundText.textContent = 'Som: Ligado';
+                // Play test sound
+                document.getElementById('correct-sound').play();
+            } else {
+                soundToggle.innerHTML = '<i class="fas fa-volume-mute text-gray-500"></i>';
+                soundText.textContent = 'Som: Desligado';
+            }
+        }
+        
+        // Update XP bar
+        function updateXpBar() {
+            const xpPercentage = (gameState.xp % 100);
+            document.getElementById('xp-bar').style.width = `${xpPercentage}%`;
+            document.getElementById('xp-text').textContent = `${gameState.xp % 100}/100`;
+            
+            // Check for level up
+            if (gameState.xp % 100 === 0 && gameState.xp > 0) {
+                // Fireworks effect or other celebration
+            }
+        }
+
+        // ######################
+        // LEVEL 1 - STROOP TEST
+        // ######################
+        
+        function startLevel1() {
+            gameState.level1Score = 0;
+            gameState.correctAnswers = 0;
+            gameState.totalAnswers = 0;
+            gameState.reactionTimes = [];
+            gameState.currentDifficulty = 1; // Começa no fácil
+            
+            document.getElementById('score1').textContent = '0';
+            document.getElementById('level1-complete').classList.add('hidden');
+            document.getElementById('level1-feedback').textContent = '';
+            
+            // Update difficulty display
+            updateDifficulty();
+            
+            // Start with first word
+            showNextStroopWord();
+        }
+        
+        function updateDifficulty() {
+            let difficultyText = '';
+            let difficultyWidth = '90%';
+            let difficultyColor = 'bg-red-500';
+
+            if (gameState.currentDifficulty === 3) {
+                difficultyText = 'Difícil';
+                difficultyWidth = '90%';
+                difficultyColor = 'bg-red-500';
+            } else if (gameState.currentDifficulty === 2) {
+                difficultyText = 'Médio';
+                difficultyWidth = '60%';
+                difficultyColor = 'bg-yellow-500';
+            } else {
+                difficultyText = 'Fácil';
+                difficultyWidth = '30%';
+                difficultyColor = 'bg-green-500';
+            }
+            
+            document.getElementById('difficulty-text').textContent = difficultyText;
+            document.getElementById('difficulty-bar').style.width = difficultyWidth;
+            document.getElementById('difficulty-bar').className = `${difficultyColor} h-1.5 rounded-full`;
+        }
+        
+        function showNextStroopWord() {
+            const wordElement = document.getElementById('stroop-word');
+            
+            // Adjust difficulty based on performance
+            const accuracy = gameState.totalAnswers > 0 ? gameState.correctAnswers / gameState.totalAnswers : 0;
+            
+            if (accuracy > 0.8 && gameState.totalAnswers % 5 === 0 && gameState.currentDifficulty < 3) {
+                gameState.currentDifficulty++;
+                updateDifficulty();
+            } else if (accuracy < 0.5 && gameState.totalAnswers % 5 === 0 && gameState.currentDifficulty > 1) {
+                gameState.currentDifficulty--;
+                updateDifficulty();
+            }
+            
+            // Generate word and color based on difficulty
+            let wordIndex, colorIndex;
+            
+            // Sempre nome diferente da cor, sem coincidências ou palavras que contenham o nome da cor
+            wordIndex = Math.floor(Math.random() * gameState.stroopWords.length);
+            do {
+                colorIndex = Math.floor(Math.random() * gameState.stroopColors.length);
+            } while (
+                gameState.stroopWords[wordIndex].toLowerCase() === gameState.stroopColors[colorIndex].toLowerCase() ||
+                gameState.stroopWords[wordIndex].toLowerCase().includes(gameState.stroopColors[colorIndex].toLowerCase()) ||
+                gameState.stroopColors[colorIndex].toLowerCase().includes(gameState.stroopWords[wordIndex].toLowerCase())
+            );
+            // Exibe o nome e cor
+            wordElement.textContent = gameState.stroopWords[wordIndex];
+            // Cores mais fortes
+            const strongColors = {
+                red: '#FF0000',
+                blue: '#0000FF',
+                green: '#008000',
+                yellow: '#ffff00',
+                pink: '#FF1493',
+                purple: '#8000FF',
+                cyan: '#00FFFF',
+                orange: '#FF8C00'
+            };
+            const colorKey = gameState.stroopColors[colorIndex];
+            wordElement.style.color = strongColors[colorKey] || colorKey;
+            wordElement.dataset.correctColor = gameState.stroopColors[colorIndex];
+            wordElement.dataset.startTime = Date.now();
+            
+            // Update stats display
+            updateLevel1Stats();
+        }
+        
+        function updateLevel1Stats() {
+            const accuracy = gameState.totalAnswers > 0 ? 
+                Math.round((gameState.correctAnswers / gameState.totalAnswers) * 100) : 0;
+            
+            const avgReaction = gameState.reactionTimes.length > 0 ?
+                (gameState.reactionTimes.reduce((a, b) => a + b, 0) / gameState.reactionTimes.length).toFixed(2) : 0;
+            
+            const statsElement = document.getElementById('level-stats');
+            statsElement.innerHTML = `
+                <div class="bg-gray-900 p-2 rounded">
+                    <div class="font-bold ${accuracy > 70 ? 'text-green-400' : accuracy > 40 ? 'text-yellow-400' : 'text-red-400'}">${accuracy}%</div>
+                    <div class="text-gray-400">Precisão</div>
+                </div>
+                <div class="bg-gray-900 p-2 rounded">
+                    <div class="font-bold text-purple-400">${avgReaction}s</div>
+                    <div class="text-gray-400">Tempo médio</div>
+                </div>
+                <div class="bg-gray-900 p-2 rounded">
+                    <div class="font-bold text-blue-400">${gameState.correctAnswers}</div>
+                    <div class="text-gray-400">Sequência</div>
+                </div>
+            `;
+        }
+        
+        function checkColor(selectedColor) {
+            const wordElement = document.getElementById('stroop-word');
+            const correctColor = wordElement.dataset.correctColor;
+            const feedbackElement = document.getElementById('level1-feedback');
+            
+            // Calculate reaction time
+            const reactionTime = (Date.now() - parseInt(wordElement.dataset.startTime)) / 1000;
+            gameState.reactionTimes.push(reactionTime);
+            gameState.totalAnswers++;
+            
+            let pointsEarned = 0;
+            
+            if (selectedColor === correctColor) {
+                // Correct answer - points based on reaction time (faster = more points)
+                pointsEarned = Math.max(5, Math.round(15 - (reactionTime * 5)));
+                gameState.level1Score += pointsEarned;
+                gameState.correctAnswers++;
+                
+                feedbackElement.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Correto! +${pointsEarned} pts (${reactionTime.toFixed(2)}s)`;
+                feedbackElement.className = "mb-6 text-lg font-bold text-green-500";
+                
+                if (gameState.soundEnabled) {
+                    document.getElementById('correct-sound').play();
+                }
+            } else {
+                // Wrong answer
+                if (gameState.level1Score > 5) {
+                    pointsEarned = -5;
+                    gameState.level1Score -= 5;
+                }
+                
+                feedbackElement.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Errado! -5 pts (${reactionTime.toFixed(2)}s)<br>Correto: ${correctColor}`;
+                feedbackElement.className = "mb-6 text-lg font-bold text-red-500";
+                
+                if (gameState.soundEnabled) {
+                    document.getElementById('wrong-sound').play();
+                }
+            }
+            
+            // Update score with animation
+            const scoreElement = document.getElementById('score1');
+            scoreElement.textContent = gameState.level1Score;
+            scoreElement.classList.add('score-animation');
+            setTimeout(() => scoreElement.classList.remove('score-animation'), 500);
+            
+            // Check if level is complete (reach target score based on difficulty)
+            const targetScore = gameState.currentDifficulty === 1 ? 50 : 
+                              gameState.currentDifficulty === 2 ? 100 : 150;
+            
+            if (gameState.level1Score >= targetScore) {
+                document.getElementById('level1-complete').classList.remove('hidden');
+                document.getElementById('final-score1').textContent = gameState.level1Score;
+                
+                // Calculate rank for fun
+                let rank = "1"; // In a real app, this would compare with other players
+                if (gameState.level1Score < 70) rank = "3";
+                else if (gameState.level1Score < 120) rank = "2";
+                
+                document.getElementById('rank1').textContent = rank;
+                
+                // Save stats
+                gameState.stats.level1.bestScore = Math.max(gameState.stats.level1.bestScore, gameState.level1Score);
+                gameState.stats.level1.accuracy = gameState.correctAnswers / gameState.totalAnswers;
+                gameState.stats.level1.avgReaction = gameState.reactionTimes.reduce((a, b) => a + b, 0) / gameState.reactionTimes.length;
+                
+                // Give XP
+                gameState.xp += 10;
+                updateXpBar();
+                saveGameData();
+                
+                if (gameState.soundEnabled) {
+                    document.getElementById('level-complete').play();
+                }
+            } else {
+                setTimeout(showNextStroopWord, 1000);
+            }
+        }
+        
+        // ######################
+        // LEVEL 2 - MEMORY GAME
+        // ######################
+        
+        function setupMemoryGame() {
+            gameState.matchedPairs = 0;
+            gameState.attempts = 0;
+            gameState.hintsRemaining = 1;
+            gameState.revealedPairs = 0;
+            gameState.flippedCards = [];
+            
+            document.getElementById('pairs-found-container').textContent = '0/16';
+            document.getElementById('attempts').textContent = '0';
+            document.getElementById('hint-count').textContent = `(${gameState.hintsRemaining})`;
+            document.getElementById('level2-complete').classList.add('hidden');
+            
+            // Update hint indicators
+            const hintIndicators = document.getElementById('hint-indicator');
+            hintIndicators.innerHTML = '';
+            for (let i = 0; i < gameState.hintsRemaining; i++) {
+                hintIndicators.innerHTML += `<div class="w-2 h-2 rounded-full bg-yellow-400 mx-1"></div>`;
+            }
+            
+            // Create card pairs
+            const cards = [...gameState.memoryCards, ...gameState.memoryCards];
+            shuffleArray(cards);
+            
+            const boardElement = document.getElementById('memory-board');
+            boardElement.innerHTML = '';
+            
+            cards.forEach((emoji, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card relative h-24 cursor-pointer';
+                cardElement.dataset.index = index;
+                cardElement.dataset.value = emoji;
+                cardElement.onclick = () => flipCard(cardElement);
+                
+                // Front of card (blank)
+                const front = document.createElement('div');
+                front.className = 'card-face bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg flex items-center justify-center text-white text-3xl';
+                front.innerHTML = '<i class="fas fa-question opacity-70"></i>';
+                
+                // Back of card (content) - different background based on emoji
+                const back = document.createElement('div');
+                let bgClass = '';
+                
+                switch(emoji) {
+                    case '🔮': bgClass = 'bg-gradient-to-br from-purple-600 to-blue-800'; break;
+                    case '🌌': bgClass = 'bg-gradient-to-br from-blue-900 to-indigo-900'; break;
+                    case '🌀': bgClass = 'bg-gradient-to-br from-cyan-500 to-blue-600'; break;
+                    case '🌈': bgClass = 'bg-gradient-to-br from-red-500 to-yellow-500 via-pink-500'; break;
+                    case '⚡': bgClass = 'bg-gradient-to-br from-yellow-400 to-yellow-600'; break;
+                    case '🌠': bgClass = 'bg-gradient-to-br from-blue-800 to-purple-900'; break;
+                    case '🌑': bgClass = 'bg-gradient-to-br from-gray-900 to-gray-700'; break;
+                    case '🌕': bgClass = 'bg-gradient-to-br from-yellow-200 to-yellow-400'; break;
+                    case '⭐': bgClass = 'bg-gradient-to-br from-yellow-400 to-yellow-300'; break;
+                    case '🔥': bgClass = 'bg-gradient-to-br from-red-600 to-yellow-500'; break;
+                    case '💧': bgClass = 'bg-gradient-to-br from-blue-400 to-cyan-300'; break;
+                    case '🍀': bgClass = 'bg-gradient-to-br from-green-500 to-green-300'; break;
+                    case '🌻': bgClass = 'bg-gradient-to-br from-yellow-500 to-orange-400'; break;
+                    case '🌙': bgClass = 'bg-gradient-to-br from-indigo-900 to-blue-700'; break;
+                    case '🦋': bgClass = 'bg-gradient-to-br from-blue-400 to-purple-400'; break;
+                    case '🍎': bgClass = 'bg-gradient-to-br from-red-700 to-red-400'; break;
+                }
+                
+                back.className = `card-face card-back ${bgClass} rounded-lg flex items-center justify-center text-4xl`;
+                back.textContent = emoji;
+                
+                cardElement.appendChild(front);
+                cardElement.appendChild(back);
+                boardElement.appendChild(cardElement);
+            });
+            
+            // Show all cards briefly at start
+            showAllCardsBriefly();
+        }
+        
+        function showAllCardsBriefly() {
+            const cards = document.querySelectorAll('#memory-board .card');
+            
+            // Flip all cards
+            cards.forEach(card => {
+                card.classList.add('flipped');
+            });
+            
+            // Hide them after 3 seconds
+            setTimeout(() => {
+                cards.forEach(card => {
+                    card.classList.remove('flipped');
+                });
+            }, 3000);
+        }
+        
+        function flipCard(cardElement) {
+            // Don't allow flipping if already flipped or matched
+            if (gameState.flippedCards.length >= 2 || 
+                cardElement.classList.contains('flipped') || 
+                cardElement.style.pointerEvents === 'none') {
+                return;
+            }
+            
+            cardElement.classList.add('flipped');
+            gameState.flippedCards.push(cardElement);
+            
+            // Play flip sound
+            if (gameState.soundEnabled) {
+                document.getElementById('correct-sound').play();
+            }
+            
+            if (gameState.flippedCards.length === 2) {
+                gameState.attempts++;
+                document.getElementById('attempts').textContent = gameState.attempts;
+                
+                const card1 = gameState.flippedCards[0];
+                const card2 = gameState.flippedCards[1];
+                
+                if (card1.dataset.value === card2.dataset.value) {
+                    // Match found
+                    setTimeout(() => {
+                        // Visual effect for match
+                        card1.classList.add('opacity-50');
+                        card2.classList.add('opacity-50');
+                        card1.style.pointerEvents = 'none';
+                        card2.style.pointerEvents = 'none';
+                        
+                        // Add glow effect
+                        card1.querySelector('.card-back').classList.add('glow-box');
+                        card2.querySelector('.card-back').classList.add('glow-box');
+                        
+                        gameState.flippedCards = [];
+                        gameState.matchedPairs++;
+                        document.getElementById('pairs-found-container').textContent = `${gameState.matchedPairs}/16`;
+                        
+                        // Check if all pairs found
+                        if (gameState.matchedPairs === gameState.memoryCards.length) {
+                            completeMemoryGame();
+                        }
+                        
+                        if (gameState.soundEnabled) {
+                            document.getElementById('level-complete').play();
+                        }
+                    }, 500);
+                } else {
+                    // No match - flip back after delay
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        gameState.flippedCards = [];
+                        
+                        if (gameState.soundEnabled) {
+                            document.getElementById('wrong-sound').play();
+                        }
+                    }, 1000);
+                }
+            }
+        }
+        
+        function completeMemoryGame() {
+            document.getElementById('level2-complete').classList.remove('hidden');
+            document.getElementById('final-attempts').textContent = gameState.attempts;
+            
+            // Calculate efficiency (minimum possible moves = 8)
+            const efficiency = Math.round((8 / gameState.attempts) * 100);
+            document.getElementById('efficiency').textContent = efficiency;
+            
+            // Show stars rating
+            let rating = "";
+            if (gameState.attempts <= 16) rating = "⭐⭐⭐";
+            else if (gameState.attempts <= 24) rating = "⭐⭐";
+            else rating = "⭐";
+            
+            const feedbackElement = document.createElement('div');
+            feedbackElement.className = "text-center text-yellow-400 text-2xl mt-4";
+            feedbackElement.textContent = rating;
+            document.getElementById('level2-complete').appendChild(feedbackElement);
+            
+            // Save stats
+            if (gameState.stats.level2.bestAttempts === 0 || gameState.attempts < gameState.stats.level2.bestAttempts) {
+                gameState.stats.level2.bestAttempts = gameState.attempts;
+            }
+            gameState.stats.level2.efficiency = efficiency;
+            gameState.stats.level2.hintsUsed = 3 - gameState.hintsRemaining;
+            
+            // Give XP based on performance
+            gameState.xp += 20 - Math.floor(gameState.attempts / 2); // Better performance = more XP
+            updateXpBar();
+            saveGameData();
+        }
+        
+        function giveHint() {
+            if (gameState.hintsRemaining <= 0) return;
+            
+            // Find all unflipped cards
+            const unflippedCards = Array.from(document.querySelectorAll('#memory-board .card'))
+                .filter(card => !card.classList.contains('flipped') && card.style.pointerEvents !== 'none');
+            
+            if (unflippedCards.length === 0) return;
+            
+            // Group by emoji value
+            const emojiGroups = {};
+            unflippedCards.forEach(card => {
+                const value = card.dataset.value;
+                if (!emojiGroups[value]) {
+                    emojiGroups[value] = [];
+                }
+                emojiGroups[value].push(card);
+            });
+            
+            // Find an emoji with at least 2 cards
+            for (const [value, cards] of Object.entries(emojiGroups)) {
+                if (cards.length >= 2) {
+                    // Flip these two cards briefly as a hint
+                    cards[0].classList.add('flipped');
+                    cards[1].classList.add('flipped');
+                    
+                    setTimeout(() => {
+                        cards[0].classList.remove('flipped');
+                        cards[1].classList.remove('flipped');
+                    }, 1000);
+                    
+                    // Update hint count
+                    gameState.hintsRemaining--;
+                    document.getElementById('hint-count').textContent = `(${gameState.hintsRemaining})`;
+                    
+                    // Update hint indicators
+                    const hintIndicators = document.getElementById('hint-indicator');
+                    hintIndicators.innerHTML = '';
+                    for (let i = 0; i < gameState.hintsRemaining; i++) {
+                        hintIndicators.innerHTML += `<div class="w-2 h-2 rounded-full bg-yellow-400 mx-1"></div>`;
+                    }
+                    
+                    // Play hint sound
+                    if (gameState.soundEnabled) {
+                        document.getElementById('correct-sound').play();
+                    }
+                    
+                    return;
+                }
+            }
+        }
+        
+        function shuffleBoard() {
+            // Don't allow shuffle when cards are flipped
+            if (gameState.flippedCards.length > 0) return;
+            
+            const boardElement = document.getElementById('memory-board');
+            const cards = Array.from(document.querySelectorAll('#memory-board .card'));
+            
+            // Filter out matched cards
+            const unmatchedCards = cards.filter(card => card.style.pointerEvents !== 'none');
+            
+            // Get their positions and shuffle
+            const positions = unmatchedCards.map(card => {
+                const rect = card.getBoundingClientRect();
+                return { x: rect.left, y: rect.top };
+            });
+            
+            shuffleArray(positions);
+            
+            // Apply new positions with animation
+            unmatchedCards.forEach((card, index) => {
+                card.style.transition = 'transform 0.5s ease';
+                card.style.transform = `translate(${positions[index].x - card.getBoundingClientRect().left}px, ${positions[index].y - card.getBoundingClientRect().top}px)`;
+            });
+            
+            // Reset transform after animation completes
+            setTimeout(() => {
+                unmatchedCards.forEach(card => {
+                    card.style.transition = 'none';
+                    card.style.transform = 'none';
+                });
+            }, 500);
+            
+            // Play shuffle sound
+            if (gameState.soundEnabled) {
+                document.getElementById('correct-sound').play();
+            }
+        }
+        
+        // ######################
+        // LEVEL 3 - PERCEPTION GAME
+        // ######################
+        
+        function setupPerceptionGame() {
+            // Sempre inicia no difícil
+            gameState.selectedDifficulty = 'hard';
+            gameState.currentRound = 0;
+            gameState.totalTime = 0;
+            gameState.roundTimes = [];
+            gameState.roundCompleted = false;
+            
+            document.getElementById('current-round').textContent = '1';
+            document.getElementById('level3-complete').classList.add('hidden');
+            document.getElementById('level3-feedback').textContent = '';
+            
+            // Enable start button
+            document.getElementById('start-round-btn').classList.remove('hidden');
+            
+            // Set difficulty selector
+            const difficultySelector = document.createElement('div');
+            difficultySelector.className = 'flex justify-center gap-4 mb-4';
+            difficultySelector.innerHTML = `
+                <div class="flex items-center">
+                    <input type="radio" id="easy" name="difficulty" value="easy" ${gameState.selectedDifficulty === 'easy' ? 'checked' : ''} 
+                        onchange="gameState.selectedDifficulty = 'easy'">
+                    <label for="easy" class="ml-2">Fácil</label>
+                </div>
+                <div class="flex items-center">
+                    <input type="radio" id="medium" name="difficulty" value="medium" ${gameState.selectedDifficulty === 'medium' ? 'checked' : ''} 
+                        onchange="gameState.selectedDifficulty = 'medium'" checked>
+                    <label for="medium" class="ml-2">Médio</label>
+                </div>
+                <div class="flex items-center">
+                    <input type="radio" id="hard" name="difficulty" value="hard" ${gameState.selectedDifficulty === 'hard' ? 'checked' : ''} 
+                        onchange="gameState.selectedDifficulty = 'hard'">
+                    <label for="hard" class="ml-2">Difícil</label>
+                </div>
+            `;
+            
+            document.getElementById('level3').insertBefore(difficultySelector, document.getElementById('difference-grid').parentElement);
+        }
+        
+        function startPerceptionRound() {
+            gameState.currentRound++;
+            gameState.roundCompleted = false;
+            
+            document.getElementById('current-round').textContent = gameState.currentRound;
+            document.getElementById('level3-feedback').textContent = '';
+            document.getElementById('start-round-btn').classList.add('hidden');
+            
+            // Countdown before showing grid
+            const countdownElement = document.getElementById('countdown');
+            countdownElement.classList.remove('hidden');
+            
+            let count = 3;
+            countdownElement.textContent = count;
+            
+            const countdownInterval = setInterval(() => {
+                count--;
+                countdownElement.textContent = count;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownElement.classList.add('hidden');
+                    showPerceptionGrid();
+                }
+            }, 1000);
+        }
+        
+        function showPerceptionGrid() {
+            const gridElement = document.getElementById('difference-grid');
+            gridElement.innerHTML = '';
+            
+            // Determine grid size based on difficulty
+            let gridSize, differenceType;
+            
+            // Sempre modo mais difícil: grid 8x8 e diferença de forma
+            gridSize = 8; // 8x8
+            differenceType = 'shape'; // Sempre diferença de forma
+            
+            // Choose random shape
+            const shapes = gameState.differenceShapes;
+            const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            // Choose random position for different one
+            const differentPos = Math.floor(Math.random() * (gridSize * gridSize));
+            
+            // Create grid
+            for (let i = 0; i < gridSize * gridSize; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'bg-gray-800 p-4 rounded-lg text-4xl flex items-center justify-center cursor-pointer hover:bg-gray-700 transition';
+                
+                if (i === differentPos) {
+                    // This is the different one
+                    cell.dataset.different = 'true';
+                    
+                    // Apply difference based on difficulty
+                    if (differenceType === 'size') {
+                        cell.textContent = randomShape;
+                        cell.style.transform = 'scale(1.3)';
+                        cell.style.color = getRandomColor();
+                    } else if (differenceType === 'rotation') {
+                        cell.textContent = randomShape;
+                        cell.style.transform = 'rotate(45deg)';
+                        cell.style.color = getRandomColor();
+                    } else { // shape
+                        let differentShape;
+                        if (randomShape === "▲") {
+                            differentShape = "▼";
+                        } else if (randomShape === "▼") {
+                            differentShape = "▲";
+                        } else if (randomShape === "◀") {
+                            differentShape = "▶";
+                        } else if (randomShape === "▶") {
+                            differentShape = "◀";
+                        } else if (randomShape === "◆") {
+                            differentShape = "★";
+                        } else if (randomShape === "★") {
+                            differentShape = "◆";
+                        } else {
+                            do {
+                                differentShape = shapes[Math.floor(Math.random() * shapes.length)];
+                            } while (differentShape === randomShape);
+                        }
+                        cell.textContent = differentShape;
+                        cell.style.color = getRandomColor();
+                    }
+                } else {
+                    cell.textContent = randomShape;
+                    cell.style.color = getRandomColor();
+                }
+                
+                cell.onclick = () => checkDifference(cell);
+                gridElement.appendChild(cell);
+            }
+            
+            // Set different grid layout based on size
+            gridElement.className = `grid gap-3 mb-8 transition-opacity grid-cols-${gridSize}`;
+            
+            // Start timer
+            gameState.startTime = performance.now();
+            startTimer();
+        }
+        
+        function getRandomColor() {
+            const colors = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        let timerInterval;
+        
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = (performance.now() - gameState.startTime) / 1000;
+                document.getElementById('timer').textContent = elapsed.toFixed(2);
+            }, 10);
+        }
+        
+        function checkDifference(cell) {
+            if (gameState.roundCompleted) return;
+            
+            clearInterval(timerInterval);
+            gameState.roundCompleted = true;
+            
+            const endTime = performance.now();
+            const timeTaken = (endTime - gameState.startTime) / 1000;
+            gameState.roundTimes.push(timeTaken);
+            gameState.totalTime += timeTaken;
+            
+            const feedbackElement = document.getElementById('level3-feedback');
+            
+            if (cell.dataset.different === 'true') {
+                // Correct
+                feedbackElement.textContent = `✅ Correto! Encontrado em ${timeTaken.toFixed(2)} segundos.`;
+                feedbackElement.className = "mb-6 text-lg font-bold text-green-500";
+                
+                // Visual feedback
+                cell.classList.add('bg-green-900', 'border-2', 'border-green-400', 'scale-110');
+                
+                // Update best time
+                if (timeTaken < gameState.bestTime) {
+                    gameState.bestTime = timeTaken;
+                    document.getElementById('best-time').textContent = gameState.bestTime.toFixed(2);
+                }
+                
+                // Play success sound
+                if (gameState.soundEnabled) {
+                    document.getElementById('correct-sound').play();
+                }
+            } else {
+                // Incorrect
+                feedbackElement.textContent = `❌ Errado! Tente novamente.`;
+                feedbackElement.className = "mb-6 text-lg font-bold text-red-500";
+                
+                // Visual feedback
+                cell.classList.add('bg-red-900', 'border-2', 'border-red-400', 'animate-pulse');
+                
+                // Play wrong sound
+                if (gameState.soundEnabled) {
+                    document.getElementById('wrong-sound').play();
+                }
+            }
+            
+            // Check if all rounds completed
+            if (gameState.currentRound >= gameState.differenceRounds) {
+                completePerceptionGame();
+            } else {
+                setTimeout(() => {
+                    feedbackElement.textContent = '';
+                    startPerceptionRound();
+                }, 1500);
+            }
+        }
+        
+        function completePerceptionGame() {
+            document.getElementById('level3-complete').classList.remove('hidden');
+            
+            const avgTime = (gameState.totalTime / gameState.differenceRounds).toFixed(2);
+            document.getElementById('final-time').textContent = avgTime;
+            document.getElementById('perception-score').textContent = calculatePerceptionScore(avgTime);
+            
+            // Save stats
+            gameState.stats.level3.bestTime = Math.min(gameState.stats.level3.bestTime, avgTime);
+            gameState.stats.level3.avgTime = gameState.totalTime / gameState.differenceRounds;
+            gameState.stats.level3.score = calculatePerceptionScore(avgTime);
+            
+            // Give XP based on performance
+            let xpEarned = 30;
+            if (avgTime < 3) xpEarned += 10;
+            else if (avgTime < 5) xpEarned += 5;
+            
+            gameState.xp += xpEarned;
+            updateXpBar();
+            
+            // Render time chart
+            renderTimeChart();
+            saveGameData();
+            
+            if (gameState.soundEnabled) {
+                document.getElementById('level-complete').play();
+            }
+        }
+        
+        function calculatePerceptionScore(avgTime) {
+            const maxScore = 1000;
+            const minScore = 100;
+            const maxTime = 10; // seconds for worst score
+            
+            // Calculate score (faster = higher score)
+            let score = maxScore - ((Math.min(avgTime, maxTime) / maxTime) * (maxScore - minScore));
+            return Math.round(score);
+        }
+        
+        function renderTimeChart() {
+            const ctx = document.getElementById('time-chart').getContext('2d');
+            
+            // Ensure Chart.js is loaded - in a real app you would include the library
+            if (typeof Chart === 'undefined') {
+                console.log("Chart.js not loaded");
+                return;
+            }
+            
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: gameState.differenceRounds}, (_, i) => `Round ${i+1}`),
+                    datasets: [{
+                        label: 'Tempo (s)',
+                        data: gameState.roundTimes,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#9CA3AF'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // ######################
+        // FINAL SCREEN
+        // ######################
+        
+        function showResult() {
+            hideAllScreens();
+            
+            // Update with current state
+            document.getElementById('final-screen').classList.remove('hidden');
+            document.getElementById('final-screen').classList.add('fade-in');
+            
+            // Random psychological term
+            const terms = Object.keys(gameState.psychologyTerms);
+            const randomTerm = terms[Math.floor(Math.random() * terms.length)];
+            
+            document.getElementById('psychology-word').textContent = randomTerm;
+            
+            // Add definition as a tooltip or subtitle
+            const definitionElement = document.createElement('div');
+            definitionElement.className = 'text-lg italic text-gray-300 mt-2';
+            definitionElement.textContent = gameState.psychologyTerms[randomTerm];
+            document.getElementById('psychology-word').parentElement.appendChild(definitionElement);
+            
+            // Update summary data
+            document.getElementById('summary-score1').textContent = gameState.stats.level1.bestScore;
+            document.getElementById('summary-attempts').textContent = gameState.stats.level2.bestAttempts;
+            document.getElementById('summary-time').textContent = gameState.stats.level3.avgTime.toFixed(2);
+            
+            // Set achievement
+            document.getElementById('achievement').textContent = gameState.achievements.length > 0 ? 
+                gameState.achievements[gameState.achievements.length - 1] : "Novato";
+            
+            // Update XP bar
+            updateXpBar();
+            
+            // Generate insights based on performance
+            generateInsights();
+        }
+        
+        function generateInsights() {
+            const insights = [];
+            
+            // Stroop test insights
+            if (gameState.stats.level1.accuracy > 0.8) {
+                insights.push("Seu controle inibitório está acima da média para sua faixa etária");
+            } else if (gameState.stats.level1.accuracy > 0.6) {
+                insights.push("Seu controle inibitório está na média");
+            } else {
+                insights.push("Área para melhorar: controle inibitório");
+            }
+            
+            // Memory test insights
+            if (gameState.stats.level2.efficiency > 80) {
+                insights.push("Você demonstrou excelente memória espacial");
+            } else if (gameState.stats.level2.efficiency > 60) {
+                insights.push("Sua memória espacial está na média");
+            } else {
+                insights.push("Área para melhorar: memória espacial");
+            }
+            
+            // Perception test insights
+            if (gameState.stats.level3.avgTime < 3) {
+                insights.push("Sua velocidade de processamento visual é excepcional");
+            } else if (gameState.stats.level3.avgTime < 5) {
+                insights.push("Sua percepção visual está na média");
+            } else {
+                insights.push("Área para melhorar: velocidade de processamento visual");
+            }
+            
+            // General tip
+            insights.push("Praticar 10 minutos diários pode melhorar seu desempenho em 23%");
+            
+            // Update insights display
+            const insightsContainer = document.getElementById('insights');
+            insightsContainer.innerHTML = insights.map(insight => 
+                `<div class="mb-2"><i class="fas fa-${insights.indexOf(insight) < 3 ? 'check-circle text-green-500' : 'lightbulb text-blue-400'} mr-2"></i> ${insight}</div>`
+            ).join('');
+        }
+        
+        function shareResults() {
+            // In a real app, this would use the Web Share API or social media SDKs
+            alert("No navegador, você pode compartilhar seus resultados nas redes sociais!\nPontuação: " + gameState.stats.level1.bestScore);
+        }
+        
+        function restartGame() {
+            hideAllScreens();
+            document.getElementById('start-screen').classList.remove('hidden');
+            
+            // Reset some game state
+            gameState.currentLevel = 0;
+            gameState.level1Score = 0;
+            
+            // Update global progress
+            updateGlobalProgress();
+        }
+        
+        // Helper functions
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function showLessons(level) {
+            // In a full app, this would show educational content about cognitive functions
+            alert(`Informações sobre o nível ${level}\n\nEste exercício desenvolve suas habilidades de...`);
+        }
+        
+        function showMemoryPatterns() {
+            // In a full app, this would show memory techniques
+            alert("Dicas para melhorar sua memória:\n\n1. Tente criar uma história com os símbolos\n2. Associe cada símbolo a algo familiar\n3. Agrupe símbolos semelhantes");
+        }
+        
+        function showPerceptionTips() {
+            // In a full app, this would show visual perception tips
+            alert("Dicas para percepção visual:\n\n1. Varra a grade sistematicamente\n2. Foque nas diferenças de forma, depois cor\n3. Pratique regularmente para melhorar sua velocidade");
+        }
+        
+        // Initialize game when page loads
+        window.onload = function() {
+            initGame();
+            
+            // Add service worker registration for PWA in a real app
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            }
+        };
+    </script>
+    
+    <!-- Include Chart.js in a real app -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+</body>
+</html>

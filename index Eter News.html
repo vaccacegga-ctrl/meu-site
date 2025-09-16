@@ -1,0 +1,3651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eter News</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+      
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+<meta name="theme-color" content=" #000000">
+
+
+  </head>
+    
+    
+
+    
+    
+    
+    
+    <style>
+    
+       
+
+
+
+
+
+
+       * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        body {
+            background: url('lofi.jpg');
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0); /* Fundo transparente */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%; /* Reduzir o padding */
+            backdrop-filter: blur(25px);
+    width: 100%; /* Adicione esta linha */
+    height: 70px; /* Altura reduzida */
+    z-index: 1000; /* Adicione esta linha */
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduzir o espaço entre logo e texto */
+        }
+
+        .logo h1 {
+            font-size: 30px; /* Tamanho da fonte reduzido */
+        }
+
+        .navigation {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto; /* Move a navegação para a direita */
+        }
+
+        .navigation li {
+            list-style-type: none;
+        }
+
+        .navigation li a {
+            text-decoration: none;
+            font-size: 12px; /* Tamanho da fonte reduzido */
+            font-weight: 600;
+            padding: 5px 10px; /* Reduzir o padding */
+            border-radius: 50px; /* Bordas arredondadas */
+            transition: 150ms;
+        }
+
+        .navigation li a:hover {
+            background: #4a4a4a;
+        }
+
+        /* Oculta os itens de navegação "Cardápio" e "Contagem" em telas maiores */
+.navigation .responsive-only {
+    display: none; /* Esconde por padrão */
+}
+
+/* Exibe os itens de navegação "Cardápio" e "Contagem" em telas menores */
+@media screen and (max-width: 952px) {
+    .navigation .responsive-only {
+        display: block; /* Exibe em telas menores */
+    }
+}
+
+        input {
+            display: none;
+        }
+
+        .menu {
+            display: none;
+        }
+
+
+
+
+
+
+
+
+
+
+        
+        @media screen and (max-width: 952px) {
+    .navigation {
+        position: absolute;
+        top: 70px;
+        flex-direction: column;
+        align-items: center; /* Centraliza os itens */
+        gap: 20px; /* Espaçamento entre os itens */
+        background: rgba(0, 0, 0, 0.65);
+        width: 100%;
+        right: 0;
+        padding: 0; /* Remova o padding */
+        margin: 0; /* Remova a margin */
+        display: none; /* Esconda o menu */
+        text-align: center; /* Centraliza o texto da lista */
+    }
+
+    input:checked ~ .navigation {
+        display: block; /* Exiba o menu */
+        padding: 20px 0; /* Adicione padding */
+    }
+
+    .navigation li {
+        font-size: 18px; /* Aumenta o tamanho da fonte */
+        margin: 20px 0; /* Aumenta o espaçamento vertical entre os itens */
+    }
+
+    .navigation li a {
+        padding: 10px 20px; /* Aumenta o padding para mais espaço */
+        display: block; /* Faz o link ocupar toda a largura do item da lista */
+    }
+}
+
+
+
+
+
+
+
+.menu {
+    display: none; /* Esconde o botão hamburguer por padrão */
+}
+
+@media screen and (max-width: 952px) {
+    .menu {
+        display: block; /* Exibe o botão hamburguer apenas em telas menores */
+        width: 50px; /* Largura do botão hamburguer */
+    }
+}
+    .menu label {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .x-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .line-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .x-icon {
+        display: block;
+    }
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #111;
+            color: #FFFFFF;
+        }
+
+        /* Header */
+        header {
+    background-color: transparent; /* Torna o cabeçalho transparente */
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    position: absolute; /* Adicione esta linha */
+    width: 100%; /* Adicione esta linha */
+    z-index: 1000; /* Adicione esta linha */
+}
+        .hamburger {
+            color: #FFFFFF;
+            font-size: 1.5rem; /* Tamanho do ícone do menu */
+            text-decoration: none; /* Remove sublinhado */
+            margin-right: auto; /* Empurra a logo para o centro */
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: center; /* Centraliza a logo */
+            flex: 1; /* Permite que a logo ocupe o espaço restante */
+        }
+
+        .menu {
+            margin-left: auto; /* Alinha o menu à direita */
+        }
+
+        .menu a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Menu Suspenso */
+        .dropdown {
+            display: none; /* Esconde o menu por padrão */
+            position: fixed; /* Fixa o menu na tela */
+            top: 0; /* Alinha ao topo */
+            left: 0; /* Alinha à esquerda */
+            width: 100%; /* Largura total */
+            height: 100%; /* Altura total */
+            background-color: rgba(34, 34, 34, 0.95); /* Fundo escuro com transparência */
+            z-index: 1000; /* Garante que o menu fique acima de outros elementos */
+            flex-direction: column; /* Coloca os itens em coluna */
+            align-items: center; /* Centraliza os itens */
+            justify-content: center; /* Centraliza verticalmente */
+        }
+
+        .dropdown a {
+            display: block; /* Faz cada item ocupar toda a largura */
+            padding: 1rem; /* Espaçamento interno */
+            color: #FFFFFF; /* Cor do texto */
+            text-decoration: none; /* Remove sublinhado */
+            font-size: 1.5rem; /* Tamanho do texto */
+            width: 100%; /* Largura total */
+            text-align: center; /* Centraliza o texto */
+        }
+
+        .dropdown a:hover {
+            background-color: #919191; /* Cor ao passar o mouse */
+        }
+
+        .close-menu {
+            position: absolute; /* Posiciona o botão de fechar */
+            top: 1rem; /* Distância do topo */
+            right: 1rem; /* Distância da direita */
+            font-size: 1.5rem; /* Tamanho do ícone */
+            color: #FFFFFF; /* Cor do ícone */
+            cursor: pointer; /* Muda o cursor para indicar que é clicável */
+        }
+
+        /* Hero Section */
+        .hero {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://quintinews.wordpress.com/wp-content/uploads/2012/05/imagem-085.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* Ticker */
+        .ticker {
+            background-color:#212121;
+            padding: 1rem;
+            overflow: hidden;
+            
+        }
+
+        .ticker p {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+      
+
+        .containerint {
+           
+            width: 100%;
+            max-width: 1040px;
+            margin: auto;
+            background-color: rgb(0, 0, 0);
+            margin-top: 20px; /* Add margin to separate from the slideshow */
+
+        }
+
+        .rightside {
+            width: 275px;
+            min-height: 200px;
+            background-color: rgb(154, 154, 154);
+            float: right;
+            margin-left: 12px;
+
+        }
+
+        
+
+        .leftside {
+            width: 753px;
+            float: left;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        .widget {
+            background-color: rgb(0, 0, 0);
+            border: 1px solid rgb(77, 77, 77);
+            margin-bottom: 15px;
+            
+        }
+
+        .widget_titulo {
+            height: 30px;
+            background-color: #494949;
+            border-bottom: 1px solid rgb(255, 255, 255);
+            line-height: 30px;
+            padding-left: 4px;
+        }
+
+        .widget_conteudo {
+            text-align: center;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .noticia_item {
+            font-size: 14px;
+            margin: 0px 10px;
+            padding: 10px 0px;
+            text-align: left;
+            border-bottom: 1px solid grey;
+        }
+
+        .noticia_item a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+        }
+
+        .slideshow {
+            height: 335px;
+            background-color: #CCC;
+            overflow: hidden; /* Tudo que não estiver dentro da div slideshow não será mostrado */
+            margin-bottom: 20px;
+            
+        }
+
+        .slideshow_area {
+            width: 3012px; /* 5 vezes a largura do slide */
+            height: 335px;
+            transition: all 1s linear;
+        }
+
+        .slide {
+            height: 335px;
+            float: left;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .slide_info {
+            height: 70px;
+            background-image: url('../images/slideshow_bg.png');
+            background-size: 70px;
+            background: linear-gradient(rgba(255,255,255,0), rgba(0,0,0,1));
+            margin-top: 265px;
+        }
+
+        .slide_info_titulo {
+            font-size: 20px;
+            color: white;
+            padding-top: 15px;
+            padding-left: 20px;
+        }
+
+        .slide_info_subtitulo {
+            font-size: 13px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .slide_bolinhas {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            padding: 5px;
+        }
+
+        .bolinha {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 5px;
+            cursor: pointer; /* Aparecer o cursor ao passar o mouse */
+            border-radius: 10px;
+            background-color: rgb(100, 100, 100);
+        }
+
+        .noticiaarea1 {
+            width: 430px;
+            float: left;
+        }
+
+        .noticiaarea2 {
+            width: 321px;
+            float: left;
+        }
+
+        .noticiaitem {
+            text-align: left;
+            height: 88px;
+            margin-top: 7px;
+            margin-bottom: 15px;
+        }
+
+        .noticiaimg {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgb(255, 255, 255);
+            padding: 3px;
+            float: left;
+        }
+
+        .noticiatitulo {
+            margin-left: 6px;
+            font-size: 16px;
+            float: left;
+            width: 226px;
+        }
+
+        .noticiainfo {
+            width: 220px;
+            font-size: 12px;
+            margin-left: 6px;
+            margin-top: 5px;
+            color: #999;
+            float: left;
+        }
+
+        .noticiabig {
+            margin-left: 10px;
+        }
+
+        .noticiabig .noticiaimg {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiaimg img {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiatitulo {
+            width: 384px;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .noticiabig .noticiainfo {
+            width: 392px;
+            margin-bottom: 5px;
+        }
+
+        .menumobile {
+            display: none;
+        }
+
+
+
+
+
+
+        
+        @media only screen and (min-width: 906px) and (max-width: 1057px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 890px;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .leftside {
+                width: 603px;
+            }
+
+            .noticiaarea1 {
+                width: 280px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 250px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 250px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 250px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (min-width: 783px) and (max-width: 906px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 768px;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+            }
+
+            .noticiaarea1 {
+                width: 445px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 415px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 415px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 415px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (max-width: 783px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 320px;
+            }
+
+            .topoleft {
+                display: none;
+            }
+
+            .toporight {
+                width: 100%;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .menu ul {
+                display: none;
+                position: absolute;
+                background-color: red;
+                z-index: 10;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            .menu li {
+                float: none;
+                height: auto;
+            }
+
+            .menu li img {
+                display: none;
+            }
+
+            .submenu {
+                width: 220px;
+                position: static;
+                display: block;
+            }
+
+            .submenu div {
+                width: 210px;
+            }
+
+            .menuint li {
+                width: 200px;
+            }
+
+            .menumobile {
+                display: block;
+            }
+
+            .ultimasnoticias {
+                display: none;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+                margin-top: 10px;
+            }
+
+            .noticiaarea1 {
+                height: auto;
+                width: 320px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 290px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 290px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 290px;
+                font-size: 25px;
+            }
+
+            .noticiabig .noticiainfo {
+                width: 290px;
+            }
+
+            .noticiaarea2 {
+                width: 300px;
+                margin: auto;
+                float: none;
+                clear: both;
+                padding-top: 20px;
+            }
+
+            .noticiaitem {
+                clear: both;
+            }
+
+            .noticiatitulo {
+                width: 206px;
+            }
+
+            .noticiainfo {
+                width: 206px;
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
+            
+        }
+    </style>
+
+
+
+<style>
+    .logo {
+        display: flex;
+        align-items: center; /* Alinha o logo e o texto horizontalmente */
+        gap: 10px; /* Espaço entre o logo e o texto */
+        margin-top: 30px; /* Aumenta o valor para descer mais */
+    }
+
+    .logo img {
+        height: 50px; /* Ajusta a altura do logo */
+    }
+
+    .logo h1 {
+        font-size: 30px; /* Tamanho do texto */
+        color: white; /* Cor do texto */
+        text-align: center; /* Centraliza o texto */
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        var slideItem = 0;
+
+        window.onload = function() {
+            setInterval(passarSlide, 3000);
+            var slidewidth = document.getElementById("slideshow").offsetWidth;
+            var objs = document.getElementsByClassName("slide");
+
+            for (var i = 0; i <= 3; i++) {
+                objs[i].style.width = slidewidth + "px";
+            }
+
+            document.getElementsByClassName("bolinha")[0].style.backgroundColor = "blue";
+        }
+
+        function passarSlide() {
+            var slidewidth = document.getElementById("slideshow").offsetWidth;
+            var objs2 = document.getElementsByClassName("bolinha");
+
+            if (slideItem === 0) {
+                document.getElementsByClassName("slideshow_area")[0].style.marginLeft = "-" + (slidewidth * slideItem) + "px";
+                objs2[0].style.backgroundColor = "gray";
+                objs2[1].style.backgroundColor = "white";
+                objs2[2].style.backgroundColor = "white";
+                objs2[3].style.backgroundColor = "white";
+                slideItem++;
+            } else if (slideItem === 1) {
+                document.getElementsByClassName("slideshow_area")[0].style.marginLeft = "-" + (slidewidth * slideItem) + "px";
+                objs2[0].style.backgroundColor = "white";
+                objs2[1].style.backgroundColor = "gray";
+                objs2[2].style.backgroundColor = "white";
+                objs2[3].style.backgroundColor = "white";
+                slideItem++;
+            } else if (slideItem === 2) {
+                document.getElementsByClassName("slideshow_area")[0].style.marginLeft = "-" + (slidewidth * slideItem) + "px";
+                objs2[0].style.backgroundColor = "white";
+                objs2[1].style.backgroundColor = "white";
+                objs2[2].style.backgroundColor = "gray";
+                objs2[3].style.backgroundColor = "white";
+                slideItem++;
+            } else if (slideItem === 3) {
+                document.getElementsByClassName("slideshow_area")[0].style.marginLeft = "-" + (slidewidth * slideItem) + "px";
+                objs2[0].style.backgroundColor = "white";
+                objs2[1].style.backgroundColor = "white";
+                objs2[2].style.backgroundColor = "white";
+                objs2[3].style.backgroundColor = "gray";
+                slideItem = 0;
+            }
+        }
+
+        function mudarSlide(pos) {
+            slideItem = pos;
+            var slidewidth = document.getElementById("slideshow").offsetWidth;
+            document.getElementsByClassName("slideshow_area")[0].style.marginLeft = "-" + (slidewidth * slideItem) + "px";
+        }
+
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            if (menu.style.display == 'none' || menu.style.display == '') {
+                menu.style.display = "block";
+            } else {
+                menu.style.display = "none";
+            }
+        }
+    </script>
+</head>
+
+
+
+
+
+
+
+
+
+<body>
+
+
+
+
+
+    <!-- Tela de introdução -->
+    <div id="intro">
+        <img src="https://i.ibb.co/nMBmz1hF/ee55f30604f0.png" alt="Minha Logo" id="logo_intro">
+    </div>
+
+
+
+    
+    <script>
+
+
+
+
+// Verifica se a introdução já foi exibida
+if (!localStorage.getItem('introShown')) {
+    // Se não foi exibida, mostra a introdução
+    setTimeout(() => {
+        document.getElementById("intro").style.opacity = "0";
+        
+        // Após 1s do fade-out, esconde a intro e mostra o site
+        setTimeout(() => {
+            document.getElementById("intro").style.display = "none";
+            document.getElementById("conteudo").style.display = "block";
+        }, 1000);
+    }, 2000);
+
+    // Marca que a introdução foi exibida
+    localStorage.setItem('introShown', 'true');
+} else {
+    // Se já foi exibida, mostra o conteúdo imediatamente
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+}
+
+
+
+
+
+        // Espera a animação da logo (2s) e começa a esconder a intro
+        setTimeout(() => {
+            document.getElementById("intro").style.opacity = "0";
+            
+            // Após 1s do fade-out, esconde a intro e mostra o site
+            setTimeout(() => {
+                document.getElementById("intro").style.display = "none";
+                document.getElementById("conteudo").style.display = "block";
+            }, 1000);
+        }, 2000);
+    </script>
+
+
+
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://i.ibb.co/39Bkx3KJ/20250322-195214.png" alt="Logo" style="height: 50px;"> <!-- Ajustar a altura do logo -->
+                <h1>ETER NEWS</h1>
+            </div>
+            <input type="checkbox" id="checkbox">
+            <div class="menu">
+                <label for="checkbox"></label>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="line-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25
+    
+                    h16.5" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="x-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <ul class="navigation">
+                <li><a href="Área de Estudo.html">Estudos</a></li>
+                <li><a href="Avisos eter.html">Avisos</a></li>
+                 <li><a href="+ETER.html">+Eter</a></li>
+                <li><a href="esportes EterNews.html">Esportes</a></li>
+                 <li><a href="Sobre Nos.html">Sobre Nós</a></li>
+                <li><a href="CONTAGEM.html">Agenda</a></li>
+                <li><a href="Historia da Eter.html">Historia</a></li>
+                <li><a href="Bem-estar.html">Bem-Estar</a></li>
+                                 <li><a href="jogos.html">Jogos</a></li>
+
+
+                <li class="responsive-only"><a href="#" id="cardapio-link">Cardápio</a></li>
+              
+
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title">Últimas Notícias do Dia</h1>
+    </section>
+
+
+
+
+   <div class="ticker">
+    <p>
+        BREAKING: 
+        Seminário de Educação Física da FAETEC | 
+        Saúde Mental e Educação Inclusiva | 
+        Workshop de Regência na Baden Powell | 
+        Inteligência Artificial na Rio Innovation Week | 
+        Aula inaugural da FAETEC Quintino | 
+        Formatura de 300 alunos na FAETEC | 
+        Feira de Ciências | 
+        Alunos da ETER brilham na OBMEP | 
+        Semana Cultural movimenta a ETER República | 
+        Reunião de alinhamento na FAETEC | 
+        Reforma na ETE República | 
+        Projetos da ETER na Semana Rural | 
+        Dia Temático na ETE República | 
+        Semana de Enfermagem na ETER
+    </p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <main>
+
+
+
+    
+
+    <div class="container">
+        <div class="containerint">
+            <div class="leftside">
+                <div class="slideshow" id="slideshow">
+                    <div class="slide_bolinhas">
+                        <div class="bolinha" onclick="mudarSlide(0)"></div>
+                        <div class="bolinha" onclick="mudarSlide(1)"></div>
+                        <div class="bolinha" onclick="mudarSlide(2)"></div>
+                        <div class="bolinha" onclick="mudarSlide(3)"></div>
+                    </div>
+
+                    <div class="slideshow_area">
+                        <div class="slide" style="background-image: url('LOGOS/noticia\ protesto\ da\ faetecs.jpeg');">
+                            <div class="slide_info">
+                                <div class="slide_info_titulo">Ato unificado das FAETECs</div>
+                                <div class="slide_info_subtitulo">O Movimento Ápice representou os alunos da ETE República no ato das FAETECs, destacando a união estudantil e a luta por melhorias na educação.</div>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('LOGOS/ETER\ na\ Rio\ Innovation\ Week.jpeg');">
+                            <div class="slide_info">
+                                <div class="slide_info_titulo">Faetec na Rio Innovation Week</div>
+                                <div class="slide_info_subtitulo">O CM da ETER apresentou projetos inovadores dos alunos na Rio Innovation Week e participou do lançamento do livro "FAETEC na Rio Innovation Week".</div>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('LOGOS/noticia\ Entre\ Sabores\ e\ Culturas.jpeg');">
+                            <div class="slide_info">
+                                <div class="slide_info_titulo"> Eter participa da atividade "Entre Sabores e Culturas"</div>
+                                <div class="slide_info_subtitulo">A ETER esteve na atividade "Entre Sabores e Culturas", com degustação de comidas, música e rodas de conversa com migrantes empreendedores da América Latina.</div>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('LOGOS/imagem\ frente\ faetec.jpeg');">
+                            <div class="slide_info">
+                                <div class="slide_info_titulo">Formulário de faltas circula entre alunos da Faetec</div>
+                                <div class="slide_info_subtitulo">Documento passou a ser usado para justificar ausências por tiroteios; Fundação nega autorização e suspende uso imediato</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget_titulo">NOTICIAS</div>
+                    <div class="widget_conteudo">
+                        <div class="noticiaarea1">
+                            <div class="noticiaitem noticiabig">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/imagem noticia scct.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo">Feira de Ciências </div>
+                                <div class="noticiainfo">A escola promoveu sua Feira de Ciências, com projetos de robótica, energia renovável, reciclagem e tecnologia. O evento destacou a criatividade e dedicação dos alunos.</div>
+                            </div>
+                        </div>
+
+                        <div class="noticiaarea2">
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="https://imgs.search.brave.com/FCIOjhpPn4ycEO3dEAk5mWo_VxZqi8N33qM9y_Ruy1o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2NkL2I1/L2YwL2NkYjVmMDRh/ODM2OGE3MDIyZGJm/OTUwMGMyYzA2ODk5/LmpwZw" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo">Alunos da ETER brilham na OBMEP</div>
+                                <div class="noticiainfo">Estudantes ganharam medalhas e menções honrosas em matemática.</div>
+                            </div>
+
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="https://www.faetec.rj.gov.br/images/artigos/FAETEC_Feira_Republica_15_10_2015_3.JPG" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo"> Semana Cultural movimenta a ETER República</div>
+                                <div class="noticiainfo">Escola teve apresentações de música, dança, teatro e artes.</div>
+                            </div>
+
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/noticia reuniao presidente.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo">Reunião de alinhamento na FAETEC</div>
+                                <div class="noticiainfo"> O presidente da FAETEC, Alexandre Valle, reuniu equipes para alinhar projetos de melhoria e inovação na educação.</div>
+                            </div>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget_titulo">NOTICIAS</div>
+                    <div class="widget_conteudo">
+                        <div class="noticiaarea1">
+                            <div class="noticiaitem noticiabig">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/reforma faetec.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo">Reforma na ETE República</div>
+                                <div class="noticiainfo"> A ETE República, em Quintino, passa por reforma da FAETEC, com investimento de R$ 10,4 milhões, para modernizar a unidade.</div>
+                            </div>
+                        </div>
+
+                        <div class="noticiaarea2">
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/noticia Semana Rural.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo">Projetos da ETER na Semana Rural</div>
+                                <div class="noticiainfo"> Os projetos da ETER participaram da Semana Rural 2025 da UFRRJ, com aprendizado, trocas e muita animação.</div>
+                            </div>
+
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/noticia Dia Temático.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo"> Dia Temático na ETE República</div>
+                                <div class="noticiainfo">A ETE República realizou seu primeiro Dia Temático de 2025, com o tema Desenho Animado e muita diversão para os alunos.</div>
+                            </div>
+
+                            <div class="noticiaitem">
+                                <div class="noticiaimg">
+                                    <img src="LOGOS/noticia Semana de Enfermagem.jpeg" alt="Noticia" width="80" height="80">
+                                </div>
+                                <div class="noticiatitulo"> Semana de Enfermagem na ETER</div>
+                                <div class="noticiainfo">A ETER abriu a Semana de Enfermagem com palestras, show musical e confraternização com lanches da Hotelaria.</div>
+                            </div>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rightside">
+                <div class="widget">
+                    <div class="widget_titulo" style="width: 270px">SOCIAL</div>
+                    <div class="widget_conteudo">
+                        <a href="https://www.instagram.com/eter_news/"><img src="LOGOS/logo instagram.jpeg" alt="instagram" width="26" height="26"></a>
+                        <a href="https://x.com/Eter_News?t=UPmY4BzpO-I4j1eXA9PR1w&s=08"><img src="https://encrypted-tbn2.gstatic.com/faviconV2?url=https://twitter.com&client=VFE&size=64&type=FAVICON&fallback_opts=TYPE,SIZE,URL&nfrp=2" alt="Twitter" width="26" height="26"></a>
+                        <a href="https://www.tiktok.com/@eter.news?_t=ZM-8zg8lxcSgVk&_r=1"><img src="https://thumbs.dreamstime.com/b/%C3%ADcone-do-aplicativo-de-m%C3%ADdia-social-tiktok-ilustra%C3%A7%C3%A3o-vetor-forma-quadrada-269930887.jpg" alt="Tiktok" width="26" height="26"></a>
+
+                    </div>
+                </div>
+
+               <div class="widget">
+                        <div class="widget_titulo">ULTIMAS NOTICIAS</div>
+                        <div class="widget_conteudo">
+                            <div class="noticia_item">
+                                <a href="#ultimas-noticias-section">Confira as novidades da FAETEC! Fique por dentro dos principais acontecimentos da nossa instituição. Seminários, oficinas, projetos e conquistas que mostram a força da educação pública. Clique e leia a notícia completa para saber mais sobre cada detalhe!</a>
+                            </div>
+                            <div class="noticia_item">
+                                <a href="#pontos-criticos-section">Conheça os pontos críticos da ETER A realidade da escola enfrenta sérios desafios: infraestrutura comprometida, laboratórios sem recursos, internet instável e riscos à segurança. Além disso, faltam apoio psicológico, inclusão adequada e um diálogo efetivo com a comunidade. Clique e leia a notícia completa para entender os problemas e suas consequências.</a>
+                            </div>
+                            <div class="noticia_item">
+                                <a href="#videos-section">Descubra os cursos da Faetec em vídeo Acompanhe histórias inspiradoras, conheça a estrutura das unidades e veja como os cursos transformam vidas e abrem portas para o mercado de trabalho. Clique e assista aos vídeos sobre as oportunidades que a Faetec oferece.</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="widget">
+                    <div class="widget_titulo">EVENTO</div>
+                    <div class="widget_conteudo">
+                        <img src="LOGOS/scct evento.jpeg" alt="Banner" width="273">
+                    </div>
+                </div>
+                <div class="widget">
+                    <div class="widget_titulo">EVENTO</div>
+                    <div class="widget_conteudo">
+                        <img src="LOGOS/educacao inclusiva.jpeg" alt="Banner" width="273">
+                    </div>
+                </div>
+                <div class="widget">
+                    <div class="widget_titulo">EVENTO</div>
+                    <div class="widget_conteudo">
+                        <img src="LOGOS/sefe evento.jpeg" alt="Banner" width="273">
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        
+        
+           
+            
+                <div class="containerint">
+                    <div class="leftside">
+                        <div class="widget apostilas-widget"> <!-- Nova classe específica para a coluna de apostilas -->
+                            <div class="widget_titulo">Apostilas</div>
+                            <div class="widget_conteudo">
+                               
+
+
+                                <div class="apostilas-grid">
+                                    <a href="https://drive.google.com/file/d/14b1ufxOF0M5jVIvSVLj9Fd0q7ZjE9baq/view"><img src="https://i.ibb.co/HDtx3xTd/20250908-140415.jpg" alt="INFORMÁTICA"></a>
+                                    <a href="https://sites.google.com/eter.faetec.rj.gov.br/eter/eletr%C3%B4nica"><img src="https://i.ibb.co/S4Kdpsgn/20250908-140232.jpg" alt="ELETRÔNICA"></a>
+                                    <a href="https://sites.google.com/eter.faetec.rj.gov.br/eter/telecom"><img src="https://i.ibb.co/Hf2pPtmB/20250908-140119.jpg" alt="TELECOMUNICAÇÕES"></a>
+                                    <a href="https://drive.google.com/file/d/1bHIEfeeaTM3hTIKJ_KgSMztzn26xdpV_/view"><img src="https://i.ibb.co/jZjh3q0T/20250908-135957.jpg" alt="MECÂNICA INDUSTRIAL"></a>
+                                    <a href="https://drive.google.com/file/d/1I-9adprvBGkfO8VFw4TL-13yp74IR1Sq/view"><img src="https://i.ibb.co/W4YVVqhY/20250908-140922.jpg" alt="ENFERMAGEM"></a>
+                                    <a href="https://sites.google.com/eter.faetec.rj.gov.br/eter/prodjogos"><img src="https://i.ibb.co/wFBQHpDS/20250908-140759.jpg" alt="PRODUÇÃO DE JOGOS DIGITAIS "></a>
+                                    <a href="https://sites.google.com/eter.faetec.rj.gov.br/eter/prodmoda"><img src="https://i.ibb.co/BHw4nJSL/20250908-140633.jpg" alt="REDE DE COMPUTADORES"></a>
+                                    <a href="https://drive.google.com/file/d/1SycITHZ5nrKBV_ek098meWe0rFAQlYx4/view"><img src="https://i.ibb.co/dw7Pb45W/20250908-140512.jpg" alt="PRODUÇÃO DE MODA"></a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                
+
+
+
+
+                    
+               
+
+
+
+
+
+
+
+
+
+
+       
+
+
+                  
+                
+
+
+
+
+
+
+
+
+                    <div class="rightside">
+                        <div class="widget countdown-widget"> <!-- Nova classe específica para a coluna de contagem regressiva -->
+                            <div class="widget_titulo">Contagem Regressiva</div> <!-- Título estilizado -->
+                            <div class="widget_conteudo">
+                                <!-- 1ª Semana de Provas -->
+                                <div class="countdown">
+                                    <h3>1ª Semana de Provas</h3>
+                                    <h4>24 de Abril - 2025</h4> <!-- Subtítulo adicionado -->
+                                    <div id="countdown-timer-1">
+                                        <div class="time-box">
+                                            <span id="days1">00</span>
+                                            <div class="label">dias</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="hours1">00</span>
+                                            <div class="label">horas</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="minutes1">00</span>
+                                            <div class="label">min</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="seconds1">00</span>
+                                            <div class="label">seg</div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- 2ª Semana de Provas -->
+                                <div class="countdown">
+                                    <h3>2ª Semana de Provas</h3>
+                                    <h4>18 de Agosto - 2025</h4> <!-- Subtítulo adicionado -->
+                                    <div id="countdown-timer-2">
+                                        <div class="time-box">
+                                            <span id="days2">00</span>
+                                            <div class="label">dias</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="hours2">00</span>
+                                            <div class="label">horas</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="minutes2">00</span>
+                                            <div class="label">min</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="seconds2">00</span>
+                                            <div class="label">seg</div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- 3ª Semana de Provas -->
+                                <div class="countdown">
+                                    <h3>3ª Semana de Provas</h3>
+                                    <h4>06 de Novembro - 2025</h4> <!-- Subtítulo adicionado -->
+                                    <div id="countdown-timer-3">
+                                        <div class="time-box">
+                                            <span id="days3">00</span>
+                                            <div class="label">dias</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="hours3">00</span>
+                                            <div class="label">horas</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="minutes3">00</span>
+                                            <div class="label">min</div>
+                                        </div>
+                                        <div class="time-box">
+                                            <span id="seconds3">00</span>
+                                            <div class="label">seg</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+
+                            
+                        </div>
+
+
+
+
+
+
+
+
+                        
+
+
+
+
+                        
+
+                        
+                    </div>
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="widget propaganda-widget"> <!-- Nova coluna de propaganda -->
+                        <div class="widget_conteudo">
+                            <a href="https://www.instagram.com/eter_news/" target="_blank">
+                                <img src="https://i.ibb.co/jkxkzyf6/6a22ee152a24.png" alt="Publicidade" style="width: 100%; max-width: 100%;">
+                            </a>
+                        </div>
+                    </div>
+                    
+
+
+
+
+
+
+
+
+
+
+<a id="videos-section" style="display: block; position: relative; top: -80px; visibility: hidden;"></a>
+
+                    <div class="containerint">
+                        <div class="leftside">
+                            <div class="widget apostilas-widget"> <!-- Nova classe específica para a coluna de apostilas -->
+                                <div class="widget_titulo">Videos</div>
+                                <div class="widget_conteudo">
+                                    <div class="card-group">
+                                        <div class="card">
+                                            <img src="LOGOS/video janine projetos.jpeg" alt="Singapore">
+                                            <div class="layer"></div>
+                                            <div class="info">
+                                                <h1>Projetos da ETE 2025</h1>
+                                                <p>A ETE República desenvolve projetos diversos, com alguns oferecendo bolsa pelo programa Jovens Talentos da FAPERJ.</p>
+                                                <button onclick="window.open('https://www.instagram.com/reel/DGLvwQCuZD1/?igsh=MWN1MmRtZW4ya2hhYg==')">Assistir</button>
+                                            </div>
+                                        </div>
+                                        <div class="card">
+                                            <img src="LOGOS/video Produção de Moda.jpeg" alt="New York">
+                                            <div class="layer"></div>
+                                            <div class="info">
+                                                <h1>Curso de Produção de Moda na FAETEC</h1>
+                                                <p> O curso de Produção de Moda da FAETEC é gratuito, integrado ao ensino médio e ensina moda, artesanato e empreendedorismo.</p>
+                                                <button onclick="window.open('https://www.instagram.com/reel/DK14BrwuqjI/?igsh=cDJpbzJwMDUweW9y')">Assistir</button>
+                                            </div>
+                                        </div>
+                                        <div class="card">
+                                            <img src="LOGOS/video Teatro.jpeg" alt="New York">
+                                            <div class="layer"></div>
+                                            <div class="info">
+                                                <h1>Escola de Teatro da FAETEC Quintino</h1>
+                                                <p>A FAETEC Quintino oferece cursos de teatro e Visualidades Cênicas, como cenografia, figurino, iluminação e contação de histórias.</p>
+                                                <button onclick="window.open('https://www.instagram.com/reel/DMK7XqIOQNs/?igsh=YXN2NHMwbDBwM2J1')">Assistir</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+
+                   
+            
+              
+
+                        <div class="rightside">
+                            <div class="widget countdown-widget"> <!-- Nova classe específica para a coluna de contagem regressiva -->
+                                <div class="widget_titulo"></div> <!-- Título estilizado -->
+                                <div class="widget_conteudo">
+
+
+                                    
+
+
+
+
+
+                                    <div class="imagem_info">
+                                        <div class="imagem_info_container">
+                                            <img src="LOGOS/processo seletivo 1.jpeg" alt="Imagem Informativa" />
+                                             </div>
+                                    </div>
+                                </div>
+
+                                <div class="imagem_info">
+                                    <div class="imagem_info_container">
+                                        <img src="LOGOS/processo seletivo 2.jpeg" alt="Imagem Informativa" />
+                                       </div>
+                                </div>
+                            </div>
+
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a id="ultimas-noticias-section" style="display: block; position: relative; top: -80px; visibility: hidden;"></a>
+
+<div class="containerint">
+    <div class="leftside"> 
+        <div class="widget ultimas-noticias-widget">
+            <div class="widget_titulo">Últimas Notícias</div>
+            <div class="widget_conteudo">
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/SEMINRIOESPORTE_SET2025.jpeg" alt="Notícia 1">
+                    </div>
+                    <div class="noticiatitulo">Seminário de Educação Física da FAETEC</div>
+                    <div class="noticiainfo">A FAETEC promoveu seminário sobre violências no esporte e na escola.</div>
+                </div>
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/SeminarioInclusao_20243.jpeg" alt="Notícia 2">
+                    </div>
+                    <div class="noticiatitulo">Saúde Mental e Educação Inclusiva</div>
+                    <div class="noticiainfo">Seminário da FAETEC destacou a saúde mental no ambiente escolar.</div>
+                </div>
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/WORKSHOPQUINTINO_AGOSTO2025.2.jpg" alt="Notícia 3">
+                    </div>
+                    <div class="noticiatitulo">Workshop de Regência na Baden Powell</div>
+                    <div class="noticiainfo">Maestro Marcelo Palhares ministrou workshop de regência na FAETEC Quintino.</div>
+                </div>
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/PALESTRAGUANABARA_AGOSTO2025.jpeg" alt="Notícia 4">
+                    </div>
+                    <div class="noticiatitulo">Inteligência Artificial na Rio Innovation Week</div>
+                    <div class="noticiainfo">Professores da FAETEC debateram IA na educação e no trabalho.</div>
+                </div>
+
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/Aulainaugural1Quintino.JPG" alt="Notícia 5">
+                    </div>
+                    <div class="noticiatitulo">Aula inaugural da FAETEC Quintino</div>
+                    <div class="noticiainfo">Alunos iniciaram cursos com peça teatral e orientações acadêmicas.</div>
+                </div>
+
+
+                <div class="noticia_item">
+                    <div class="noticiaimg">
+                        <img src="https://www.faetec.rj.gov.br/images/artigos/pdf/Desup/ENEM/20182/Errata3QuadroVagasISERJ.pdf/formaturaquintino_julho20251.jpeg" alt="Notícia 6">
+                    </div>
+                    <div class="noticiatitulo">Formatura de 300 alunos na FAETEC</div>
+                    <div class="noticiainfo">FAETEC Quintino celebrou a formatura de mais de 300 estudantes.</div>
+                </div>
+
+
+
+               
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="rightside">
+        <div class="widget cardapio-widget">
+            <div class="widget_titulo">Cardápio</div>
+            <div class="widget_conteudo">
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">26/02/2025 (4ª feira)</div>
+                        <div class="cardapio_comida"><strong>Arroz parboilizado/feijão preto</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">27/02/2025 (5ª feira)</div>
+                        <div class="cardapio_comida"><strong>Isca de filé de frango/Panaché de legumes</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">28/02/2025 (6ª feira)</div>
+                        <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">03/03/2025 (2ª feira)</div>
+                        <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">04/03/2025 (3ª feira)</div>
+                        <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">05/03/2025 (4ª feira)</div>
+                        <div class="cardapio_comida"><strong>CARNAVAL - QUARTA DE CINZAS</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">06/03/2025 (5ª feira)</div>
+                        <div class="cardapio_comida"><strong>Arroz parboilizado/feijão preto</strong></div>
+                    </div>
+                </div>
+                <div class="cardapio_item">
+                    <div class="cardapio_info">
+                        <div class="cardapio_data">07/03/2025 (6ª feira)</div>
+                        <div class="cardapio_comida"><strong>Atum refogado com azeitonas/salada de feijão fradinho à campanha</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="containerint">
+    <div class="full-width-column">
+        <div class="centerside">
+            <div class="widget guias-referencias-widget">
+                <div class="widget_titulo">Guias e Referências</div>
+                <div class="widget_conteudo">
+                    <div class="coluna faetec-coluna">
+                        <h3 class="titulo-coluna">FAETEC</h3>
+                        <div class="link_item">
+                            <a href="https://chat.whatsapp.com/L5xBgqWg1781bivEXrhqEm?fbclid=PAY2xjawJEOV9leHRuA2FlbQIxMAABpkAIWvF112sD4ZV7uDEZSAGAZgIi6sjyDSqIsCv6vRnWsyWdN6P6y_r_jQ_aem__dQ3Hs0lZy2hFmTG8n_FvA" target="_blank">Grupo dos Siris</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://chat.whatsapp.com/GjWfP83sG5eB9LHAZIae8M" target="_blank">Chat Geral</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://sites.google.com/eter.faetec.rj.gov.br/eter/" target="_blank">Eter</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.faetec.rj.gov.br/" target="_blank">Faetec</a>
+                        </div>
+                    </div>
+                    <div class="coluna transporte-coluna">
+                        <h3 class="titulo-coluna">Transporte</h3>
+                        <div class="link_item">
+                            <a href="https://jae.com.br/gratuidade/estudantes-e-universitarios/?fbclid=PAY2xjawJEGT9leHRuA2FlbQIxMAABppedOcbwnDiP7or1-hIFTAC3ABUuMsuaSvvNZcbF9faTNVkDMKTN1HedMg_aem_16RW849zkKntNlTxmerstQ" target="_blank">Jae Gratuidade</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.supervia.com.br/canal-do-cliente/gratuidade/" target="_blank">Supervia Gratuidade</a>
+                        </div>
+
+                        <div class="link_item">
+                            <a href="https://www.riocardmais.com.br/gratuidade" target="_blank">Riocard gratuidade</a>
+                        </div>
+
+
+                    </div>
+                    <div class="coluna links-uteis-coluna">
+                        <h3 class="titulo-coluna">Links Úteis</h3>
+                        <div class="link_item">
+                            <a href="https://www.gov.br/mec/pt-br/pe-de-meia" target="_blank"> Pé-de-Meia</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://edu.google.com/intl/ALL_br/workspace-for-education/products/classroom/" target="_blank"> Google Classroom</a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.gov.br/pt-br" target="_blank">Gov.br</a>
+                        </div>
+                        <!-- Adicione mais links úteis conforme necessário -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="widget propaganda-widget"> <!-- Nova coluna de propaganda -->
+        <div class="banner-propaganda">
+            <a href="https://www.instagram.com/eter_news/" target="_blank">
+                <img src="https://i.ibb.co/jkxkzyf6/6a22ee152a24.png" alt="Banner de Propaganda">
+            </a>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a id="pontos-criticos-section" style="display: block; position: relative; top: -80px; visibility: hidden;"></a>
+
+<div class="containerint">
+    <div class="centerside">
+        <div class="widget pontos-criticos-widget">
+            <div class="widget_titulo">Pontos Críticos da ETER</div>
+            <div class="widget_conteudo">
+                <div class="noticia_area">
+                    <div class="noticia_coluna">
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia sala alagada.jpeg" alt="Notícia 1">
+                            </div>
+                            <div class="noticiatitulo">Infraestrutura precária</div>
+                            <div class="noticiainfo">Salas alagadas, goteiras e janelas quebradas prejudicam alunos e funcionários.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia falta de manutencao.jpeg" alt="Notícia 2">
+                            </div>
+                            <div class="noticiatitulo">Falta de manutenção</div>
+                            <div class="noticiainfo">Ausência de manutenção preventiva causa infiltrações e danos em instalações.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia computador nao funciona.jpeg" alt="Notícia 3">
+                            </div>
+                            <div class="noticiatitulo">Escassez de materiais</div>
+                            <div class="noticiainfo">Laboratórios e salas enfrentam falta de equipamentos e recursos pedagógicos.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia internet.jpeg" alt="Notícia 4">
+                            </div>
+                            <div class="noticiatitulo">Problemas tecnológicos</div>
+                            <div class="noticiainfo">Internet instável e equipamentos insuficientes limitam ensino digital.</div>
+                        </div>
+                    </div>
+                    <div class="noticia_coluna">
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia seguranca.jpeg" alt="Notícia 5">
+                            </div>
+                            <div class="noticiatitulo">Segurança</div>
+                            <div class="noticiainfo">Violência na região compromete a segurança de alunos e funcionários.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/psi melhor index.jpeg" alt="Notícia 6">
+                            </div>
+                            <div class="noticiatitulo">Apoio psicossocial insuficiente</div>
+                            <div class="noticiainfo">Falta acompanhamento psicológico e orientação educacional para alunos.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia inclusao.jpeg" alt="Notícia 7">
+                            </div>
+                            <div class="noticiatitulo">Inclusão limitada</div>
+                            <div class="noticiainfo">Alunos com deficiência não têm adaptações adequadas para participação plena.</div>
+                        </div>
+                        <div class="noticia_item">
+                            <div class="noticiaimg">
+                                <img src="LOGOS/noticia falta de comunicacao.jpeg" alt="Notícia 8">
+                            </div>
+                            <div class="noticiatitulo">Comunicação deficiente</div>
+                            <div class="noticiainfo">Gestão escolar mantém diálogo fraco com a comunidade, dificultando resolução de problemas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="containerint">
+    <div class="centerside">
+        <div class="widget faq-widget">
+            <div class="widget_titulo">Perguntas Frequentes (FAQ)</div>
+            <div class="widget_conteudo">
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(0)">
+                        <span>1. Quais cursos a FAETEC Quintino oferece?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-0">
+                       Cursos técnicos, profissionalizantes e livres em áreas como informática, administração, saúde, moda, esportes e cultura.
+                    </div>
+                </div>
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(1)">
+                        <span>2. Como posso me inscrever nos cursos?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-1">
+                      As inscrições são feitas pelo site oficial da FAETEC durante os períodos divulgados nos editais.
+                    </div>
+                </div>
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(2)">
+                        <span>3. Quais são os horários de funcionamento?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-2">
+                        Segunda a sexta: 7h às 22h | Sábado: 7h às 20h. Pode variar conforme o curso.
+                    </div>
+                </div>
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(3)">
+                        <span>4. A escola oferece apoio a alunos com deficiência?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-3">
+Sim, com salas de recursos, intérpretes de Libras, material em Braille e profissionais especializados.
+                    </div>
+                </div>
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(4)">
+                        <span>5. Quais atividades extracurriculares estão disponíveis?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-4">
+Esportes, oficinas culturais (teatro, dança, música) e eventos educativos para integração e desenvolvimento dos alunos.
+                    </div>
+                </div>
+                <div class="faq_item">
+                    <div class="faq_question" onclick="toggleAnswer(5)">
+                        <span>6. Como posso entrar em contato?</span>
+                        <span class="faq_arrow">▼</span>
+                    </div>
+                    <div class="faq_answer" id="answer-5">
+Telefone: (21) 2333-5700 | Instagram: @cvtquintinofaetec | Endereço: Rua Clarimundo de Melo, 847 - Quintino Bocaiúva, RJ.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Popup de Contagem Regressiva -->
+<div id="countdownModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('countdownModal')">&times;</span>
+        <h2>Contagem Regressiva</h2>
+        <div class="countdown">
+            <div class="countdown-item">
+                <h3>1ª Semana de Provas</h3>
+                <h4>24 de Abril - 2025</h4>
+                <div id="countdown-timer-1">
+                    <div class="time-box">
+                        <span id="days1">00</span>
+                        <div class="label">dias</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours1">00</span>
+                        <div class="label">horas</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes1">00</span>
+                        <div class="label">min</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds1">00</span>
+                        <div class="label">seg</div>
+                    </div>
+                </div>
+            </div>
+            <div class="countdown-item">
+                <h3>2ª Semana de Provas</h3>
+                <h4>18 de Agosto - 2025</h4>
+                <div id="countdown-timer-2">
+                    <div class="time-box">
+                        <span id="days2">00</span>
+                        <div class="label">dias</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours2">00</span>
+                        <div class="label">horas</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes2">00</span>
+                        <div class="label">min</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds2">00</span>
+                        <div class="label">seg</div>
+                    </div>
+                </div>
+            </div>
+            <div class="countdown-item">
+                <h3>3ª Semana de Provas</h3>
+                <h4>06 de Novembro - 2025</h4>
+                <div id="countdown-timer-3">
+                    <div class="time-box">
+                        <span id="days3">00</span>
+                        <div class="label">dias</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours3">00</span>
+                        <div class="label">horas</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes3">00</span>
+                        <div class="label">min</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds3">00</span>
+                        <div class="label">seg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- Popup de Cardápio -->
+<div id="cardapioModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('cardapioModal')">&times;</span>
+        <h2>Cardápio</h2>
+        <div class="widget_conteudo">
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">26/02/2025 (4ª feira)</div>
+                    <div class="cardapio_comida"><strong>Arroz parboilizado/feijão preto</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">27/02/2025 (5ª feira)</div>
+                    <div class="cardapio_comida"><strong>Isca de filé de frango/Panaché de legumes</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">28/02/2025 (6ª feira)</div>
+                    <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">03/03/2025 (2ª feira)</div>
+                    <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">04/03/2025 (3ª feira)</div>
+                    <div class="cardapio_comida"><strong>CARNAVAL - PONTO FACULTATIVO</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">05/03/2025 (4ª feira)</div>
+                    <div class="cardapio_comida"><strong>CARNAVAL - QUARTA DE CINZAS</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">06/03/2025 (5ª feira)</div>
+                    <div class="cardapio_comida"><strong>Arroz parboilizado/feijão preto</strong></div>
+                </div>
+            </div>
+            <div class="cardapio_item">
+                <div class="cardapio_info">
+                    <div class="cardapio_data">07/03/2025 (6ª feira)</div>
+                    <div class="cardapio_comida"><strong>Atum refogado com azeitonas/salada de feijão fradinho à campanha</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body> <footer>
+    <div class="row">
+        <div class="col">
+            <img src="https://i.ibb.co/gL0Z997g/20250324-003205.png" class="logo" alt="">
+            <p>A plataforma da ETER República mantém alunos e a comunidade escolar atualizados sobre notícias, eventos e oportunidades em tempo real, facilitando o acesso a informações e garantindo que ninguém perca eventos ou chances profissionais.</p>
+        </div>
+        <div class="col">
+            <h3>Contato <div class="underline"><span></span></div></h3>
+            <p>Entra em</p>
+            <p>Contato e</p>
+            <p>Envie suas Sugestões</p>
+            <p  class="email-contact">
+                <a href="mailto:Eternews.com.br@gmail.com" class="email-link">
+                    <i class="far fa-envelope"></i> Eternews.com.br@gmail.com
+                </a></p>
+            
+        </div>
+        <div class="col">
+            <h3>Links  <div class="underline"><span></span></div></h3>
+            <ul>
+                <li><a href="index Eter news.html">Home</a></li>
+                <li><a href="Sobre Nos.html">Sobre nos</a></li>
+                <li><a href="Avisos eter.html">Avisos</a></li>
+                <li><a href="CONTAGEM.html">Agenda</a></li>
+                <li><a href="+ETER.html"></a>+Eter</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Sugestões <div class="underline"><span></span></div></h3>
+          
+           <p class="social-icons" style="display: flex; gap: 10px;">
+             <a href="https://www.instagram.com/eter_news/" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-instagram"></i>
+     </a>
+     <a href="https://www.tiktok.com/@eter.news?_t=ZM-8zg8lxcSgVk&_r=1" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-tiktok"></i>
+     </a>
+     <a href=" https://x.com/Eter_News?t=UPmY4BzpO-I4j1eXA9PR1w&s=08" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-twitter"></i>
+     </a>
+    
+   </p>
+   
+        </div>
+        </div>
+    </div>
+    
+
+
+
+    <hr>
+   
+
+</footer>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    
+                    <script>
+                        // Função para iniciar a contagem regressiva
+
+                        
+                        function startCountdown(countdownDate, dayId, hourId, minuteId, secondId, timerId) {
+                            const x = setInterval(function() {
+                                const now = new Date().getTime();
+                                const distance = countdownDate - now;
+                    
+                                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    
+                                document.getElementById(dayId).innerHTML = days;
+                                document.getElementById(hourId).innerHTML = hours;
+                                document.getElementById(minuteId).innerHTML = minutes;
+                                document.getElementById(secondId).innerHTML = seconds;
+                    
+                                if (distance < 0) {
+                                    clearInterval(x);
+                                    document.getElementById(timerId).innerHTML = "A SEMANA DE PROVAS COMEÇOU!";
+                                }
+                            }, 1000);
+                        }
+                    
+                        // Definindo as datas de contagem regressiva
+                        startCountdown(new Date("April 24, 2025 00:00:00").getTime(), "days1", "hours1", "minutes1", "seconds1", "countdown-timer-1");
+                        startCountdown(new Date("August 18, 2025 00:00:00").getTime(), "days2", "hours2", "minutes2", "seconds2", "countdown-timer-2");
+                        startCountdown(new Date("November 06, 2025 00:00:00").getTime(), "days3", "hours3", "minutes3", "seconds3", "countdown-timer-3");
+                   
+                   
+                   </script>
+
+            
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    
+
+
+
+
+<script>
+
+function toggleAnswer(index) {
+    const answer = document.getElementById(`answer-${index}`);
+    const faqItem = answer.parentElement;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none"; // Esconde a resposta
+        faqItem.classList.remove('active'); // Remove a classe ativa
+    } else {
+        answer.style.display = "block"; // Exibe a resposta
+        faqItem.classList.add('active'); // Adiciona a classe ativa
+    }
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+<script>
+
+// Função para abrir o modal
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = "block";
+}
+
+// Função para fechar o modal
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = "none";
+}
+
+// Adicionando eventos de clique ao menu
+document.querySelector('#countdown-link').addEventListener('click', function(event) {
+    event.preventDefault(); // Previne o comportamento padrão do link
+    document.getElementById('countdownModal').style.display = 'block'; // Abre o popup de contagem regressiva
+});
+
+document.querySelector('#cardapio-link').addEventListener('click', function(event) {
+    event.preventDefault(); // Previne o comportamento padrão do link
+    document.getElementById('cardapioModal').style.display = 'block'; // Abre o popup de cardápio
+});
+
+
+
+
+
+
+
+
+
+
+
+
+// Adicionando eventos de clique ao botão de fechar
+document.querySelector('.close').addEventListener('click', function(event) {
+    event.preventDefault(); // Previne o comportamento padrão do link
+    document.getElementById('countdownModal').style.display = 'none'; // Fecha o popup de contagem regressiva
+    document.getElementById('cardapioModal').style.display = 'none'; // Fecha o popup de cardápio
+});
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+                    <style>
+                        .time-box {
+                            display: inline-block; /* Exibe os elementos em linha */
+                            margin: 0 10px; /* Espaçamento entre os boxes */
+                            text-align: center; /* Centraliza o texto dentro do box */
+                        }
+                    
+                        .time-box span {
+                            display: block; /* Faz o número ocupar uma linha inteira */
+                            font-size: 1.9rem; /* Tamanho da fonte do número */
+                            font-weight: bold; /* Negrito para o número */
+                            color: #ffffff; /* Cor do número */
+                        }
+                    
+                        .label {
+                            font-size: 1rem; /* Tamanho da fonte da label */
+                            color: #ffffff; /* Cor da label */
+                        }
+                    
+                        .countdown-widget {
+                            margin-bottom: 20px; /* Espaçamento entre widgets */
+                            background-color: #000000; /* Cor de fundo do widget */
+                            padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+                        }
+                    
+                        .widget_titulo {
+                            height: 30px;
+                            background-color: #909090; /* Cor de fundo do título */
+                            border-bottom: 1px solid rgb(255, 255, 255);
+                            line-height: 30px;
+                            padding-left: 4px;
+                            color: #FFFFFF; /* Cor do texto do título */
+                        }
+                    
+                        .countdown {
+                            margin-bottom: 15px; /* Espaçamento entre cada contagem regressiva */
+                            padding: 10px; /* Espaçamento interno */
+                            background-color: #000000; /* Cor de fundo para cada contagem regressiva */
+                            border: 1px solid #ccc; /* Borda ao redor da contagem regressiva */
+                            border-radius: 5px; /* Bordas arredondadas */
+                            color: #fff; /* Cor do texto */
+                            text-align: center; /* Centraliza o texto */
+                            width: 100%; /* Largura total para a borda */
+                            max-width: 300px; /* Largura máxima para manter a organização */
+                        }
+                    
+                        .countdown h3 {
+                            margin-bottom: 5px;  /* Espaçamento abaixo do título do evento */
+                            font-size: 1.2rem; /* Tamanho da fonte do título */
+                        }
+                            .countdown h4 {
+                            margin-bottom: 5px;  /* Espaçamento abaixo do subtítulo do evento */
+                            font-size: 1rem; /* Tamanho da fonte do subtítulo */
+                            color: #adadad;
+                        }
+                    </style>
+
+
+
+
+
+
+
+
+
+
+
+                <style>
+                  .apostilas-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.apostilas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    gap: 10px; /* Espaçamento entre as apostilas */
+    padding: 10px; /* Espaçamento interno */
+}
+.apostilas-grid a {
+    display: block; /* Garante que o link ocupe toda a área da célula */
+    overflow: hidden; /* Esconde qualquer conteúdo que ultrapasse a área do link */
+    transition: transform 0.3s ease; /* Transição suave para a transformação */
+}
+
+.apostilas-grid a img {
+    width: 100%; /* Largura total da célula */
+    height: auto; /* Altura automática para manter a proporção */
+    border: 1px solid #ccc; /* Borda ao redor da imagem */
+    border-radius: 5px; /* Bordas arredondadas */
+    max-height: 100px; /* Altura máxima para as imagens */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+    transition: transform 0.3s ease; /* Transição suave para a imagem */
+}
+
+/* Efeito de hover na imagem */
+.apostilas-grid a:hover img {
+    transform: scale(1.1); /* Aumenta a imagem ao passar o mouse */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .apostilas-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em telas menores */
+        gap: 5px; /* Espaçamento reduzido entre as apostilas em telas menores */
+    }
+
+    .apostilas-grid a img {
+        max-height: 80px; /* Altura máxima reduzida para as imagens em telas menores */
+    }
+}
+
+                
+                    .widget_titulo {
+                        height: 30px;
+                        background-color: #494949;
+                        border-bottom: 1px solid rgb(255, 255, 255);
+                        line-height: 30px;
+                        padding-left: 4px;
+                        color: #FFFFFF; /* Cor do texto do título */
+                    }
+                
+                    .countdown {
+                        margin-bottom: 20px;
+                        padding: 10px;
+                        background-color: #222;
+                        color: #fff;
+                        border-radius: 5px;
+                    }
+                
+                    .countdown-timer {
+                        font-size: 1.5rem;
+                        font-weight: bold;
+                    }
+                </style>
+
+
+<style>
+.imagem_info {
+    width: 250px; /* Largura fixa para a imagem */
+    margin: 10px auto; /* Diminui a margem para centralizar a imagem */
+    position: relative; /* Para posicionar o texto sobre a imagem */
+}
+
+.imagem_info img {
+    width: 100%; /* A imagem ocupa toda a largura do contêiner */
+    height: auto; /* Mantém a proporção da imagem */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+    display: block; /* Garante que a imagem seja tratada como um bloco */
+    margin: 0 auto; /* Centraliza a imagem */
+}
+
+.imagem_info_titulo,
+.imagem_info_subtitulo {
+    position: absolute; /* Para posicionar o texto sobre a imagem */
+    left: 10px; /* Distância da esquerda */
+    color: white; /* Cor do texto */
+    padding: 2px; /* Diminui o espaçamento interno */
+    text-shadow: 
+        1px 1px 0 rgba(0, 0, 0, 0.5), /* Sombra leve */
+        2px 2px 0 rgba(0, 0, 0, 0.4), /* Sombra média */
+        3px 3px 0 rgba(0, 0, 0, 0.3), /* Sombra mais escura */
+        4px 4px 0 rgba(0, 0, 0, 0.2); /* Sombra mais suave */
+}
+
+.imagem_info_titulo {
+    bottom: 20px; /* Diminui a distância do fundo */
+    font-size: 14px; /* Diminui o tamanho da fonte do título */
+    font-weight: bold; /* Negrito */
+}
+
+.imagem_info_subtitulo {
+    bottom: 5px; /* Diminui a distância do fundo */
+    font-size: 10px; /* Diminui o tamanho da fonte da descrição */
+}
+</style>
+
+
+
+
+
+
+<style>
+
+.propaganda-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 5px; /* Reduz o padding para diminuir a altura */
+    max-height: 150px; /* Define uma altura máxima para a coluna de propaganda */
+    overflow: hidden; /* Esconde qualquer conteúdo que ultrapasse a altura máxima */
+    text-align: center; /* Centraliza o conteúdo dentro do widget */
+}
+
+.propaganda-widget img {
+    max-height: 100%; /* Garante que a imagem não ultrapasse a altura do widget */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+    display: inline-block; /* Permite que a imagem seja centralizada */
+}
+
+</style>
+
+
+<style>
+.card-group {
+    display: flex;
+   gap: 13px; /* Espaçamento entre os cards */
+}
+
+.card {
+    width: 225px; /* Largura fixa do card */
+    height: 400px; /* Altura fixa do card */
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%; /* A imagem ocupa toda a largura do card */
+    height: 100%; /* A imagem ocupa toda a altura do card */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+}
+
+.card .layer {
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 75%;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card .info {
+    position: absolute;
+    bottom: -50%;
+    padding: 15px;
+    opacity: 0;
+    transition: 0.5s bottom, 1.75s opacity;
+}
+
+.info p {
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.info button {
+    background: #9e9e9e;
+    border: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.card {
+    width: 225px; /* Largura fixa do card em telas maiores */
+    height: 400px; /* Altura fixa do card em telas maiores */
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, filter 0.3s ease; /* Transições suaves para transformações e filtros */
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%; /* A imagem ocupa toda a largura do card */
+    height: 100%; /* A imagem ocupa toda a altura do card */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+    transition: transform 0.3s ease; /* Transição suave para a imagem */
+}
+
+.card:hover {
+    transform: scale(1.1); /* Aumenta o tamanho do card ao passar o mouse */
+}
+
+.card:hover > img {
+    transform: scale(1.1); /* Aumenta a imagem ao passar o mouse */
+}
+
+.card:hover > .layer {
+    opacity: 1; /* Torna a camada visível ao passar o mouse */
+}
+
+.card:hover > .info {
+    bottom: 0; /* Move a informação para cima ao passar o mouse */
+    opacity: 1; /* Torna a informação visível ao passar o mouse */
+}
+
+/* Efeito de desfoque nos cards não-hover */
+.card-group:hover > .card:not(:hover) {
+    filter: blur(5px); /* Aplica desfoque aos cards que não estão sendo hoverados */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .card {
+        width: 170px; /* Largura ajustada para telas menores */
+        height: 250px; /* Altura ajustada para telas menores */
+    }
+
+    .info h1 {
+        font-size: 12px; /* Diminui o tamanho da fonte do título */
+    }
+
+    .info p {
+        font-size: 9px; /* Diminui o tamanho da fonte do texto na informação */
+    }
+
+    .info button {
+        padding: 5px 10px; /* Diminui o padding do botão */
+        font-size: 8px; /* Diminui o tamanho da fonte do botão */
+    }
+
+    .card:hover {
+        transform: scale(1.05); /* Reduz o efeito de escala em telas menores */
+    }
+
+    .card:hover > img {
+        transform: scale(1.05); /* Reduz o efeito de escala na imagem em telas menores */
+    }
+
+    .card-group:hover > .card:not(:hover) {
+        filter: none; /* Remove o desfoque em telas menores */
+    }
+    
+
+/* Efeito de desfoque nos cards não-hover */
+.card-group:hover > .card:not(:hover) {
+    filter: blur(5px); /* Aplica desfoque aos cards que não estão sendo hoverados */
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+
+<style>
+
+.ultimas-noticias-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.noticia_item {
+    display: flex; /* Usar flexbox para alinhar imagem e texto */
+    margin-bottom: 10px; /* Espaçamento entre as notícias */
+    border-bottom: 1px solid #ccc; /* Linha separadora */
+    padding: 5px 0; /* Espaçamento interno */
+}
+.noticiaimg img {
+    width: 80px; /* Largura padrão para as imagens */
+    height: 80px; /* Altura padrão para as imagens */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+}
+.cardapio-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.cardapio_item {
+    margin-bottom: 10px; /* Espaçamento entre os itens do cardápio */
+    border-bottom: 1px solid #ccc; /* Linha separadora */
+    padding: 5px 0; /* Espaçamento interno */
+}
+
+.cardapio_info {
+    color: #FFFFFF; /* Cor do texto */
+}
+
+.cardapio_data {
+    font-size: 14px; /* Tamanho da fonte da data */
+    margin-bottom: 5px; /* Espaçamento abaixo da data */
+}
+
+.cardapio_comida {
+    font-size: 16px; /* Tamanho da fonte do nome da comida */
+}
+
+</style>
+
+
+<style>
+
+
+
+
+
+.full-width-column {
+    width: 100%; /* A coluna ocupa toda a largura disponível */
+    display: flex; /* Usar flexbox para alinhar o conteúdo */
+    justify-content: center; /* Centraliza o conteúdo dentro da coluna */
+}
+
+.centerside {
+    width: 100%; /* A largura da leftside é 100% para ocupar toda a coluna */
+}
+
+.guias-referencias-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.guias-referencias-widget .widget_conteudo {
+    display: flex; /* Usar flexbox para alinhar as colunas lado a lado */
+    justify-content: space-between; /* Espaçamento entre as colunas */
+    flex-wrap: wrap; /* Permite que as colunas se movam para a próxima linha se não houver espaço */
+}
+
+.guias-referencias-widget .coluna {
+    flex: 1; /* Cada coluna ocupa o mesmo espaço */
+    min-width: 200px; /* Largura mínima para cada coluna */
+    margin: 0 10px; /* Espaçamento entre as colunas */
+}
+
+.titulo-coluna {
+    color: #FFFFFF; /* Cor do texto do título */
+    font-size: 1.5rem; /* Tamanho da fonte do título */
+    margin-bottom: 10px; /* Espaçamento abaixo do título */
+    text-align: center; /* Centraliza o título */
+}
+
+.guias-referencias-widget .link_item {
+    margin-bottom: 10px; /* Espaçamento entre os links */
+    padding: 10px; /* Espaçamento interno */
+    background-color: #000; /* Cor de fundo da caixa */
+    border: 2px solid #fff; /* Borda branca */
+    border-radius: 5px; /* Bordas arredondadas */
+    transition: background-color 0.3s, transform 0.3s; /* Animação suave */
+}
+
+.guias-referencias-widget .link_item a {
+    color: #FFFFFF; /* Cor do texto do link */
+    text-decoration: none; /* Remove sublinhado */
+    display: block; /* Faz o link ocupar toda a área do item */
+    height: 100%; /* Garante que o link ocupe toda a altura da caixa */
+}
+
+.guias-referencias-widget .link_item:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Cor de fundo ao passar o mouse */
+    transform: scale(1.02); /* Leve aumento ao passar o mouse */
+}
+
+.guias-referencias-widget .link_item a:hover {
+    text-decoration: underline; /* Adiciona sublinhado ao passar o mouse */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .guias-referencias-widget .widget_conteudo {
+        flex-direction: column; /* Muda para coluna em telas menores */
+        align-items: center; /* Centraliza as colunas */
+    }
+
+    .guias-referencias-widget .coluna {
+        margin: 10px 0; /* Espaçamento vertical entre as colunas */
+        width: 100%; /* Cada coluna ocupa 100% da largura em telas menores */
+    }
+}
+
+
+
+
+
+
+</style>
+
+
+<style>
+
+.banner-propaganda { width: 100%; /* Garante que o contêiner do banner ocupe toda a largura disponível */ 
+text-align: center; /* Centraliza o banner */
+ margin: 1px 0; /* Espaçamento acima e abaixo do banner */
+ }
+
+.banner-propaganda img { width: 100%; /* Garante que a imagem ocupe toda a largura do contêiner */ 
+height: auto; /* Mantém a proporção da imagem */ 
+max-height: 300px; /* Define a altura máxima do banner */ 
+object-fit: cover; /* Mantém a proporção da imagem e cobre a área */ 
+display: block; /* Remove o espaço em branco abaixo da imagem */ }
+</style>
+
+
+<style>
+
+
+
+
+.pontos-criticos-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.noticia_area {
+    display: flex; /* Usar flexbox para alinhar as colunas lado a lado */
+    justify-content: space-between; /* Espaçamento entre as colunas */
+}
+
+.noticia_coluna {
+    flex: 1; /* Cada coluna ocupa o mesmo espaço */
+    margin-right: 10px; /* Espaçamento à direita da coluna esquerda */
+    max-width: 48%; /* Define uma largura máxima para as colunas */
+}
+
+.noticia_coluna:last-child {
+    margin-right: 0; /* Remove a margem da última coluna */
+}
+
+.noticia_item {
+    display: flex; /* Usar flexbox para alinhar imagem e texto */
+    margin-bottom: 10px; /* Espaçamento entre as notícias */
+    border-bottom: 1px solid #ccc; /* Linha separadora */
+    padding: 5px 0; /* Espaçamento interno */
+}
+
+.noticiaimg img {
+    width: 80px; /* Largura padrão para as imagens */
+    height: 80px; /* Altura padrão para as imagens */
+    object-fit: cover; /* Cobre a área da imagem sem distorcer */
+}
+
+.noticiatitulo {
+    font-size: 16px; /* Tamanho da fonte do título */
+    font-weight: bold; /* Negrito */
+    margin-left: 10px; /* Espaçamento à esquerda do título */
+}
+
+.noticiainfo {
+    font-size: 14px; /* Tamanho da fonte da descrição */
+    color: #999; /* Cor da descrição */
+    margin-left: 10px; /* Espaçamento à esquerda da descrição */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .noticia_area {
+        flex-direction: column; /* Muda para coluna em telas menores */
+    }
+
+    .noticia_coluna {
+        margin-right: 0; /* Remove a margem em telas menores */
+        max-width: 100%; /* Cada coluna ocupa 100% da largura em telas menores */
+    }
+}
+</style>
+
+
+
+<style>
+.faq-widget {
+    margin-bottom: 20px; /* Espaçamento entre widgets */
+    background-color: #000000; /* Cor de fundo do widget */
+    padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+}
+
+.faq_item {
+    margin-bottom: 15px; /* Espaçamento entre as perguntas */
+    border-bottom: 1px solid #fff; /* Linha separadora */
+    padding: 10px 0; /* Espaçamento interno */
+}
+
+.faq_question {
+    display: flex; /* Usar flexbox para alinhar a pergunta e a seta */
+    justify-content: space-between; /* Espaçamento entre a pergunta e a seta */
+    cursor: pointer; /* Muda o cursor para indicar que é clicável */
+    color: #FFFFFF; /* Cor do texto da pergunta */
+}
+
+.faq_answer {
+    display: none; /* Esconde a resposta por padrão */
+    margin-top: 5px; /* Espaçamento acima da resposta */
+    color: #CCCCCC; /* Cor do texto da resposta */
+}
+
+.faq_arrow {
+    margin-left: 10px; /* Espaçamento à esquerda da seta */
+    transition: transform 0.3s; /* Transição suave para a seta */
+}
+
+.faq_item.active .faq_arrow {
+    transform: rotate(180deg); /* Rotaciona a seta quando a resposta está visível */
+}
+</style>
+
+
+<style>
+
+/* Estilo do Modal */
+.modal {
+    display: none; /* Esconde o modal por padrão */
+    position: fixed; /* Fixa o modal na tela */
+    z-index: 1001; /* Garante que o modal fique acima de outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%; /* Largura total */
+    height: 100%; /* Altura total */
+    overflow: auto; /* Permite rolagem se necessário */
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro com opacidade */
+}
+
+/* Conteúdo do Modal */
+.modal-content {
+    background-color: #222; /* Cor de fundo do conteúdo do modal */
+    margin: 15% auto; /* Centraliza o modal */
+    padding: 20px; /* Espaçamento interno */
+    border: 1px solid #888; /* Borda do modal */
+    width: 80%; /* Largura do modal */
+    max-width: 600px; /* Largura máxima do modal */
+    color: white; /* Cor do texto */
+    text-align: center; /* Centraliza o texto */
+}
+
+/* Título do Modal */
+.modal-content h2 {
+    margin-bottom: 20px; /* Espaçamento abaixo do título */
+    font-size: 24px; /* Tamanho da fonte do título */
+    font-weight: bold; /* Negrito */
+}
+
+/* Conteúdo do Modal */
+.modal-content .widget_conteudo {
+    padding: 20px; /* Espaçamento interno */
+    border: 1px solid #ccc; /* Borda do conteúdo */
+    background-color: #333; /* Cor de fundo do conteúdo */
+}
+
+/* Botão de Fechar */
+.close {
+    color: #aaa; /* Cor do botão de fechar */
+    float: right; /* Alinha o botão à direita */
+    font-size: 28px; /* Tamanho do botão */
+    font-weight: bold; /* Negrito */
+}
+
+.close:hover,
+.close:focus {
+    color: white; /* Cor ao passar o mouse */
+    text-decoration: none; /* Remove sublinhado */
+    cursor: pointer; /* Muda o cursor para indicar que é clicável */
+}
+
+/* Estilo dos Contadores */
+.countdown {
+    margin-bottom: 20px; /* Espaçamento entre contadores */
+    text-align: center; /* Centraliza o texto */
+}
+
+.countdown-item {
+    margin: 10px 0; /* Espaçamento entre contadores */
+    padding: 10px; /* Espaçamento interno */
+    border: 1px solid #ccc; /* Borda do contador */
+    background-color: #333; /* Cor de fundo do contador */
+}
+
+.countdown-item h3 {
+    margin-bottom: 10px; /* Espaçamento abaixo do título */
+    font-size: 18px; /* Tamanho da fonte do título */
+    font-weight: bold; /* Negrito */
+}
+
+.time-box {
+    display: inline-block; /* Exibe os elementos em linha */
+    margin: 0 10px; /* Espaçamento entre os boxes */
+    text-align: center; /* Centraliza o texto dentro do box */
+}
+
+.time-box span {
+    display: block; /* Faz o número ocupar uma linha inteira */
+    font-size: 1.5rem; /* Tamanho da fonte do número */
+    font-weight: bold; /* Negrito para o número */
+    color: #ffffff; /* Cor do número */
+}
+
+.label {
+    font-size: 1rem; /* Tamanho da fonte da label */
+    color: #ffffff; /* Cor da label */
+}
+
+
+</style>
+
+<style>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+footer{
+    width: 100%;
+    bottom: 0;
+    background: linear-gradient(to right, #2e2e2e, #727272);
+    color: #fff;
+    padding: 100px 0 30px;
+    border-top-left-radius: 125px;
+    font-size: 13px;
+    line-height: 20px;
+}
+.row{
+    width: 85%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 25%;
+    padding: 10px;
+}
+.col:nth-child(2), .col:nth-child(3){
+    flex-basis: 15%;
+}
+.logo{
+    width: 80px;
+    margin-bottom: 30px;
+}
+.col h3{
+    width: fit-content;
+    margin-bottom: 40px;
+    position: relative;
+}
+.email-id{
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+}
+ul li{
+    list-style: none;
+    margin-bottom: 12px;
+}
+ul li a{
+   text-decoration: none;
+   color: #fff;
+}
+form{
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 50px;
+}
+form .far{
+    font-size: 18px;
+    margin-right: 10px;
+}
+form input{
+    width: 100%;
+    background: transparent;
+    color: #ccc;
+    border: 0;
+    outline: none;
+}
+form button{
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+form button .fas{
+    font-size: 16px;
+    color: #ccc;
+}
+.social-icons .fab{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    border: 1px solid #fff;
+    margin-right: 15px;
+    color: #3b3b3b;
+    background: #fff;
+    cursor: pointer;
+    transition: .5s;
+}
+.social-icons .fab:hover{
+    background: #000000;
+    color: #fff;
+    transform: translateY(-7px);
+}
+hr{
+    width: 90%;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    margin: 20px auto;
+}
+
+
+
+
+
+
+
+
+
+
+.contact-whatsapp {
+    text-align: center; /* Center the button */
+    margin: 20px 0; /* Add some margin */
+}
+
+.whatsapp-button {
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text vertically */
+    background-color: #000000; /* WhatsApp green color */
+    color: white; /* Text color */
+    padding: 10px 100px; /* Padding for the button */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s; /* Smooth transition */
+}
+
+.whatsapp-button:hover {
+    background-color: #3f3f3f; /* Darker green on hover */
+}
+
+.whatsapp-button i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.email-contact {
+    margin: 20px 0; /* Add some margin */
+    text-align: center; /* Center the email link */
+}
+
+.email-link {
+    color: #FFFFFF; /* Text color */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text vertically */
+    transition: color 0.3s; /* Smooth transition for color */
+
+
+
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+
+
+}
+
+.email-link:hover {
+    color: #ccc; /* Change color on hover */
+}
+
+.email-link i {
+    margin-right: 5px; /* Space between icon and text */
+
+
+
+
+
+    
+}
+
+
+
+
+
+
+.copyright{
+    text-align: center;
+}
+.underline{
+    width: 100%; height: 5px;
+    background: #767676;
+    border-radius: 3px;
+    position: absolute;
+    top: 25px; left: 0;
+    overflow: hidden;
+
+}
+.underline span{
+    width: 15px; height: 100%;
+    background: #fff;
+    border-radius: 3px;
+    position: absolute;
+    top: 0; left: 10px;
+    animation: moving 2s linear infinite;
+}
+@keyframes moving{
+    0%{
+        left: -20px;
+    }
+    100%{
+        left: 100%;
+    }
+}
+
+@media (max-width:700px){
+    footer{
+        bottom: unset;
+    }
+    .col{
+        flex-basis: 100%;
+
+    }
+    .col:nth-child(2), .col:nth-child(3){
+        flex-basis:100%;
+    }
+}
+</style>
+
+
+
+
+
+<style>
+
+
+ /* Tela preta cobrindo toda a tela */
+ #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out;
+        }
+
+        /* Configuração da logo */
+        #logo_intro {
+            width: 150px;
+            animation: logoAnim 2s ease-in-out forwards;
+        }
+
+        /* Animação da logo: Aparece, cresce e desaparece */
+        @keyframes logoAnim {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.2); }
+        }
+
+        /* Esconder conteúdo até a intro sumir */
+        #conteudo {
+            display: none;
+        }
+
+
+</style>
+
+
+
+<style>
+  .time-box span {
+    font-size: 18px; /* tamanho menor */
+    font-weight: bold;
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+    </main>
+    
+</body>
+
+
+</html>

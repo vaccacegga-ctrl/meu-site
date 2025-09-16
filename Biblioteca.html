@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+
+
+
+
+    
+    <meta name="viewport" content="width=device-width, 
+
+initial-scale=1.0">
+    <title>Eter News</title>
+
+    <link rel="preconnect" 
+
+href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" 
+
+crossorigin>
+    <link href="https://fonts.googleapis.com/css2?
+
+family=Inter:wght@400;600;700&display=swap" 
+
+rel="stylesheet">
+    
+    
+    <link rel="stylesheet" 
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-
+
+awesome/5.15.4/css/all.min.css"/>
+    
+    
+    
+      <!-- font-awesome -->
+      <link rel="stylesheet" 
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-
+
+awesome/5.15.4/css/all.min.css"/>
+      <!-- Page Icon -->
+      <link rel="shortcut icon" href="images/logo.png" 
+
+type="image/x-icon">
+      <link rel="stylesheet" href="style.css">
+
+
+
+
+<!-- Favicon para modo claro (ícone escuro) -->
+<link rel="icon" href="LOGOS/icon_EterNews-preto.ico" media="(prefers-color-scheme: light)" />
+
+<!-- Favicon para modo escuro (ícone claro) -->
+<link rel="icon" href="icon/icon_EterNews-branco.ico" media="(prefers-color-scheme: dark)" />
+
+
+
+
+      <meta name="theme-color" content=" #000000">
+
+
+
+
+
+
+  </head>
+    
+    
+    
+    
+    
+    
+    
+    <style>
+    
+       
+
+
+
+
+
+
+       * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        body {
+            background: url('lofi.jpg');
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0); /* Fundo 
+
+transparente */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%; /* Reduzir o padding */
+            backdrop-filter: blur(25px);
+    width: 100%; /* Adicione esta linha */
+    height: 70px; /* Altura reduzida */
+    z-index: 1000; /* Adicione esta linha */
+}
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Reduzir o espaço entre logo e 
+
+texto */
+        }
+
+        .logo h1 {
+            font-size: 30px; /* Tamanho da fonte reduzido 
+
+*/
+        }
+
+        .navigation {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto; /* Move a navegação para a 
+
+direita */
+        }
+
+        .navigation li {
+            list-style-type: none;
+        }
+
+        .navigation li a {
+            text-decoration: none;
+            font-size: 12px; /* Tamanho da fonte reduzido 
+
+*/
+            font-weight: 600;
+            padding: 5px 10px; /* Reduzir o padding */
+            border-radius: 50px; /* Bordas arredondadas */
+            transition: 150ms;
+        }
+
+        .navigation li a:hover {
+            background: #4a4a4a;
+        }
+
+        input {
+            display: none;
+        }
+
+        .menu {
+            display: none;
+        }
+
+
+
+
+
+
+
+
+
+
+        
+        @media screen and (max-width: 952px) {
+    .navigation {
+        position: absolute;
+        top: 70px;
+        flex-direction: column;
+        align-items: center; /* Centraliza os itens */
+        gap: 20px; /* Espaçamento entre os itens */
+        background: rgba(0, 0, 0, 0.65);
+        width: 100%;
+        right: 0;
+        padding: 0; /* Remova o padding */
+        margin: 0; /* Remova a margin */
+        display: none; /* Esconda o menu */
+        text-align: center; /* Centraliza o texto da lista 
+
+*/
+    }
+
+    input:checked ~ .navigation {
+        display: block; /* Exiba o menu */
+        padding: 20px 0; /* Adicione padding */
+    }
+
+    .navigation li {
+        font-size: 18px; /* Aumenta o tamanho da fonte */
+        margin: 20px 0; /* Aumenta o espaçamento vertical 
+
+entre os itens */
+    }
+
+    .navigation li a {
+        padding: 10px 20px; /* Aumenta o padding para mais 
+
+espaço */
+        display: block; /* Faz o link ocupar toda a largura 
+
+do item da lista */
+    }
+}
+
+
+
+
+
+
+
+.menu {
+    display: none; /* Esconde o botão hamburguer por padrão 
+
+*/
+}
+
+@media screen and (max-width: 952px) {
+    .menu {
+        display: block; /* Exibe o botão hamburguer apenas 
+
+em telas menores */
+        width: 50px; /* Largura do botão hamburguer */
+    }
+}
+    .menu label {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        cursor: pointer;
+    }
+
+    .x-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .line-icon {
+        display: none;
+    }
+
+    input:checked ~ .menu .x-icon {
+        display: block;
+    }
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #111;
+            color: #FFFFFF;
+        }
+
+        /* Header */
+        header {
+    background-color: transparent; /* Torna o cabeçalho 
+
+transparente */
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    position: absolute; /* Adicione esta linha */
+    width: 100%; /* Adicione esta linha */
+    z-index: 1000; /* Adicione esta linha */
+}
+        .hamburger {
+            color: #FFFFFF;
+            font-size: 1.5rem; /* Tamanho do ícone do menu 
+
+*/
+            text-decoration: none; /* Remove sublinhado */
+            margin-right: auto; /* Empurra a logo para o 
+
+centro */
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: center; /* Centraliza a logo */
+            flex: 1; /* Permite que a logo ocupe o espaço 
+
+restante */
+        }
+
+        .menu {
+            margin-left: auto; /* Alinha o menu à direita 
+
+*/
+        }
+
+        .menu a {
+            color: #FFFFFF;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Menu Suspenso */
+        .dropdown {
+            display: none; /* Esconde o menu por padrão */
+            position: fixed; /* Fixa o menu na tela */
+            top: 0; /* Alinha ao topo */
+            left: 0; /* Alinha à esquerda */
+            width: 100%; /* Largura total */
+            height: 100%; /* Altura total */
+            background-color: rgba(34, 34, 34, 0.95); /* 
+
+Fundo escuro com transparência */
+            z-index: 1000; /* Garante que o menu fique 
+
+acima de outros elementos */
+            flex-direction: column; /* Coloca os itens em 
+
+coluna */
+            align-items: center; /* Centraliza os itens */
+            justify-content: center; /* Centraliza 
+
+verticalmente */
+        }
+
+        .dropdown a {
+            display: block; /* Faz cada item ocupar toda a 
+
+largura */
+            padding: 1rem; /* Espaçamento interno */
+            color: #FFFFFF; /* Cor do texto */
+            text-decoration: none; /* Remove sublinhado */
+            font-size: 1.5rem; /* Tamanho do texto */
+            width: 100%; /* Largura total */
+            text-align: center; /* Centraliza o texto */
+        }
+
+        .dropdown a:hover {
+            background-color: #919191; /* Cor ao passar o 
+
+mouse */
+        }
+
+        .close-menu {
+            position: absolute; /* Posiciona o botão de 
+
+fechar */
+            top: 1rem; /* Distância do topo */
+            right: 1rem; /* Distância da direita */
+            font-size: 1.5rem; /* Tamanho do ícone */
+            color: #FFFFFF; /* Cor do ícone */
+            cursor: pointer; /* Muda o cursor para indicar 
+
+que é clicável */
+        }
+
+        /* Hero Section */
+        /* Hero Section */
+        .hero {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('https://quintinews.wordpress.com/wp-content/uploads/2012/05/imagem-085.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.hero-title {
+    font-size: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        /* Ticker */
+        .ticker {
+            background-color:#212121;
+            padding: 1rem;
+            overflow: hidden;
+            
+        }
+
+        .ticker p {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 15s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+      
+
+        .containerint {
+           
+            width: 100%;
+            max-width: 1040px;
+            margin: auto;
+            background-color: rgb(0, 0, 0);
+            margin-top: 20px; /* Add margin to separate 
+
+from the slideshow */
+
+        }
+
+        .rightside {
+            width: 275px;
+            min-height: 200px;
+            background-color: rgb(154, 154, 154);
+            float: right;
+            margin-left: 12px;
+
+        }
+
+        
+
+        .leftside {
+            width: 753px;
+            float: left;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        .widget {
+            background-color: rgb(0, 0, 0);
+            border: 1px solid rgb(77, 77, 77);
+            margin-bottom: 15px;
+            
+        }
+
+        .widget_titulo {
+            height: 30px;
+            background-color: #494949;
+            border-bottom: 1px solid rgb(255, 255, 255);
+            line-height: 30px;
+            padding-left: 4px;
+        }
+
+        .widget_conteudo {
+            text-align: center;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .noticia_item {
+            font-size: 14px;
+            margin: 0px 10px;
+            padding: 10px 0px;
+            text-align: left;
+            border-bottom: 1px solid grey;
+        }
+
+        .noticia_item a {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+        }
+
+        .slideshow {
+            height: 335px;
+            background-color: #CCC;
+            overflow: hidden; /* Tudo que não estiver 
+
+dentro da div slideshow não será mostrado */
+            margin-bottom: 20px;
+            
+        }
+
+        .slideshow_area {
+            width: 3012px; /* 5 vezes a largura do slide */
+            height: 335px;
+            transition: all 1s linear;
+        }
+
+        .slide {
+            height: 335px;
+            float: left;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .slide_info {
+            height: 70px;
+            background-image: url
+
+('../images/slideshow_bg.png');
+            background-size: 70px;
+            background: linear-gradient(rgba
+
+(255,255,255,0), rgba(0,0,0,1));
+            margin-top: 265px;
+        }
+
+        .slide_info_titulo {
+            font-size: 20px;
+            color: white;
+            padding-top: 15px;
+            padding-left: 20px;
+        }
+
+        .slide_info_subtitulo {
+            font-size: 13px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .slide_bolinhas {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            padding: 5px;
+        }
+
+        .bolinha {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 5px;
+            cursor: pointer; /* Aparecer o cursor ao passar 
+
+o mouse */
+            border-radius: 10px;
+            background-color: rgb(100, 100, 100);
+        }
+
+        .noticiaarea1 {
+            width: 430px;
+            float: left;
+        }
+
+        .noticiaarea2 {
+            width: 321px;
+            float: left;
+        }
+
+        .noticiaitem {
+            text-align: left;
+            height: 88px;
+            margin-top: 7px;
+            margin-bottom: 15px;
+        }
+
+        .noticiaimg {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgb(255, 255, 255);
+            padding: 3px;
+            float: left;
+        }
+
+        .noticiatitulo {
+            margin-left: 6px;
+            font-size: 16px;
+            float: left;
+            width: 226px;
+        }
+
+        .noticiainfo {
+            width: 220px;
+            font-size: 12px;
+            margin-left: 6px;
+            margin-top: 5px;
+            color: #999;
+            float: left;
+        }
+
+        .noticiabig {
+            margin-left: 10px;
+        }
+
+        .noticiabig .noticiaimg {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiaimg img {
+            width: 384px;
+            height: 222px;
+        }
+
+        .noticiabig .noticiatitulo {
+            width: 384px;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .noticiabig .noticiainfo {
+            width: 392px;
+            margin-bottom: 5px;
+        }
+
+        .menumobile {
+            display: none;
+        }
+
+
+
+
+
+
+        
+        @media only screen and (min-width: 906px) and 
+
+(max-width: 1057px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 890px;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .leftside {
+                width: 603px;
+            }
+
+            .noticiaarea1 {
+                width: 280px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 250px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 250px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 250px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (min-width: 783px) and 
+
+(max-width: 906px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 768px;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            #menu {
+                display: block !important;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+            }
+
+            .noticiaarea1 {
+                width: 445px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 415px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 415px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 415px;
+                font-size: 25px;
+            }
+        }
+
+        @media only screen and (max-width: 783px) {
+            .topoint,
+            .topo2int,
+            .menuint,
+            .ultimasnoticiasint,
+            .containerint {
+                max-width: 320px;
+            }
+
+            .topoleft {
+                display: none;
+            }
+
+            .toporight {
+                width: 100%;
+            }
+
+            .topo2 .banner {
+                display: none;
+            }
+
+            .logo {
+                float: none;
+                margin: auto;
+            }
+
+            .menu ul {
+                display: none;
+                position: absolute;
+                background-color: red;
+                z-index: 10;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            .menu li {
+                float: none;
+                height: auto;
+            }
+
+            .menu li img {
+                display: none;
+            }
+
+            .submenu {
+                width: 220px;
+                position: static;
+                display: block;
+            }
+
+            .submenu div {
+                width: 210px;
+            }
+
+            .menuint li {
+                width: 200px;
+            }
+
+            .menumobile {
+                display: block;
+            }
+
+            .ultimasnoticias {
+                display: none;
+            }
+
+            .rightside {
+                display: none;
+            }
+
+            .leftside {
+                float: none;
+                width: auto;
+                margin-top: 10px;
+            }
+
+            .noticiaarea1 {
+                height: auto;
+                width: 320px;
+            }
+
+            .noticiabig .noticiaimg {
+                width: 290px;
+            }
+
+            .noticiabig .noticiaimg img {
+                width: 290px;
+            }
+
+            .noticiabig .noticiatitulo {
+                width: 290px;
+                font-size: 25px;
+            }
+
+            .noticiabig .noticiainfo {
+                width: 290px;
+            }
+
+            .noticiaarea2 {
+                width: 300px;
+                margin: auto;
+                float: none;
+                clear: both;
+                padding-top: 20px;
+            }
+
+            .noticiaitem {
+                clear: both;
+            }
+
+            .noticiatitulo {
+                width: 206px;
+            }
+
+            .noticiainfo {
+                width: 206px;
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
+            
+        }
+    </style>
+
+
+
+<style>
+    .logo {
+        display: flex;
+        align-items: center; /* Alinha o logo e o texto horizontalmente */
+        gap: 10px; /* Espaço entre o logo e o texto */
+        margin-top: 30px; /* Aumenta o valor para descer mais */
+    }
+
+    .logo img {
+        height: 50px; /* Ajusta a altura do logo */
+    }
+
+    .logo h1 {
+        font-size: 30px; /* Tamanho do texto */
+        color: white; /* Cor do texto */
+        text-align: center; /* Centraliza o texto */
+    }
+</style>
+
+
+
+
+
+
+
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img 
+
+src="https://i.ibb.co/39Bkx3KJ/20250322-195214.png" 
+
+alt="Logo" style="height: 50px;"> <!-- Ajustar a altura do 
+
+logo -->
+                <h1>ETER NEWS</h1>
+            </div>
+            <input type="checkbox" id="checkbox">
+            <div class="menu">
+                <label for="checkbox"></label>
+                <svg xmlns="http://www.w3.org/2000/svg" 
+
+fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+
+stroke="currentColor" class="line-icon">
+                    <path stroke-linecap="round" stroke-
+
+linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25
+    
+                    h16.5" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" 
+
+fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+
+stroke="currentColor" class="x-icon">
+                    <path stroke-linecap="round" stroke-
+
+linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <ul class="navigation">
+             <li><a href="index Eter news.html">Home</a></li>
+                <li><a href="Área de Estudo.html">Estudos</a></li>
+                <li><a href="Avisos eter.html">Avisos</a></li>
+                 <li><a href="+ETER.html">+Eter</a></li>
+                <li><a href="esportes EterNews.html">Esportes</a></li>
+                 <li><a href="Sobre Nos.html">Sobre Nós</a></li>
+                <li><a href="CONTAGEM.html">Agenda</a></li>
+                <li><a href="Historia da Eter.html">Historia</a></li>
+                <li><a href="Bem-estar.html">Bem-Estar</a></li>
+                                 <li><a href="jogos.html">Jogos</a></li>
+
+
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1 class="hero-title">Biblioteca</h1>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="containerint">
+
+
+
+
+
+
+
+<!-- Adicione este bloco acima da coluna "Machado de Assis" -->
+<div class="literary-title">
+    <h2 style="text-align: center; font-weight: bold; margin: 20px 0;">Tecnico</h2>
+</div>
+        
+
+
+        <div class="avisos-coluna">
+            <div class="widget">
+                <div class="widget_titulo">Informática</div>
+                <div class="widget_conteudo">
+                    <div class="livro">
+                        <img src="https://i.ibb.co/m7RLnD9/imagem-2025-09-07-210812241.png" alt="Redes de Computadores" class="capa-livro">
+                        <div class="nome-livro">Redes Computadores</div>
+                        <a href="https://educapes.capes.gov.br/bitstream/capes/432642/2/Livro%20%20Redes%20de%20Computadores.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/XcxfGFS/imagem-2025-09-07-211246668.png" alt="INFORMÁTICA BÁSICA ESESP" class="capa-livro">
+                        <div class="nome-livro">INFORMÁTICA BÁSICA ESESP</div>
+                        <a href="https://esesp.es.gov.br/Media/esesp/Apostilas/Apostila%20Completa%20-%20Inform%C3%A1tica%20B%C3%A1sica%2032h.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/1f4JDLzc/imagem-2025-09-07-211614532.png" alt="INFORMÁTICA BÁSICA IFB" class="capa-livro">
+                        <div class="nome-livro">INFORMÁTICA BÁSICA IFB</div>
+                        <a href="https://www.ifb.edu.br/attachments/6243_inform%C3%A1tica%20b%C3%A1sica%20final.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/Myx258R8/imagem-2025-09-07-211911523.png" alt="INFORMÁTICA BÁSICA 7 PROFUNCIONARIO" class="capa-livro">
+                        <div class="nome-livro">INFORMÁTICA BÁSICA 7 PROFUNCIONARIO</div>
+                        <a href="https://portal.mec.gov.br/seb/arquivos/pdf/profunc/07_inf_bas.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                </div>
+
+
+
+  
+            <div class="widget guias-referencias-widget">
+                <div class="widget_titulo">Links de sites</div>
+                <div class="widget_conteudo">
+                    <div class="coluna">
+                        <div class="link_item">
+                            <a href="https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">HTML básico</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.hostinger.com/br/tutoriais/aprender-como-programar-de-graca" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">100+ sites para aprender como programar de graça</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.devmedia.com.br/guia/guia-completo-de-sql/38314" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">Guia Completo de SQL</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.javaprogressivo.net/2012/08/curso-completo.html?m=1" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">Java Progressivo</h4>
+                                </div>
+                            </a>
+                        </div>
+                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+            
+
+
+            <div class="avisos-coluna">
+                <div class="widget">
+                    <div class="widget_titulo">Eletronica</div>
+                    <div class="widget_conteudo">
+                        <div class="livro">
+                            <img src="https://i.ibb.co/tw30QdTG/imagem-2025-09-07-212242220.png" alt="Eletrônica e-Tec Brasil" class="capa-livro">
+                            <div class="nome-livro">Eletrônica e-Tec Brasil</div>
+                            <a href="https://redeetec.mec.gov.br/images/stories/pdf/eixo_ctrl_proc_indust/tec_autom_ind/eletronica/161012_eletronica.pdf" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/SXj0hWyh/imagem-2025-09-07-212348493.png" alt="Conceitos básicos da Eletrônica: teoria e prática USP" class="capa-livro">
+                            <div class="nome-livro">Conceitos básicos da Eletrônica: teoria e prática USP</div>
+                            <a href="http://granada.ifsc.usp.br/labApoio/images/apostilas/apostilaEletronica2018-v1.pdf" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/nsqpN7nQ/imagem-2025-09-07-212442166.png" alt="Eletrônica Digital Básica" class="capa-livro">
+                            <div class="nome-livro">Eletrônica Digital Básica </div>
+                            <a href="https://repositorio.ufba.br/bitstream/ri/13988/1/_Eletronica.pdf" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/bjH3y95M/imagem-2025-09-07-212602056.png" alt="Apostila Eletroeletrônica MÓDuLO 1 CTA" class="capa-livro">
+                            <div class="nome-livro">Apostila Eletroeletrônica
+MÓDuLO 1 CTA</div>
+                            <a href="https://www.ctaeletronica.com.br/wp-content/uploads/2019/05/ApostilaM1.pdf" class="botao-leitura">Ler Livro</a>
+                        </div>
+                    </div>
+    
+    
+    
+      
+                <div class="widget guias-referencias-widget">
+                    <div class="widget_titulo">Links de sites</div>
+                    <div class="widget_conteudo">
+                        <div class="coluna">
+                            <div class="link_item">
+                                <a href="https://www.educamaisbrasil.com.br/enem/fisica/eletronica" target="_blank">
+                                    <div class="link_info">
+                                        <h4 class="link_titulo">Eletrônica</h4>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="link_item">
+                                <a href="https://vestibular.brasilescola.uol.com.br/guia-de-profissoes/tecnico-eletronica.htm" target="_blank">
+                                    <div class="link_info">
+                                        <h4 class="link_titulo">Eletrônica</h4>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="link_item">
+                                <a href="https://www.ifsc.edu.br/web/blog/w/cursos-de-eletro-qual-a-diferenca-entre-eles-" target="_blank">
+                                    <div class="link_info">
+                                        <h4 class="link_titulo">Cursos de eletro: qual a diferença entre eles?</h4>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="link_item">
+                                <a href="https://pt.wikihow.com/Aprender-Eletr%C3%B4nica" target="_blank">
+                                    <div class="link_info">
+                                        <h4 class="link_titulo">Como Aprender Eletrônica</h4>
+                                    </div>
+                                </a>
+                            </div>
+                           
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="avisos-coluna">
+                    <div class="widget">
+                        <div class="widget_titulo">Enfermagem</div>
+                        <div class="widget_conteudo">
+                            <div class="livro">
+                                <img src="https://i.ibb.co/qLF44Czv/imagem-2025-09-07-213023459.png" alt="Manual de Procedimentos Básicos de Enfermagem" class="capa-livro">
+                                <div class="nome-livro">Manual de Procedimentos Básicos de Enfermagem</div>
+                                <a href="https://portal.unisepe.com.br/fvr/wp-content/uploads/sites/10003/2018/02/Manual-de-Procedimentos-B%C3%A1sicos-de-Enfermagem.pdf" class="botao-leitura">Ler Livro</a>
+                            </div>
+                            <div class="livro">
+                                <img src="https://i.ibb.co/23b6SrmY/imagem-2025-09-07-213243866.png" alt="Guia Completo de Procedimentos e Competências de Enfermagem" class="capa-livro">
+                                <div class="nome-livro">Guia Completo de Procedimentos e Competências de Enfermagem</div>
+                                <a href="https://www.biosanas.com.br/uploads/outros/artigos_cientificos/161/ae6ebd1615fe1d07c0c4378ae466f5e7.pdf" class="botao-leitura">Ler Livro</a>
+                            </div>
+                            <div class="livro">
+                                <img src="https://i.ibb.co/5xYHWvSn/imagem-2025-09-07-213453141.png" alt="PROCEDIMENTOS E INTERVENÇÕES DE ENFERMAGEM" class="capa-livro">
+                                <div class="nome-livro">PROCEDIMENTOS E INTERVENÇÕES DE ENFERMAGEM</div>
+                                <a href="https://www.biosanas.com.br/uploads/outros/artigos_cientificos/177/ec57eabd277fc46cec10832500aadba7.pdf" class="botao-leitura">Ler Livro</a>
+                            </div>
+                            <div class="livro">
+                                <img src="https://i.ibb.co/r8Tmrhy/imagem-2025-09-07-213550593.png" alt="DIAGNÓSTICOS DE ENFERMAGEM DA NANDA-I" class="capa-livro">
+                                <div class="nome-livro">DIAGNÓSTICOS DE ENFERMAGEM DA NANDA-I</div>
+                                <a href="https://www.podiatria.com.br/uploads/trabalho/149.pdf" class="botao-leitura">Ler Livro</a>
+                            </div>
+                        </div>
+        
+        
+        
+          
+                    <div class="widget guias-referencias-widget">
+                        <div class="widget_titulo">Links de sites</div>
+                        <div class="widget_conteudo">
+                            <div class="coluna">
+                                <div class="link_item">
+                                    <a href="https://brasilescola.uol.com.br/saude/primeiros-socorros.htm" target="_blank">
+                                        <div class="link_info">
+                                            <h4 class="link_titulo">Primeiros socorros</h4>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="link_item">
+                                    <a href="https://brasilescola.uol.com.br/biologia/sistema-nervoso.htm" target="_blank">
+                                        <div class="link_info">
+                                            <h4 class="link_titulo">Sistema nervoso</h4>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="link_item">
+                                    <a href="https://brasilescola.uol.com.br/biologia/anatomia-humana.htm" target="_blank">
+                                        <div class="link_info">
+                                            <h4 class="link_titulo">Anatomia humana</h4>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="link_item">
+                                    <a href="https://brasilescola.uol.com.br/biologia/sistema-circulatorio.htm" target="_blank">
+                                        <div class="link_info">
+                                            <h4 class="link_titulo">Sistema cardiovascular</h4>
+                                        </div>
+                                    </a>
+                                </div>
+                               
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+        
+        
+        
+        
+
+
+
+
+
+
+                    
+        <div class="avisos-coluna">
+            <div class="widget">
+                <div class="widget_titulo">Mecanica</div>
+                <div class="widget_conteudo">
+                    <div class="livro">
+                        <img src="https://i.ibb.co/WpdbbC55/imagem-2025-09-07-213815020.png" alt="SUGESTÕES DE CONTEÚDOS CURSO TÉCNICO EM MECÂNICA" class="capa-livro">
+                        <div class="nome-livro">SUGESTÕES DE CONTEÚDOS CURSO TÉCNICO EM MECÂNICA</div>
+                        <a href="https://sedu.es.gov.br/Media/sedu/EscoLAR/16.CURSO%20T%C3%89CNICO%20EM%20MEC%C3%82NICA.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/k6SRgKdg/imagem-2025-09-07-213928788.png" alt="Curso Mecânica Industrial I" class="capa-livro">
+                        <div class="nome-livro">Curso Mecânica Industrial I</div>
+                        <a href="https://www.cursosonlinesp.com.br/product_downloads/j/curso_mecanica_industrial_i_sp__09928.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/spN8GyLF/imagem-2025-09-07-214117049.png" alt="Elementos de Máquinas - 1 - Senai" class="capa-livro">
+                        <div class="nome-livro">Elementos de Máquinas - 1 - Senai</div>
+                        <a href="https://professor.luzerna.ifc.edu.br/charles-assuncao/wp-content/uploads/sites/33/2016/07/Apostila-Elementos-de-M%C3%A1quina-SENAI.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                    <div class="livro">
+                        <img src="https://i.ibb.co/7tr2J4mv/imagem-2025-09-07-214321946.png" alt="Tecnologia dos Materiais e Industrial" class="capa-livro">
+                        <div class="nome-livro">Tecnologia dos Materiais e Industrial</div>
+                        <a href="https://www.jorgestreet.com.br/wp-content/uploads/2019/07/mecanica_vol12_TECNOLOGIA_MATERIAIS_INDUSTRIAL.pdf" class="botao-leitura">Ler Livro</a>
+                    </div>
+                </div>
+
+
+
+  
+            <div class="widget guias-referencias-widget">
+                <div class="widget_titulo">Links de sites</div>
+                <div class="widget_conteudo">
+                    <div class="coluna">
+                        <div class="link_item">
+                            <a href="https://www.mecanicaindustrial.com.br/" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">Mecânica Industria</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.wreducacional.com.br/blog/mecanica-industrial-essencia-por-tras-da-producao-eficiente" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">mecânica industrial: a essência por trás da produção eficiente</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://www.erominas.com.br/usinagem-industrial/mecanica-industrial-e-sua-importancia-para-empresas/" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">Mecânica Industrial e sua importância para diversas empresas</h4>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="link_item">
+                            <a href="https://sebrae.com.br/sites/PortalSebrae/artigos/importancia-da-mecanica-industrial-para-as-ibts%2C4a96c83eec486810VgnVCM1000001b00320aRCRD" target="_blank">
+                                <div class="link_info">
+                                    <h4 class="link_titulo">Importância da mecânica industrial para as IBTs</h4>
+                                </div>
+                            </a>
+                        </div>
+                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Adicione este bloco acima da coluna "Machado de Assis" -->
+<div class="literary-title">
+    <h2 style="text-align: center; font-weight: bold; margin: 20px 0;">Literário</h2>
+</div>
+           
+              
+
+
+
+
+
+            <div class="avisos-coluna">  
+                <div class="widget">
+                    <div class="widget_titulo">Machado de Assis</div>
+                    <div class="widget_conteudo">
+                        <div class="livro">
+                            <img src="https://i.ibb.co/bg905Dv6/imagem-2025-09-07-214400944.png" alt="Ressurreição" class="capa-livro">
+                            <div class="nome-livro">Ressurreição</div>
+                            <a href="https://machadodeassis.net/texto/ressurreicao/2/chapter_id/3" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/v6812X5h/imagem-2025-09-07-214518669.png" alt="A Mão e a Luva" class="capa-livro">
+                            <div class="nome-livro">A Mão e a Luva</div>
+                            <a href="https://machadodeassis.net/texto/a-mao-e-a-luva/1434" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/0vmWVGG/imagem-2025-09-07-214805821.png" alt="Helena" class="capa-livro">
+                            <div class="nome-livro">Helena</div>
+                            <a href="https://machadodeassis.net/texto/helena/2554" class="botao-leitura">Ler Livro</a>
+                        </div>
+                        <div class="livro">
+                            <img src="https://i.ibb.co/wZzjfVLL/imagem-2025-09-07-214926253.png" alt="Iaiá Garcia" class="capa-livro">
+                            <div class="nome-livro">Iaiá Garcia</div>
+                            <a href="https://machadodeassis.net/texto/iaia-garcia/4304" class="botao-leitura">Ler Livro</a>
+                        </div>
+                    </div>
+    
+
+                </div>
+
+
+
+
+
+
+
+
+
+                    <div class="avisos-coluna">  
+                        <div class="widget">
+                            <div class="widget_titulo">José de Alencar</div>
+                            <div class="widget_conteudo">
+                                <div class="livro">
+                                    <img src="https://i.ibb.co/FkfxS1vN/imagem-2025-09-07-215352528.png" alt="IRACEMA" class="capa-livro">
+                                    <div class="nome-livro">IRACEMA</div>
+                                    <a href="http://www.dominiopublico.gov.br/download/texto/bv000136.pdf" class="botao-leitura">Ler Livro</a>
+                                </div>
+                                <div class="livro">
+                                    <img src="https://i.ibb.co/yBqYH8zB/imagem-2025-09-07-215518998.png" alt="SENHORA" class="capa-livro">
+                                    <div class="nome-livro">SENHORA</div>
+                                    <a href="http://www.dominiopublico.gov.br/download/texto/bv000139.pdf" class="botao-leitura">Ler Livro</a>
+                                </div>
+                                <div class="livro">
+                                    <img src="https://i.ibb.co/whQbF5Xw/imagem-2025-09-07-215556877.png" alt="O Guarani" class="capa-livro">
+                                    <div class="nome-livro">O Guarani</div>
+                                    <a href="http://www.dominiopublico.gov.br/download/texto/bv000135.pdf" class="botao-leitura">Ler Livro</a>
+                                </div>
+                                <div class="livro">
+                                    <img src="https://i.ibb.co/XkDnv1sy/imagem-2025-09-07-220046883.png" alt="Cinco Minutos" class="capa-livro">
+                                    <div class="nome-livro">Cinco Minutos</div>
+                                    <a href="http://www.culturatura.com.br/obras/Cinco%20Minutos.pdf" class="botao-leitura">Ler Livro</a>
+                                </div>
+                            </div>
+            
+    
+                        </div>
+      
+              
+                            <div class="avisos-coluna">  
+                                <div class="widget">
+                                    <div class="widget_titulo">Manuel Bandeira</div>
+                                    <div class="widget_conteudo">
+                                        <div class="livro">
+                                            <img src="https://i.ibb.co/jZ4NyJzC/imagem-2025-09-07-220154276.png" alt="A CINZA DAS HORAS" class="capa-livro">
+                                            <div class="nome-livro">A CINZA DAS HORAS</div>
+                                            <a href="https://www.lpm.com.br/livros/imagens/bandeira_de_bolso.pdf" class="botao-leitura">Ler Livro</a>
+                                        </div>
+                                        <div class="livro">
+                                            <img src="https://i.ibb.co/HTnP1w28/imagem-2025-09-07-220233388.png" alt="Libertinagem" class="capa-livro">
+                                            <div class="nome-livro">Libertinagem</div>
+                                            <a href="https://www.castroweb.com.br/castrodigital/Arquivos2019/CastroDigital_Libertinagem_manuel_bandeira.pdf" class="botao-leitura">Ler Livro</a>
+                                        </div>
+                                        <div class="livro">
+                                            <img src="https://i.ibb.co/39wjPNPD/imagem-2025-09-07-220323362.png" alt="Estrela da Manhã" class="capa-livro">
+                                            <div class="nome-livro">Estrela da Manhã</div>
+                                            <a href="https://www.escritas.org/pt/t/4167/estrela-da-manha" class="botao-leitura">Ler Livro</a>
+                                        </div>
+                                        <div class="livro">
+                                            <img src="https://i.ibb.co/zTKCLxZ8/imagem-2025-09-07-220358903.png" alt="CARNAVAL" class="capa-livro">
+                                            <div class="nome-livro">CARNAVAL</div>
+                                            <a href="https://leiovejoeescuto.blogspot.com/2011/07/carnaval-de-manuel-bandeira.html?m=1" class="botao-leitura">Ler Livro</a>
+                                        </div>
+                                    </div>
+                    
+    
+    
+                                </div>
+
+
+
+                                    <div class="avisos-coluna">  
+                                        <div class="widget">
+                                            <div class="widget_titulo">Carlos Drummond de Andrade</div>
+                                            <div class="widget_conteudo">
+                                                <div class="livro">
+                                                    <img src="https://i.ibb.co/hFF6yLrh/imagem-2025-09-07-220446109.png" alt="Alguma Poesia" class="capa-livro">
+                                                    <div class="nome-livro">Alguma Poesia</div>
+                                                    <a href="https://aulasdathaisunitau.com/wp-content/uploads/2024/03/alguma-poesia-carlos-drummond-de-andrade.pdf" class="botao-leitura">Ler Livro</a>
+                                                </div>
+                                                <div class="livro">
+                                                    <img src="https://i.ibb.co/Dggqb35q/imagem-2025-09-07-220524765.png" alt="BREJO DAS ALMAS" class="capa-livro">
+                                                    <div class="nome-livro">BREJO DAS ALMAS</div>
+                                                    <a href="https://www.companhiadasletras.com.br/trechos/13491.pdf" class="botao-leitura">Ler Livro</a>
+                                                </div>
+                                                <div class="livro">
+                                                    <img src="https://i.ibb.co/TM9B7P2v/imagem-2025-09-07-220612955.png" alt="Sentimento do mundo" class="capa-livro">
+                                                    <div class="nome-livro">Sentimento do mundo</div>
+                                                    <a href="https://www.companhiadasletras.com.br/trechos/13273.pdf" class="botao-leitura">Ler Livro</a>
+                                                </div>
+                                                <div class="livro">
+                                                        <img src="https://i.ibb.co/Lzfg7DXd/imagem-2025-09-07-220740327.png" alt="A ROSA DO POVO" class="capa-livro">
+                                                    <div class="nome-livro">A ROSA DO POVO </div>
+                                                    <a href="https://portalbiblioteca.ufra.edu.br/images/Ebook/letrasportugues/arosadopovo21edlivro.pdf" class="botao-leitura">Ler Livro</a>
+                                                </div>
+                                            </div>
+                            
+    
+                                        </div>
+    
+    
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    
+        
+        
+            </div>
+        </div>
+        
+        
+        
+        
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</body>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+</body>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+<body> 
+    
+    
+    
+  <footer>
+    <div class="row">
+        <div class="col">
+            <img src="https://i.ibb.co/gL0Z997g/20250324-003205.png" class="logo" alt="">
+            <p>A plataforma da ETER República mantém alunos e a comunidade escolar atualizados sobre notícias, eventos e oportunidades em tempo real, facilitando o acesso a informações e garantindo que ninguém perca eventos ou chances profissionais.</p>
+        </div>
+        <div class="col">
+            <h3>Contato <div class="underline"><span></span></div></h3>
+            <p>Entra em</p>
+            <p>Contato e</p>
+            <p>Envie suas Sugestões</p>
+            <p  class="email-contact">
+                <a href="mailto:Eternews.com.br@gmail.com" class="email-link">
+                    <i class="far fa-envelope"></i> Eternews.com.br@gmail.com
+                </a></p>
+            
+        </div>
+        <div class="col">
+            <h3>Links  <div class="underline"><span></span></div></h3>
+            <ul>
+                <li><a href="index Eter news.html">Home</a></li>
+                <li><a href="Sobre Nos.html">Sobre nos</a></li>
+                <li><a href="Avisos eter.html">Avisos</a></li>
+                <li><a href="CONTAGEM.html">Agenda</a></li>
+                <li><a href="+ETER.html"></a>+Eter</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Sugestões <div class="underline"><span></span></div></h3>
+          
+           <p class="social-icons" style="display: flex; gap: 10px;">
+             <a href="https://www.instagram.com/eter_news/" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-instagram"></i>
+     </a>
+     <a href="https://www.tiktok.com/@eter.news?_t=ZM-8zg8lxcSgVk&_r=1" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-tiktok"></i>
+     </a>
+     <a href=" https://x.com/Eter_News?t=UPmY4BzpO-I4j1eXA9PR1w&s=08" target="_blank" rel="noopener noreferrer">
+       <i class="fab fa-twitter"></i>
+     </a>
+    
+   </p>
+   
+        </div>
+        </div>
+    </div>
+    
+
+
+
+    <hr>
+   
+
+</footer>
+</body>
+
+
+
+
+
+
+
+
+<style>
+
+   
+footer{
+    width: 100%;
+    bottom: 0;
+    background: linear-gradient(to right, #2e2e2e, 
+
+#727272);
+    color: #fff;
+    padding: 100px 0 30px;
+    border-top-left-radius: 125px;
+    font-size: 13px;
+    line-height: 20px;
+}
+.row{
+    width: 85%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 25%;
+    padding: 10px;
+}
+.col:nth-child(2), .col:nth-child(3){
+    flex-basis: 15%;
+}
+.logo{
+    width: 80px;
+    margin-bottom: 30px;
+}
+.col h3{
+    width: fit-content;
+    margin-bottom: 40px;
+    position: relative;
+}
+.email-id{
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+}
+ul li{
+    list-style: none;
+    margin-bottom: 12px;
+}
+ul li a{
+   text-decoration: none;
+   color: #fff;
+}
+form{
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 50px;
+}
+form .far{
+    font-size: 18px;
+    margin-right: 10px;
+}
+form input{
+    width: 100%;
+    background: transparent;
+    color: #ccc;
+    border: 0;
+    outline: none;
+}
+form button{
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+form button .fas{
+    font-size: 16px;
+    color: #ccc;
+}
+.social-icons .fab{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    border: 1px solid #fff;
+    margin-right: 15px;
+    color: #3b3b3b;
+    background: #fff;
+    cursor: pointer;
+    transition: .5s;
+}
+.social-icons .fab:hover{
+    background: #000000;
+    color: #fff;
+    transform: translateY(-7px);
+}
+hr{
+    width: 90%;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    margin: 20px auto;
+}
+
+
+
+
+
+
+
+
+
+
+.contact-whatsapp {
+    text-align: center; /* Center the button */
+    margin: 20px 0; /* Add some margin */
+}
+
+.whatsapp-button {
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text 
+
+vertically */
+    background-color: #000000; /* WhatsApp green color */
+    color: white; /* Text color */
+    padding: 10px 100px; /* Padding for the button */
+    border-radius: 5px; /* Rounded corners */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    transition: background-color 0.3s; /* Smooth transition 
+
+*/
+}
+
+.whatsapp-button:hover {
+    background-color: #128C7E; /* Darker green on hover */
+}
+
+.whatsapp-button i {
+    margin-right: 5px; /* Space between icon and text */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.email-contact {
+    margin: 20px 0; /* Add some margin */
+    text-align: center; /* Center the email link */
+}
+
+.email-link {
+    color: #FFFFFF; /* Text color */
+    text-decoration: none; /* Remove underline */
+    font-weight: bold; /* Bold text */
+    display: inline-flex; /* Use flexbox for alignment */
+    align-items: center; /* Center the icon and text 
+
+vertically */
+    transition: color 0.3s; /* Smooth transition for color 
+
+*/
+
+
+
+    width: fit-content;
+    border-bottom: 1px solid #ccc;
+    margin: 20px 0;
+
+
+}
+
+.email-link:hover {
+    color: #ccc; /* Change color on hover */
+}
+
+.email-link i {
+    margin-right: 5px; /* Space between icon and text */
+
+
+
+
+
+    
+}
+
+
+
+
+
+
+.copyright{
+    text-align: center;
+}
+.underline{
+    width: 100%; height: 5px;
+    background: #767676;
+    border-radius: 3px;
+    position: absolute;
+    top: 25px; left: 0;
+    overflow: hidden;
+
+}
+.underline span{
+    width: 15px; height: 100%;
+    background: #fff;
+    border-radius: 3px;
+    position: absolute;
+    top: 0; left: 10px;
+    animation: moving 2s linear infinite;
+}
+@keyframes moving{
+    0%{
+        left: -20px;
+    }
+    100%{
+        left: 100%;
+    }
+}
+
+@media (max-width:700px){
+    footer{
+        bottom: unset;
+    }
+    .col{
+        flex-basis: 100%;
+
+    }
+    .col:nth-child(2), .col:nth-child(3){
+        flex-basis:100%;
+    }
+}
+</style>
+
+
+<style>
+
+.avisos-coluna {
+    margin-top: 20px; /* Espaçamento superior */
+}
+
+.widget {
+    background-color: rgb(0, 0, 0);
+    border: 1px solid rgb(77, 77, 77);
+    margin-bottom: 15px;
+}
+
+.widget_titulo {
+    height: 30px;
+    background-color: #494949;
+    border-bottom: 1px solid rgb(255, 255, 255);
+    line-height: 30px;
+    padding-left: 4px;
+    color: white; /* Cor do texto do título */
+}
+
+.widget_conteudo {
+    display: flex;
+    flex-wrap: wrap; /* Permite que as caixas se movam para a linha seguinte se não houver espaço */
+    justify-content: space-between; /* Espaçamento entre as caixas */
+    padding: 10px; /* Espaçamento interno */
+}
+
+.livro {
+    background-color: #000000; /* Cor de fundo da caixa do livro */
+    border: 1px solid white; /* Borda branca */
+    width: calc(25% - 10px); /* Largura das caixas (4 caixas lado a lado) */
+    margin-bottom: 10px; /* Espaçamento inferior */
+    text-align: center; /* Centraliza o texto */
+    padding: 10px; /* Espaçamento interno */
+}
+
+.capa-livro {
+    width: 100%; /* Largura da imagem */
+    height: auto; /* Altura automática para manter a proporção */
+    border: 1px solid white; /* Borda branca na imagem */
+}
+
+.nome-livro {
+    color: white; /* Cor do texto do nome do livro */
+    margin: 10px 0; /* Espaçamento superior e inferior */
+}
+
+.botao-leitura {
+    display: inline-block; /* Para que o botão tenha um tamanho adequado */
+    background-color: #4a4a4a; /* Cor de fundo do botão */
+    color: white; /* Cor do texto do botão */
+    padding: 5px 10px; /* Espaçamento interno do botão */
+    border-radius: 5px; /* Bordas arredondadas do botão */
+    text-decoration: none; /* Remove sublinhado */
+    transition: background-color 0.3s; /* Transição suave para a cor de fundo */
+}
+
+.botao-leitura:hover {
+    background-color: #6a6a6a; /* Cor de fundo do botão quando o mouse passa por cima */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Sombra ao redor do botão */
+    transform: scale(1.1); /* Aumenta o tamanho do botão */
+    transition: all 0.3s ease-in-out; /* Transição suave para a animação */
+}
+
+/* Responsividade */
+
+
+@media (max-width: 768px) {
+    .livro {
+        width: calc(50% - 10px); /* 2 livros lado a lado em telas menores */
+    }
+}
+
+@media (max-width: 480px) {
+    .livro {
+        width: calc(50% - 10px); /* 2 livros lado a lado em telas muito pequenas */
+    }
+}
+
+</style>
+
+
+
+<style>
+
+
+
+
+
+    .full-width-column {
+        width: 100%; /* A coluna ocupa toda a largura disponível */
+        display: flex; /* Usar flexbox para alinhar o conteúdo */
+        justify-content: center; /* Centraliza o conteúdo dentro da coluna */
+        
+    }
+    
+    .centerside {
+        width: 100%; /* A largura da leftside é 100% para ocupar toda a coluna */
+        
+    }
+    
+    .guias-referencias-widget {
+        margin-bottom: 20px; /* Espaçamento entre widgets */
+        background-color: #000000; /* Cor de fundo do widget */
+        padding: 10px; /* Adiciona um pouco de espaço interno ao widget */
+        
+    }
+    
+    .guias-referencias-widget .widget_conteudo {
+        display: flex; /* Usar flexbox para alinhar as colunas lado a lado */
+        justify-content: space-between; /* Espaçamento entre as colunas */
+        flex-wrap: wrap; /* Permite que as colunas se movam para a próxima linha se não houver espaço */
+        
+    }
+    
+    .guias-referencias-widget .coluna {
+        flex: 1; /* Cada coluna ocupa o mesmo espaço */
+        min-width: 200px; /* Largura mínima para cada coluna */
+        margin: 0 10px; /* Espaçamento entre as colunas */
+    }
+    
+    .titulo-coluna {
+        color: #FFFFFF; /* Cor do texto do título */
+        font-size: 1.5rem; /* Tamanho da fonte do título */
+        margin-bottom: 10px; /* Espaçamento abaixo do título */
+        text-align: center; /* Centraliza o título */
+    }
+    
+    .guias-referencias-widget .link_item {
+    margin-bottom: 10px; /* Espaçamento entre os links */
+    padding: 10px; /* Espaçamento interno */
+    background-color: #000; /* Cor de fundo da caixa */
+    border: 2px solid #fff; /* Borda branca */
+    border-radius: 5px; /* Bordas arredondadas */
+    transition: background-color 0.3s, transform 0.3s; /* Animação suave */
+}
+
+.guias-referencias-widget .link_item a {
+    color: #FFFFFF; /* Cor do texto do link */
+    text-decoration: none; /* Remove sublinhado */
+    display: block; /* Faz o link ocupar toda a área do item */
+    height: 100%; /* Garante que o link ocupe toda a altura da caixa */
+}
+
+.guias-referencias-widget .link_item:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Cor de fundo ao passar o mouse */
+    transform: scale(1.02); /* Leve aumento ao passar o mouse */
+}
+
+.link_info {
+    display: flex;
+    flex-direction: column; /* Coloca o título e a data em coluna */
+}
+
+.link_titulo {
+    font-size: 16px; /* Tamanho do título */
+    margin: 0; /* Remove margens */
+}
+
+.link_data {
+    font-size: 14px; /* Tamanho da data */
+    color: #acacac; /* Cor do texto da data */
+    margin: 5px 0 0; /* Margem acima da data */
+}
+    .guias-referencias-widget .link_item a:hover {
+        text-decoration: underline; /* Adiciona sublinhado ao passar o mouse */
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .guias-referencias-widget .widget_conteudo {
+            flex-direction: column; /* Muda para coluna em telas menores */
+            align-items: center; /* Centraliza as colunas */
+        }
+    
+        .guias-referencias-widget .coluna {
+            margin: 10px 0; /* Espaçamento vertical entre as colunas */
+            width: 100%; /* Cada coluna ocupa 100% da largura em telas menores */
+        }
+    }
+    
+    
+    
+    
+</style>
+
+<style>
+
+.literary-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 33px;
+    margin: 20px 0;
+}
+
+</style>
